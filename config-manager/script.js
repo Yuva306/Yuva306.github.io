@@ -99,3 +99,43 @@
     new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { threshold: 0.25 }).observe(box);
   } else { start(); }
 })();
+
+// Top navbar: port of the Framer "hide on scroll" code override used on the Dive page.
+// - Within the first screen height it always shows.
+// - Scrolling down (by 8px or more) hides it; scrolling up shows it, then it hides again after 1.5s idle.
+// - Clicking a link in it keeps it visible for 1.5s.
+(function () {
+  var nav = document.querySelector('.topnav');
+  if (!nav) return;
+  var VH = window.innerHeight, IDLE = 1500;
+  var last = window.scrollY || 0, hidden = false, suppress = false, hideT = null, supT = null, h = nav.getBoundingClientRect().height;
+
+  function clearHide() { if (hideT !== null) { clearTimeout(hideT); hideT = null; } }
+  function clearSup() { if (supT !== null) { clearTimeout(supT); supT = null; } }
+  function show() { hidden = false; nav.style.setProperty('--ny', '0px'); nav.classList.remove('is-hidden'); }
+  function hide() { hidden = true; nav.style.setProperty('--ny', -(h + 8) + 'px'); nav.classList.add('is-hidden'); }
+  function scheduleHide() {
+    clearHide();
+    if (window.scrollY <= VH) return;
+    hideT = setTimeout(function () { hideT = null; if (window.scrollY > VH && !suppress) hide(); }, IDLE);
+  }
+  function holdOpen() {
+    clearHide(); clearSup(); suppress = true; show();
+    supT = setTimeout(function () { supT = null; suppress = false; scheduleHide(); }, IDLE);
+  }
+  function onScroll() {
+    var y = window.scrollY || 0, d = y - last;
+    if (y <= VH) { suppress = false; clearSup(); clearHide(); show(); }
+    else if (suppress) { show(); }
+    else if (Math.abs(d) >= 8) {
+      if (d > 0) { clearHide(); if (!hidden) hide(); }
+      if (d < 0) { show(); scheduleHide(); }
+    }
+    last = y;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { h = nav.getBoundingClientRect().height; });
+  nav.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href]')) holdOpen(); });
+  nav.addEventListener('focusin', holdOpen);   // keyboard users can always reach it
+  if (window.scrollY > VH) scheduleHide();
+})();
