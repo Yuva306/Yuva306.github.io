@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Config Manager: Microsoft Internship – Yuva Gharat</title>
+<meta name="description" content="Infrastructure Hierarchy for Azure Config Manager — Product Design Internship at Microsoft, Summer 2025.">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/icon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png">
+<link rel="preload" href="../fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk79FN_C-bk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<main class="cm">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <img class="hero__glow" src="assets/rect7.svg" alt="" aria-hidden="true">
+    <div class="wrap hero__inner">
+      <header class="hero__logos">
+        <img class="logo-mic" src="assets/logo-mic.svg" width="318" height="49" alt="Microsoft | IDC">
+        <div class="logo-cxs" role="img" aria-label="CXS">
+          <img src="assets/cxs-v.svg"  style="left:50.99px;top:0;width:52.335px;height:48.578px" alt="">
+          <img src="assets/cxs-v1.svg" style="left:33.24px;top:5.4px;width:17.551px;height:19.382px" alt="">
+          <img src="assets/cxs-v2.svg" style="left:0;top:0.73px;width:62.91px;height:47.894px" alt="">
+          <img src="assets/cxs-v3.svg" class="mul" style="left:50.99px;top:0;width:52.335px;height:48.578px" alt="">
+          <img src="assets/cxs-v4.svg" class="mul" style="left:33.24px;top:5.4px;width:17.551px;height:19.382px" alt="">
+          <img src="assets/cxs-v5.svg" class="mul" style="left:50.99px;top:24.96px;width:18.594px;height:19.571px" alt="">
+          <img src="assets/cxs-v6.svg" class="mul" style="left:0;top:0.73px;width:62.91px;height:47.894px" alt="">
+        </div>
+      </header>
+
+      <div class="hero__title-group">
+        <div class="hero__art">
+          <img src="assets/hero.png" alt="Config Manager interface with the Azure logo">
+        </div>
+        <h1 class="hero__title">Infrastructure Hierarchy<br>for Azure Config Manager</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTRO ============ -->
+  <section class="intro">
+    <div class="intro__bg" aria-hidden="true"><span></span><span></span></div>
+    <div class="wrap intro__inner">
+      <div class="intro__text">
+        <p>In the summer of 2025, I joined Microsoft as a Product Design Intern on the Azure Edge + Platform team in Hyderabad, working on Azure’s Config Manager, an enterprise application used by Fortune 500 manufacturing organizations.</p>
+        <p>My project focused on designing how enterprise users navigate deep, complex hierarchies, making thousands of IoT devices understandable at a glance, without stripping away their tangible context.</p>
+      </div>
+
+      <ul class="chips">
+        <li class="chip"><span class="chip__k">duration</span><span class="chip__v">8 Weeks</span></li>
+        <li class="chip"><span class="chip__k">team</span><span class="chip__v">Azure Edge + Platforms</span></li>
+        <li class="chip"><span class="chip__k">manager</span><span class="chip__v">Debu Barve</span></li>
+        <li class="chip"><span class="chip__k">mentor</span><span class="chip__v">Ameya Boparikar, Saajan Tikare</span></li>
+      </ul>
+
+      <div class="timeline-scroll">
+        <div class="timeline" role="img" aria-label="8-week timeline: Understanding Context, Research and Synthesis, Concept Exploration, Iteration, Prototyping, with checkpoints after weeks 3, 5 and 8">
+          <div class="timeline__weeks">
+            <span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span>
+            <span>Week 5</span><span>Week 6</span><span>Week 7</span><span>Week 8</span>
+          </div>
+          <div class="timeline__track">
+            <div class="phase phase--1" style="left:5.95%;right:75.09%">Understanding Context</div>
+            <div class="phase phase--2" style="left:24.91%;right:62.59%">Research &amp; Synthesis</div>
+            <div class="phase phase--3" style="left:37.5%;right:37.41%">Concept Exploration</div>
+            <div class="phase phase--4" style="left:62.59%;right:21.21%">Iteration</div>
+            <div class="phase phase--5" style="left:78.79%;right:6.29%">Prototyping</div>
+
+            <div class="cp" style="left:37.45%"><img class="cp__dot" src="assets/vec11.svg" alt=""><img class="cp__line" src="assets/vec12.svg" alt=""><span>Checkpoint 1</span></div>
+            <div class="cp" style="left:62.555%"><img class="cp__dot" src="assets/vec11.svg" alt=""><img class="cp__line" src="assets/vec12.svg" alt=""><span>Checkpoint 2</span></div>
+            <div class="cp" style="left:93.71%;top:-8.01px"><img class="cp__dot" src="assets/vec11.svg" alt=""><img class="cp__line" src="assets/vec12.svg" alt=""><span>Checkpoint 3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOMAIN ============ -->
+  <section class="domain">
+    <div class="domain__bg" aria-hidden="true"></div>
+    <img class="domain__cloud" src="assets/group7173.svg" alt="" aria-hidden="true">
+    <div class="wrap domain__inner">
+      <p class="chip"><span class="chip__k">domain</span><span class="chip__v">IoT Operations Experience</span></p>
+      <p class="domain__text">Edge computing processes data where it's created, at the "edge" of the network, rather than sending it all to distant datacenters. Azure Edge + Platform builds the tools that enable Azure's enterprise customers to manage their operations efficiently across <span class="hl">platforms at edge locations.<img class="hl__line" src="assets/frame7184.svg" alt=""><img class="hl__cloud" src="assets/group7173.svg" alt=""></span></p>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCT ============ -->
+  <section class="product">
+    <img class="product__blob" src="assets/ell46.svg" alt="" aria-hidden="true">
+    <div class="wrap product__inner">
+      <div class="product__copy">
+        <p class="chip chip--glass"><span class="chip__k">product</span><span class="chip__v">Azure Config Manager</span></p>
+        <p class="product__text">In this era of IoT, Fortune 500 manufacturing organizations rely heavily on over-the-cloud management for their production configurations. Azure Config Manager is the platform built for exactly this — giving organizations a single place to author, deploy, and monitor configurations across their entire manufacturing footprint.</p>
+        <p class="challenge">
+          <span class="c-orange">The challenge</span> now<br>
+          is to enable <span class="c-cyan">remote management</span><br>
+          while retaining the <span class="c-cyan">tangible context.</span>
+        </p>
+      </div>
+      <div class="product__shot">
+        <img src="assets/img127.png" alt="Azure Config Manager — Configure screen listing production lines">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANIMATED / FLATTENED FRAMES ============ -->
+  <!-- ============ WHY HIERARCHY MATTERS (animated stack) ============ -->
+  <section class="hier">
+    <div class="hier__art">
+      <div class="hier__stage" data-step="6" aria-label="Stack of infrastructure layers building up: Global Operations, Region, Factory, Line, Machine, Solution" role="img">
+        <img class="hier__shadow" src="assets/h-shadow.svg" alt="">
+        <div class="hier__stack">
+          <div class="slab" style="top:285.69px;z-index:1"><span>Global Operations</span></div>
+          <div class="slab" style="top:247.37px;z-index:2"><span>Region</span></div>
+          <div class="slab" style="top:209.04px;z-index:3"><span>Factory</span></div>
+          <div class="slab" style="top:170.71px;z-index:4"><span>Line</span></div>
+          <div class="slab" style="top:132.38px;z-index:5"><span>Machine</span></div>
+          <div class="slab" style="top:94.05px;z-index:6"><span>Solution</span></div>
+          <img class="hier__icon" src="assets/h-icon0.png" alt="" style="left:46px;top:182px;width:160px;height:160px">
+          <img class="hier__icon" src="assets/h-icon1.png" alt="" style="left:45.36px;top:138.39px;width:160px;height:160px">
+          <img class="hier__icon" src="assets/h-icon2.png" alt="" style="left:45.58px;top:100.64px;width:160px;height:160px">
+          <img class="hier__icon" src="assets/h-icon3.png" alt="" style="left:45.1px;top:99.61px;width:160px;height:128px">
+          <img class="hier__icon" src="assets/h-icon4.png" alt="" style="left:45.87px;top:20.61px;width:160px;height:160px">
+          <img class="hier__icon" src="assets/h-icon5.png" alt="" style="left:55px;top:-9px;width:142px;height:142px">
+        </div>
+        <p class="hier__tag">Tangible<br>Infrastructure<br>Hierarchy</p>
+      </div>
+    </div>
+    <div class="hier__copy">
+      <h2>Why hierarchy matters</h2>
+      <p>Every product is built through nested layers, each dependent on the one below it, and at every layer, multiple IoT devices need <span class="c-sky">precise configuration,</span> so the product coming out is exactly the same across the globe.</p>
+      <p>While IT teams manage the overall platform, individual equipment owners are responsible for configuring the resources within their own locations.</p>
+    </div>
+  </section>
+  <!-- ============ PAIN POINTS (auto-cycling + clickable) ============ -->
+  <section class="pain" data-step="1">
+    <div class="pain__bg" aria-hidden="true">
+      <span class="pain__l2"></span>
+      <img class="pain__ell" src="assets/p-ell47.svg" alt="">
+      <img class="pain__ell" src="assets/p-ell48.svg" alt="">
+      <span class="pain__blend"></span>
+    </div>
+    <div class="pain__left">
+      <h2 class="pain__title">Configuring hundreds of infrastructure often means...</h2>
+      <div class="pain__list" role="tablist" aria-label="Pain points">
+        <button class="pain__item" role="tab" id="pain-t1" aria-controls="pain-panel" aria-selected="true" data-i="1">Digging through lists manually</button>
+        <button class="pain__item" role="tab" id="pain-t2" aria-controls="pain-panel" aria-selected="false" data-i="2" tabindex="-1">Losing track of where you are</button>
+        <button class="pain__item" role="tab" id="pain-t3" aria-controls="pain-panel" aria-selected="false" data-i="3" tabindex="-1">Discovering errors too late</button>
+        <button class="pain__item" role="tab" id="pain-t4" aria-controls="pain-panel" aria-selected="false" data-i="4" tabindex="-1">Doing repetitive tasks</button>
+      </div>
+    </div>
+    <div class="pain__right">
+      <div class="pill" id="pain-panel" role="tabpanel" aria-live="polite">
+        <div class="pill__text">
+          <p class="pill__k">The platform should</p>
+          <p class="pill__v" data-i="1" style="width:300px">Clearly show relationships between resources</p>
+          <p class="pill__v" data-i="2" style="width:304px">Preserve context while navigating deep hierarchies</p>
+          <p class="pill__v" data-i="3" style="width:304px">Help identify issues before deployment</p>
+          <p class="pill__v" data-i="4" style="width:340px">Give intelligent suggestions and recommendations</p>
+        </div>
+        <img class="pill__icon" data-i="1" src="assets/p-icon1.png" alt="" style="left:327px;top:-147.7px;width:441px;height:441px">
+        <img class="pill__icon" data-i="2" src="assets/p-icon2.png" alt="" style="left:327px;top:-136.7px;width:439px;height:439px">
+        <img class="pill__icon pill__icon--flip" data-i="3" src="assets/p-icon3.png" alt="" style="left:329px;top:-159.71px;width:471px;height:471px">
+        <img class="pill__icon pill__icon--flip" data-i="4" src="assets/p-icon4.png" alt="" style="left:341px;top:-129.7px;width:441px;height:441px">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DESIGN CHALLENGE ============ -->
+  <section class="dchallenge">
+    <img class="dchallenge__blob" src="assets/ell48.svg" alt="" aria-hidden="true">
+    <div class="wrap dchallenge__inner">
+      <div class="needs">
+        <div class="need">
+          <div class="need__art need__art--user"><img src="assets/img140.png" alt=""></div>
+          <p class="need__text">Users need a clear, visual infrastructure hierarchy to understand <b>what</b> they are configuring, <b>where</b> it is located, and <b>how</b> it connects to other components.</p>
+          <span class="need__tag" style="background-image:linear-gradient(180.43deg,#3d64d7 1.35%,#407ada 98.65%)">for the user</span>
+        </div>
+        <div class="need">
+          <div class="need__art need__art--system"><img src="assets/img141.png" alt=""></div>
+          <p class="need__text">Different factories follow <b>different hierarchical models</b>, so the solution must accommodate varying structures while still maintaining a consistent experience.</p>
+          <span class="need__tag" style="background-image:linear-gradient(180.36deg,#2b63d5 1.35%,#286ed5 98.65%)">for the system</span>
+        </div>
+      </div>
+
+      <div class="hmw">
+        <h2 class="hmw__tag">The Design Challenge</h2>
+        <p class="hmw__text">How might we design a system that provide users with clear hierarchical context at a glance by showing what infrastructure they need to configure, where it is located, and how it relates to other infrastructures, while also accommodating all companies having different number of levels of hierarchy?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECT STATUS (NDA) ============ -->
+  <section class="status">
+    <div class="status__rows" aria-hidden="true">
+      <div class="status__row"><div class="shot"><img src="assets/l-shot1.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot2.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot3.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot2.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot4.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot1.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot3.jpg" alt="" loading="lazy"></div></div>
+      <div class="status__row"><div class="shot"><img src="assets/l-shot2.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot4.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot1.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot3.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot2.jpg" alt="" loading="lazy"></div><div class="shot"><img src="assets/l-shot3.jpg" alt="" loading="lazy"></div></div>
+    </div>
+    <div class="win" role="group" aria-labelledby="win-title">
+      <div class="win__bar">
+        <p class="win__title" id="win-title">Project Status</p>
+        <div class="win__btns" aria-hidden="true">
+          <img src="assets/l-btn-min.svg" alt=""><img src="assets/l-btn-max.svg" alt=""><img src="assets/l-btn-close.svg" alt="">
+        </div>
+      </div>
+      <div class="win__body">
+        <div class="win__head">
+          <h2>The interesting part is yet to come...</h2>
+          <div class="win__folder"><img src="assets/l-folder.png" alt=""></div>
+        </div>
+        <div class="win__progress" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuetext="Still loading">
+          <span></span><span></span><span></span><span></span><span class="win__blink"></span>
+        </div>
+        <div class="win__text">
+          <p class="win__nda">Unfortunately, some parts of this project can't be shared publicly due to NDA with Microsoft.</p>
+          <p>Curious to know more? Feel free to reach out at <a href="mailto:yuva.gharat306@gmail.com">yuva.gharat306@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAKEAWAYS ============ -->
+  <section class="takeaways">
+    <div class="wrap takeaways__inner">
+      <div class="divider">
+        <img class="divider__dot" src="assets/line61.svg" alt="">
+        <img class="divider__line" src="assets/line62.svg" alt="">
+        <h2 class="divider__label divider__label--soft">My Takeaways</h2>
+        <img class="divider__line" src="assets/line60.svg" alt="">
+        <img class="divider__dot" src="assets/line63.svg" alt="">
+      </div>
+
+      <div class="lessons">
+        <article class="lesson">
+          <p>Enterprise products are designed for evolving systems. I learnt designing for scalability across diverse environments.</p>
+          <div class="lesson__art lesson__art--scale"><img src="assets/img142.png" alt=""></div>
+          <h3 class="lesson__tag">Design for Scale</h3>
+        </article>
+        <article class="lesson">
+          <p>Complexity is inevitable in enterprise software. I learnt reducing complexity is organising it, and not removing it.</p>
+          <div class="lesson__art lesson__art--clarity"><img src="assets/img147.png" alt=""></div>
+          <h3 class="lesson__tag">Design for Clarity</h3>
+        </article>
+        <article class="lesson">
+          <p>Apart from AI integration in the solution, I learnt making it a part of my design process from research to refining solutions.</p>
+          <div class="lesson__art lesson__art--ai"><img src="assets/img143.png" alt=""></div>
+          <h3 class="lesson__tag">Design with AI</h3>
+        </article>
+        <article class="lesson">
+          <p>The best decisions weren't mine alone. They came from working closely with other designers and product managers.</p>
+          <div class="lesson__art lesson__art--team"><img src="assets/img144.png" alt=""></div>
+          <h3 class="lesson__tag">Design is a Team Sport</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEMORIES (9-frame photo collage) ============ -->
+  <section class="mem">
+    <div class="wrap">
+      <figure class="mem__box">
+        <figcaption class="mem__tag">and a lot of memories</figcaption>
+        <div class="mem__canvas" role="img" aria-label="Photos from the internship: selfies, a pizza lunch, the team posing at Microsoft IDC, sketches, and office moments">
+          <div class="mem__tile is-on" data-f="1 2 3 4" style="left:80.735%;top:52.842%;width:19.265%;height:47.117%"><img class="mem__img" src="assets/mem/p139.jpg" alt="" loading="lazy"></div>
+          <div class="mem__tile is-on" data-f="1 2" style="left:80.735%;top:0.124%;width:19.265%;height:47.282%"><img class="mem__img" src="assets/mem/p140.jpg" alt="" loading="lazy"></div>
+          <div class="mem__tile is-on" data-f="1 2" style="left:58.244%;top:0.124%;width:20.072%;height:99.835%"><img class="mem__img mem__img--crop" src="assets/mem/p144.jpg" alt="" loading="lazy" style="left:-43.43%;top:0%;width:202.9%;height:100%"></div>
+          <div class="mem__tile is-on" data-f="1 7 8 9" style="left:0%;top:-0.041%;width:28.943%;height:40.362%"><img class="mem__img mem__img--crop" src="assets/mem/p138.jpg" alt="" loading="lazy" style="left:-1.24%;top:-0.05%;width:101.24%;height:100.1%"></div>
+          <div class="mem__tile is-on" data-f="1 7 8 9" style="left:30.287%;top:0.124%;width:25.717%;height:40.198%"><img class="mem__img mem__img--crop" src="assets/mem/p137.jpg" alt="" loading="lazy" style="left:-11.15%;top:-0.05%;width:111.15%;height:100.1%"></div>
+          <div class="mem__tile is-on" data-f="1 2 3 9" style="left:0%;top:43.946%;width:56.004%;height:56.013%"><img class="mem__img mem__img--crop" src="assets/mem/pios.jpg" alt="" loading="lazy" style="left:-18.91%;top:-47.64%;width:123.61%;height:170.26%"></div>
+          <div class="mem__tile" data-f="2 3 4 5 6" style="left:0%;top:0%;width:15.95%;height:40.198%"><img class="mem__img mem__img--crop" src="assets/mem/p154.jpg" alt="" loading="lazy" style="left:-3.19%;top:-0.34%;width:103.37%;height:100.48%"></div>
+          <div class="mem__tile" data-f="2 3 4 5 6" style="left:18.011%;top:-0.041%;width:37.993%;height:40.198%"><img class="mem__img mem__img--crop" src="assets/mem/p8493.jpg" alt="" loading="lazy" style="left:-4.11%;top:-24.54%;width:108.23%;height:144.44%"></div>
+          <div class="mem__tile" data-f="3 4 5" style="left:58.333%;top:0.124%;width:41.667%;height:48.435%"><img class="mem__img mem__img--crop" src="assets/mem/p146.jpg" alt="" loading="lazy" style="left:-0.16%;top:0.32%;width:104.4%;height:109.83%"></div>
+          <div class="mem__tile" data-f="3 4" style="left:58.333%;top:52.842%;width:19.982%;height:47.117%"><img class="mem__img mem__img--crop" src="assets/mem/p145.jpg" alt="" loading="lazy" style="left:0%;top:-4.4%;width:100.69%;height:110.69%"></div>
+          <div class="mem__tile" data-f="4 5 6 7 8" style="left:0%;top:44.11%;width:31.81%;height:55.848%"><img class="mem__img mem__img--crop" src="assets/mem/p142.jpg" alt="" loading="lazy" style="left:-9.88%;top:-9.26%;width:149.31%;height:116.99%"></div>
+          <div class="mem__tile" data-f="4 5 6 7 8" style="left:34.05%;top:44.11%;width:21.953%;height:55.848%"><img class="mem__img mem__img--crop" src="assets/mem/p153.jpg" alt="" loading="lazy" style="left:-3.76%;top:0%;width:103.84%;height:100%"></div>
+          <div class="mem__tile" data-f="5 6 7 8 9" style="left:58.333%;top:52.842%;width:24.104%;height:47.282%"><img class="mem__img mem__img--crop" src="assets/mem/p141.jpg" alt="" loading="lazy" style="left:0%;top:-29.13%;width:104.09%;height:129.14%"></div>
+          <div class="mem__tile" data-f="5 6 7" style="left:83.961%;top:52.842%;width:16.039%;height:47.117%"><img class="mem__img mem__img--crop" src="assets/mem/p155.jpg" alt="" loading="lazy" style="left:-39.25%;top:0%;width:213.09%;height:100%"></div>
+          <div class="mem__tile" data-f="6 7 8 9" style="left:58.333%;top:0.124%;width:41.667%;height:49.259%"><img class="mem__img mem__img--crop" src="assets/mem/p8721.jpg" alt="" loading="lazy" style="left:-0.1%;top:-25.06%;width:107.62%;height:124.96%"></div>
+          <div class="mem__tile" data-f="8 9" style="left:83.871%;top:52.842%;width:16.129%;height:47.117%"><img class="mem__img mem__img--crop" src="assets/mem/p139.jpg" alt="" loading="lazy" style="left:-19.44%;top:-0.12%;width:119.44%;height:100.23%"></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ THANK YOU ============ -->
+  <section class="thanks">
+    <div class="wrap">
+      <div class="divider">
+        <img class="divider__dot" src="assets/line64.svg" alt="">
+        <img class="divider__line" src="assets/line65.svg" alt="">
+        <p class="divider__label divider__label--strong">Thank you for viewing!</p>
+        <img class="divider__line" src="assets/line66.svg" alt="">
+        <img class="divider__dot" src="assets/line67.svg" alt="">
+      </div>
+    </div>
+  </section>
+
+</main>
+<script src="script.js?v=8" defer></script>
+</body>
+</html>

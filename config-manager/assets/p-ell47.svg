@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="873" height="914" viewBox="0 0 873 914" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Ellipse 47" filter="url(#filter0_f_0_6)">
+<use xlink:href="#stroke0_0_6" fill="url(#paint0_linear_0_6)"/>
+<use xlink:href="#stroke0_0_6" fill="url(#paint1_linear_0_6)" fill-opacity="0.3"/>
+</g>
+<defs>
+<filter id="filter0_f_0_6" x="0" y="0" width="873" height="914" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_0_6"/>
+</filter>
+<linearGradient id="paint0_linear_0_6" x1="620.454" y1="410.005" x2="99.4487" y2="398.571" gradientUnits="userSpaceOnUse">
+<stop stop-color="#7627D9"/>
+<stop offset="1" stop-color="#B278ED"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_6" x1="476.415" y1="276.809" x2="622.3" y2="678.319" gradientUnits="userSpaceOnUse">
+<stop stop-color="#914BE2"/>
+<stop offset="1" stop-color="#275ED4"/>
+</linearGradient>
+<path id="stroke0_0_6" d="M746.758 768.926C603.584 913.32 628.314 664.609 437.918 664.609C247.522 664.609 100 479.206 100 377C100 274.795 447.53 326.315 656.355 100C846.751 100 746.758 666.721 746.758 768.926Z"/>
+</defs>
+</svg>
