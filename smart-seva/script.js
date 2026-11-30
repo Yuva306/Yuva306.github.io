@@ -989,6 +989,18 @@
     update();
   })();
 
+  /* ================= RAIL: compact and faded until the cursor nears the right edge ================= */
+  (function () {
+    var rail = $('.rail'); if (!rail) return;
+    var near = false;
+    function setNear(v) { if (v !== near) { near = v; rail.classList.toggle('is-near', v); } }
+    document.addEventListener('mousemove', function (e) {
+      var r = rail.getBoundingClientRect();
+      setNear(e.clientX > window.innerWidth - 150 || (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom));
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { setNear(false); });
+  })();
+
   /* ================= TOP NAVBAR (same behaviour as other case studies) ================= */
   (function () {
     var nav = $('.topnav'); if (!nav) return;

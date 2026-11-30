@@ -1575,3 +1575,9 @@ b { font-weight: 600; }
 .rail a.is-on .rail__tip { color: var(--violet-ink); }
 .rail a.is-on .rail__tip svg, .rail a.is-on .rail__tip svg * { stroke: var(--violet-ink); }
 .rail a, .rail.on-dark a { padding-block: clamp(6px, calc(2.5vh - 2px), 19px); }
+
+/* ================= side index: compact and faded, zooms in near the right edge ================= */
+.rail { transform: translateY(-50%) scale(.5); transform-origin: right center; opacity: .45;
+  transition: transform .35s var(--ease), opacity .3s ease; }
+.rail.is-near, .rail:focus-within { transform: translateY(-50%) scale(1); opacity: 1; }
+.rail.is-hidden { opacity: 0 !important; pointer-events: none; }
