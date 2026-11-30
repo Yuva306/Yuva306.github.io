@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Seva: Grievance Management – Yuva Gharat</title>
+<meta name="description" content="Smart Seva — redesigning Palghar Municipality's digital grievance management portal around five municipal roles. Design Research Project, IDC School of Design, IIT Bombay.">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/icon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..700;1,9..40,400&family=Manrope:wght@300..700&display=swap">
+<link rel="stylesheet" href="style.css?v=37">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <a class="topnav__back" href="../#work" aria-label="Back to work"><img src="../framerusercontent.com/images/z09glKcOPKoNA1T3P0NiVghJYmk.png" width="32" height="32" alt=""></a>
+  <div class="topnav__left"><a class="topnav__name" href="../index.html">Yuva Gharat</a></div>
+  <div class="topnav__right"><p class="topnav__title">Smart Seva<span class="topnav__sub">  |  Palghar Municipality</span></p></div>
+</nav>
+
+<!-- Chapter rail (wide screens) -->
+<nav class="rail" aria-label="Sections">
+  <ol>
+    <li><a href="#context"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Context</span><i class="rail__tick"></i></a></li>
+    <li><a href="#system"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>Proposed system</span><i class="rail__tick"></i></a></li>
+    <li><a href="#research"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.6-4.6"/></svg>Secondary research</span><i class="rail__tick"></i></a></li>
+    <li><a href="#users"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.3A4.5 4.5 0 0 1 21 18.5"/></svg>Primary research</span><i class="rail__tick"></i></a></li>
+    <li><a href="#audit"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 3.5h6v3H9z"/><path d="M9 13l2 2 4-4"/></svg>Analysis</span><i class="rail__tick"></i></a></li>
+    <li><a href="#opportunities"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17h6M10 20h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1 2.2h5.2c0-.9.4-1.7 1-2.2A6 6 0 0 0 12 3z"/></svg>Design opportunities</span><i class="rail__tick"></i></a></li>
+    <li><a href="#model"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M6 8.2v7.6M8 6.8c5 .5 6.5 2.5 8 4M8 17.2c5-.5 6.5-2.5 8-4"/></svg>Conceptual model</span><i class="rail__tick"></i></a></li>
+    <li><a href="#structure"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Tasks, sketches & IA</span><i class="rail__tick"></i></a></li>
+    <li><a href="#first-pass"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Initial design</span><i class="rail__tick"></i></a></li>
+    <li><a href="#identity"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2-.5-1.3.4-2.5 1.8-2.5H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/></svg>Visual identity</span><i class="rail__tick"></i></a></li>
+    <li><a href="#final"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Final design</span><i class="rail__tick"></i></a></li>
+    <li><a href="#lifecycle"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Lifecycle</span><i class="rail__tick"></i></a></li>
+    <li><a href="#testing"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg>User testing</span><i class="rail__tick"></i></a></li>
+    <li><a href="#iteration"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a3.5 3.5 0 0 0-4.7 4.4L4 16.7 7.3 20l5.8-5.8a3.5 3.5 0 0 0 4.4-4.7l-2.2 2.2-2.4-.6-.6-2.4z"/></svg>Reiteration</span><i class="rail__tick"></i></a></li>
+    <li><a href="#reflection"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Reflection</span><i class="rail__tick"></i></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================= COVER (Figma: Frame 4, 1440 × 1077) ================= -->
+<header class="cover">
+  <div class="cover__frame">
+    <h1 class="cover__title">Smart Seva</h1>
+    <p class="cover__sub">A Grievance Management Platform for Municipalities</p>
+    <div class="cover__hand cover__hand--l" aria-hidden="true"><img src="assets/cover_hand_phone.webp" alt="" width="989" height="1590"></div>
+    <div class="cover__hand cover__hand--r" aria-hidden="true"><img src="assets/cover_hands.png" alt="" width="1679" height="937"></div>
+    <span class="cover__backing" aria-hidden="true"></span>
+    <img class="cover__screen" src="assets/cover_screen.png" alt="Smart Seva dashboard on a monitor, beside a phone showing the WhatsApp complaint chatbot" width="1436" height="862">
+    <span class="cover__notch" aria-hidden="true"><img src="assets/cover_notch.svg" alt="" width="68.1724" height="25.5021"></span>
+  </div>
+</header>
+
+<!-- ================= INTRO (Figma: Frame 60, 1440 × 530) ================= -->
+<section class="intro">
+  <div class="intro__info">
+    <span class="intro__bg" aria-hidden="true"><img src="assets/intro_bg.svg" alt="" width="1889" height="625.144"></span>
+    <div class="intro__card">
+      <dl class="intro__meta">
+        <div><dt>Solo Project</dt><dd>DEP501 Design Research Project 1</dd></div>
+        <div><dt>Timeline</dt><dd>Jul ‘26 - Nov ‘26</dd></div>
+        <div><dt>Guide</dt><dd>Prof. Jayesh Pillai</dd></div>
+      </dl>
+      <div class="intro__row">
+        <p class="intro__text">Smart Seva is a municipal grievance-management platform for Palghar Nagarpalika that helps citizens report civic issues and helps municipal staff track, assign, and resolve them faster, addressing a fundamental gap where complaints get logged but rarely followed through to resolution.</p>
+        <ul class="intro__tags" aria-label="Domain and methods">
+          <li class="intro__tag intro__tag--domain">Civic Tech</li>
+          <li class="intro__tag">User Research</li>
+          <li class="intro__tag">Service Design</li>
+          <li class="intro__tag">UI Design</li>
+          <li class="intro__tag">Prototyping</li>
+          <li class="intro__tag">Usability Testing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADOPTION (Figma: Frame 7) ================= -->
+<section class="adopted" aria-label="Adoption">
+  <div class="adopted__row">
+    <img class="adopted__logo" src="assets/palghar_emblem.png" alt="Palghar Municipal Council emblem" width="72" height="72">
+    <p>Adopted by Palghar Municipality</p>
+  </div>
+</section>
+
+<!-- ================= 01 CONTEXT ================= -->
+<section class="sec" id="context">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">Context</p></div>
+      <div class="shead__r"><div class="cols">
+      <p class="lead">Palghar Nagarpalika serves about 90,000 people. Citizens report potholes, leaks, overflowing drains and dead streetlights informally: by telling an official, writing a letter or walking into an office. Nothing is logged, so no one can be held accountable, and citizens lose trust.</p>
+      <p class="muted">I grew up in Palghar and had only ever seen this from the citizen’s side. Smart Seva let me work on the other side: designing for staff who don’t choose to open an app, where the goal is clarity under operational pressure, not engagement.</p>
+    </div></div>
+    </header>
+  </div>
+  <div class="story" data-story>
+    <div class="story__pin">
+      <div class="wrap">
+        <div class="story__titlebox"><h2 class="h2 story__title" aria-live="polite"><span>Issues stay unresolved</span><span class="story__rest"> not because nobody cares, but because <em>nobody keeps a record.</em></span></h2></div>
+        <ol class="comic" aria-label="How a complaint moves today">
+          <li><img src="assets/comic1.webp" alt="A citizen looks at a broken streetlight" width="1100" height="1100"><div class="comic__caps"><p class="comic__cap comic__cap--story">A citizen notices a civic issue, with no clear way to report it.</p><p class="comic__cap comic__cap--gap">No record of complaints</p></div></li>
+          <li><img src="assets/comic2.webp" alt="The citizen tells an official to fix the light" width="1100" height="1100"><div class="comic__caps"><p class="comic__cap comic__cap--story">They mention it to an official, informally. Nothing is logged.</p><p class="comic__cap comic__cap--gap">No official platform to report</p></div></li>
+          <li><img src="assets/comic3.webp" alt="An official at a cluttered desk tries to remember" width="1100" height="1100"><div class="comic__caps"><p class="comic__cap comic__cap--story">Later, the official recalls it, only if they remember.</p><p class="comic__cap comic__cap--gap">No track of resolution</p></div></li>
+          <li><img src="assets/comic4.webp" alt="The streetlight is still broken and a new issue appears" width="1100" height="1100"><div class="comic__caps"><p class="comic__cap comic__cap--story">By then a new issue has come up, and the first still isn’t fixed.</p><p class="comic__cap comic__cap--gap">No proof of resolution</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 PROPOSED SYSTEM ================= -->
+<section class="sec" id="system">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">Proposed system</p></div>
+      <div class="shead__r"><h2 class="h2">One chatbot for citizens, <em>one portal per role</em></h2>
+        <div class="solution">
+      <div class="solution__copy">
+        <p>Citizens raise a complaint on a <b>WhatsApp chatbot</b> with a photo, category and location. Inside the Nagarpalika, a web-based <b>Grievance Management System</b> carries it through the hierarchy until a Supervisor’s fix is verified and the citizen is notified on the same channel.</p>
+      </div>
+    </div></div>
+    </header>
+  </div>
+
+    <div class="flow-story" data-flowstory>
+      <div class="flow-story__pin">
+        <figure class="flowd" role="img" aria-label="Information flow in the proposed solution: a citizen raises a complaint on the WhatsApp chatbot; the Service Operator generates a ticket; the Manager assigns a Supervisor, who supervises field staff fixing the issue and requests closure; the Manager closes the ticket and the citizen receives an update; the Chief Officer and Department Head monitor.">
+          <div class="flowd__canvas">
+            <span class="fd-zone fd-zone--site" data-s="1" style="--x:52;--y:92;--w:494;--h:916"></span><span class="fd-zone fd-zone--gms" data-s="3" style="--x:582;--y:92;--w:1246;--h:916"></span>
+            <svg class="fd-lines" viewBox="40 80 1800 940" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="fd-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fd-head" d="M1 1.5 L9.5 5 L1 8.5 Z" fill="#9f88f2"/></marker><marker id="fd-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="fd-head" d="M1 1.5 L9.5 5 L1 8.5 Z" fill="#cdbff8"/></marker></defs><path class="" data-s="4" d="M459.3 524.2 L584.0 524.2 Q596 524.2 596.0 512.2 L596.0 486.6 Q596 474.6 608.0 474.6 L654 474.6"/><path class="" data-s="5" d="M703 505 L703.0 588.0 Q703 600 715.0 600.0 L1111.9 600.0 Q1123.9 600 1123.9 612.0 L1123.9 651"/><path class="" data-s="6" d="M1123.9 718.3 L1123.9 861"/><path class="" data-s="6" d="M1123.9 928 L1123.9 939.1 Q1123.9 950.2 1111.9 950.2 L553.4 950.2 Q541.4 950.2 541.4 938.2 L541.4 916"/><path class="dash" data-s="6" d="M1147.9 763 L1147.9 813"/><path class="" data-s="7" d="M620.9 894.9 L989 894.9"/><path class="" data-s="8" d="M1026.3 861.4 L1026.3 721"/><path class="" data-s="8" d="M992 684.8 L672.0 684.8 Q660 684.8 660.0 672.8 L660.0 589.4 Q660 577.4 648.0 577.4 L374.5 577.4"/><path class="dash" data-s="9" d="M1147.9 343 L1147.9 393"/><path class="dash" data-s="9" d="M1147.9 553 L1147.9 603"/><path class="dash" data-s="9" d="M1147.9 369 L792.9 369.0 Q780.9 369 780.9 381.0 L780.9 393"/></svg>
+            <span class="fd-label fd-label--site" data-s="1" style="--cx:299;--y:114">Grievance Site</span><div class="fd-img fd-lamp" data-s="1" style="--x:125.6;--y:622.9;--w:346.8;--h:360.3"><img src="assets/flow/lamp.png" alt="" ></div><div class="fd-box fd-citizen" data-s="2" style="--x:89.6;--y:186.1;--w:418.8;--h:420.3">
+  <span class="fd-title">Citizen</span>
+  <div class="fd-crop fd-cit" ><img src="assets/flow/citizen.png" alt=""></div>
+  <div class="fd-crop fd-phone"><img src="assets/flow/phone.png" alt=""></div>
+  <span class="fd-chip fd-chip--grey fd-raise"><i class="fd-n">1</i>Raises complaint via Whatsapp Chatbot</span>
+  <span class="fd-chip fd-chip--grey fd-recv" data-s="8"><i class="fd-n">8</i>Receives update</span>
+</div><span class="fd-label" data-s="3" style="--cx:1205;--y:114">Grievance Management System</span><div class="fd-img fd-screen" data-s="3" style="--x:1360;--y:195;--w:440;--h:329"><img src="assets/flow/screen.png" alt="Sketch of the Service Hub actions screen"></div><div class="fd-box " data-s="4" style="--x:639;--y:396.2;--w:283.8;--h:156.7"><div class="fd-chips"><span class="fd-chip "><i class="fd-n">2</i>Generates<br>ticket</span></div><div class="fd-role"><span>Service Operator</span><img src="assets/flow/so.svg" alt="" style="--vw:85.568;--vh:105.084"></div></div><div class="fd-box " data-s="5" style="--x:976.8;--y:606.4;--w:340.8;--h:156.7"><div class="fd-chips"><span class="fd-chip " data-s="8"><i class="fd-n">7</i>Closes<br>ticket</span><span class="fd-chip "><i class="fd-n">3</i>Assigns<br>supervisor</span></div><div class="fd-role"><span>Manager</span><img src="assets/flow/mgr.svg" alt="" style="--vw:73.559;--vh:105.084"></div></div><div class="fd-box " data-s="6" style="--x:976.8;--y:816.6;--w:340.3;--h:156.7"><div class="fd-chips"><span class="fd-chip " data-s="7"><i class="fd-n">6</i>Requests<br>closure</span><span class="fd-chip "><i class="fd-n">4</i>Supervises<br>fieldwork</span></div><div class="fd-role"><span>Supervisor</span><img src="assets/flow/sup.svg" alt="" style="--vw:82.566;--vh:105.084"></div></div><div class="fd-box fd-staff" data-s="6" style="--x:446.9;--y:692;--w:189.1;--h:229.3">
+  <span class="fd-title">Field Staff</span><span class="fd-sub">(no dedicated software)</span>
+  <img src="assets/flow/staff.svg" alt="" style="--vw:67.387;--vh:105.345">
+  <span class="fd-chip fd-chip--grey fd-fix"><i class="fd-n">5</i>Fixes the issue</span>
+</div><div class="fd-box " data-s="9" style="--x:976.8;--y:186.1;--w:340.8;--h:156.8"><div class="fd-chips"><span class="fd-chip fd-chip--watch">Monitors overall</span></div><div class="fd-role"><span>Chief Officer</span><img src="assets/flow/co.svg" alt="" style="--vw:73.487;--vh:105.187"></div></div><div class="fd-box " data-s="9" style="--x:976.8;--y:396.2;--w:340.8;--h:156.7"><div class="fd-chips"><span class="fd-chip fd-chip--watch">Monitors department</span></div><div class="fd-role"><span>Dept Head</span><img src="assets/flow/dh.svg" alt="" style="--vw:69.076;--vh:105.052"></div></div>
+          </div>
+          <figcaption>Information flow in the proposed solution</figcaption>
+        </figure>
+      </div>
+    </div>
+</section>
+
+<!-- ================= 03 SECONDARY RESEARCH ================= -->
+<section class="sec sec--tint" id="research">
+  <div class="wrap">
+    <div class="vscreen">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">Secondary research</p></div>
+      <div class="shead__r"><h2 class="h2">Taking in complaints is a solved problem. <em>Closing them isn’t.</em></h2>
+        <p class="lead narrow">I reviewed India’s grievance systems (CPGRAMS, Swachhata-MoHUA, BBMP Sahaaya and state WhatsApp chatbots) to see where they hold up and where they break.</p></div>
+    </header>
+
+    <div class="stats" data-stats>
+      <figure class="stat stat--wide">
+        <p class="stat__head"><b class="stat__n">2.7×</b><span class="stat__unit">more pending than resolved</span></p>
+        <p class="stat__desc">CPGRAMS, the Union government’s own platform, carried a backlog of 2,11,701 grievances in April 2026, despite disposing 77,445 that month.</p>
+        <div class="donut" role="img" aria-label="3,67,554 total grievances: 78,408 resolved (21%), 2,11,701 pending (58%), 77,445 disposed (21%)">
+          <div class="donut__ring"><svg viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="donut__track" cx="80" cy="80" r="62"/>
+            <circle class="donut__seg donut__seg--resolved" cx="80" cy="80" r="62" pathLength="100" style="--p:21.33;--o:0"/>
+            <circle class="donut__seg donut__seg--pending" cx="80" cy="80" r="62" pathLength="100" style="--p:57.60;--o:21.33"/>
+            <path class="donut__wiggle donut__wiggle--disposed" pathLength="1" d="M98.53 20.83 L99.11 20.26 L99.68 19.71 L100.26 19.20 L100.83 18.74 L101.38 18.35 L101.90 18.04 L102.41 17.82 L102.88 17.69 L103.31 17.67 L103.71 17.76 L104.07 17.96 L104.38 18.27 L104.65 18.67 L104.88 19.17 L105.07 19.75 L105.22 20.41 L105.33 21.13 L105.42 21.90 L105.49 22.69 L105.54 23.50 L105.58 24.31 L105.62 25.11 L105.67 25.86 L105.73 26.58 L105.81 27.23 L105.92 27.80 L106.06 28.30 L106.25 28.70 L106.48 29.01 L106.77 29.22 L107.10 29.34 L107.49 29.35 L107.92 29.28 L108.42 29.12 L108.95 28.88 L109.54 28.58 L110.16 28.23 L110.81 27.84 L111.48 27.43 L112.18 27.00 L112.87 26.59 L113.57 26.19 L114.25 25.83 L114.91 25.52 L115.54 25.27 L116.12 25.10 L116.67 25.00 L117.15 25.00 L117.58 25.08 L117.94 25.27 L118.24 25.54 L118.47 25.91 L118.64 26.37 L118.74 26.91 L118.78 27.52 L118.77 28.20 L118.71 28.92 L118.61 29.69 L118.49 30.48 L118.34 31.28 L118.19 32.07 L118.04 32.85 L117.90 33.60 L117.79 34.30 L117.71 34.95 L117.68 35.54 L117.70 36.06 L117.79 36.49 L117.94 36.85 L118.16 37.12 L118.46 37.31 L118.83 37.42 L119.27 37.45 L119.79 37.42 L120.37 37.32 L121.00 37.17 L121.69 36.97 L122.42 36.75 L123.17 36.51 L123.95 36.26 L124.72 36.03 L125.49 35.81 L126.24 35.62 L126.95 35.48 L127.62 35.39 L128.24 35.36 L128.78 35.40 L129.26 35.51 L129.65 35.70 L129.96 35.96 L130.18 36.30 L130.32 36.72 L130.37 37.20 L130.34 37.75 L130.23 38.35 L130.06 39.01 L129.83 39.70 L129.55 40.42 L129.24 41.15 L128.91 41.89 L128.57 42.63 L128.23 43.35 L127.92 44.04 L127.64 44.70 L127.41 45.31 L127.24 45.87 L127.14 46.38 L127.12 46.82 L127.18 47.21 L127.33 47.52 L127.57 47.78 L127.91 47.97 L128.33 48.11 L128.84 48.20 L129.42 48.24 L130.08 48.25 L130.79 48.23 L131.55 48.18 L132.34 48.13 L133.15 48.08 L133.96 48.03 L134.76 48.01 L135.53 48.01 L136.26 48.04 L136.93 48.11 L137.53 48.23 L138.06 48.40 L138.49 48.62 L138.83 48.90 L139.06 49.23 L139.20 49.61 L139.23 50.05 L139.16 50.53 L139.00 51.05 L138.76 51.61 L138.43 52.21 L138.04 52.82 L137.60 53.45 L137.12 54.09 L136.62 54.73 L136.11 55.36 L135.61 55.98 L135.14 56.58 L134.72 57.15 L134.35 57.69 L134.05 58.20 L133.83 58.66 L133.70 59.09 L133.67 59.48 L133.74 59.82 L133.91 60.13 L134.19 60.40 L134.57 60.63 L135.04 60.84 L135.60 61.02 L136.23 61.18 L136.93 61.33 L137.68 61.47 L138.46 61.61 L139.25 61.75 L140.05 61.91 L140.83 62.07 L141.58 62.26 L142.28 62.46 L142.92 62.69 L143.47 62.95 L143.94 63.24 L144.31 63.56 L144.57 63.91 L144.72 64.29 L144.76 64.69 L144.69 65.12 L144.51 65.58 L144.22 66.05 L143.85 66.53 L143.39 67.03 L142.86 67.53 L142.28 68.04 L141.66 68.54 L141.02 69.05 L140.38 69.54 L139.75 70.02 L139.15 70.49 L138.60 70.94 L138.11 71.37 L137.70 71.79 L137.37 72.19 L137.14 72.58 L137.02 72.94 L137.01 73.29 L137.10 73.63 L137.31 73.96 L137.62 74.28 L138.03 74.60 L138.53 74.91 L139.10 75.22 L139.74 75.53 L140.44 75.84 L141.16 76.17 L141.90 76.50"/>
+          </svg>
+          <div class="donut__center"><b data-count="367554">3,67,554</b><span>total grievances</span></div></div>
+          <ul class="donut__legend">
+            <li><i class="k-resolved"></i><span>Resolved</span><b data-count="78408">78,408</b><em>21%</em></li>
+            <li><i class="k-pending"></i><span>Pending</span><b data-count="211701">2,11,701</b><em>58%</em></li>
+            <li><i class="k-disposed"></i><span>Disposed</span><b data-count="77445">77,445</b><em>21%</em></li>
+          </ul>
+        </div>
+      </figure>
+      <figure class="stat">
+        <p class="stat__head"><b class="stat__n">36%</b></p>
+        <p class="stat__desc">of citizens stay dissatisfied with cases already marked “resolved”</p>
+        <div class="pgrid pgrid--faces" role="img" aria-label="Pictogram of 100 faces: 36 sad faces for dissatisfied citizens, 64 neutral faces"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="f-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#e4e4e9"/><circle cx="8.6" cy="10" r="1.25" fill="#a9a9b4"/><circle cx="15.4" cy="10" r="1.25" fill="#a9a9b4"/><path d="M8.4 14.6 Q12 17.4 15.6 14.6" fill="none" stroke="#a9a9b4" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="f-sad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#fbd5d6"/><circle cx="8.6" cy="10" r="1.25" fill="#d9555a"/><circle cx="15.4" cy="10" r="1.25" fill="#d9555a"/><path d="M8.4 16.6 Q12 13.6 15.6 16.6" fill="none" stroke="#d9555a" stroke-width="1.5" stroke-linecap="round"/></symbol></defs></svg><i class="on" style="--i:0"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:1"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:2"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:3"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:4"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:5"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:6"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:7"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:8"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:9"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:10"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:11"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:12"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:13"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:14"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:15"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:16"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:17"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:18"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:19"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:20"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:21"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:22"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:23"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:24"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:25"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:26"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:27"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:28"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:29"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:30"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:31"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:32"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:33"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:34"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i class="on" style="--i:35"><svg viewBox="0 0 24 24"><use href="#f-ok"/><use class="sad" href="#f-sad"/></svg></i><i style="--i:36"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:37"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:38"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:39"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:40"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:41"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:42"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:43"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:44"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:45"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:46"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:47"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:48"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:49"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:50"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:51"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:52"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:53"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:54"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:55"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:56"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:57"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:58"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:59"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:60"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:61"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:62"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:63"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:64"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:65"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:66"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:67"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:68"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:69"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:70"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:71"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:72"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:73"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:74"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:75"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:76"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:77"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:78"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:79"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:80"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:81"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:82"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:83"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:84"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:85"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:86"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:87"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:88"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:89"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:90"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:91"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:92"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:93"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:94"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:95"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:96"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:97"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:98"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i><i style="--i:99"><svg viewBox="0 0 24 24"><use href="#f-ok"/></svg></i></div>
+      </figure>
+      <figure class="stat">
+        <p class="stat__head"><b class="stat__n">1 in 10</b></p>
+        <p class="stat__desc">daily Swachhata complaints in Jaipur turned out to be fake; others closed with no fieldwork</p>
+        <div class="tcards" role="img" aria-label="One of ten complaint cards flagged as fake"><span class="tcard" style="--i:0"><i></i><b></b><b></b></span><span class="tcard" style="--i:1"><i></i><b></b><b></b></span><span class="tcard" style="--i:2"><i></i><b></b><b></b></span><span class="tcard" style="--i:3"><i></i><b></b><b></b></span><span class="tcard" style="--i:4"><i></i><b></b><b></b></span><span class="tcard" style="--i:5"><i></i><b></b><b></b></span><span class="tcard tcard--fake" style="--i:6"><i></i><b></b><b></b></span><span class="tcard" style="--i:7"><i></i><b></b><b></b></span><span class="tcard" style="--i:8"><i></i><b></b><b></b></span><span class="tcard" style="--i:9"><i></i><b></b><b></b></span></div>
+      </figure>
+    </div>
+    </div>
+
+    <div class="gaps" data-gaps>
+      <div class="gaps__pin">
+        <div class="gaps__head" aria-hidden="true"><span>The gap</span><span></span><span>Design opportunity</span></div>
+        <ol class="gaps__list">
+          <li class="gap" style="--i:0">
+            <div class="gap__l"><span class="gap__n">01</span><div><h4>Registering ≠ acting</h4><p>Complaints stall in routing and follow-up.</p></div></div>
+            <span class="gap__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <div class="gap__r"><p>Track tickets, flag overdue ones, follow up.</p></div>
+          </li>
+          <li class="gap" style="--i:1">
+            <div class="gap__l"><span class="gap__n">02</span><div><h4>Proof of work is the weakest link</h4><p>Tickets get marked resolved without the work.</p></div></div>
+            <span class="gap__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <div class="gap__r"><p>Manager reviews before/after photos before closing.</p></div>
+          </li>
+          <li class="gap" style="--i:2">
+            <div class="gap__l"><span class="gap__n">03</span><div><h4>Each role needs its own view</h4><p>Working systems split citizen, monitor and field views.</p></div></div>
+            <span class="gap__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <div class="gap__r"><p>A separate portal for each of the five roles.</p></div>
+          </li>
+          <li class="gap" style="--i:3">
+            <div class="gap__l"><span class="gap__n">04</span><div><h4>Inactivity must be visible</h4><p>Platforms die when nobody keeps them running.</p></div></div>
+            <span class="gap__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <div class="gap__r"><p>Show workload and activity at every level.</p></div>
+          </li>
+          <li class="gap" style="--i:4">
+            <div class="gap__l"><span class="gap__n">05</span><div><h4>Trust needs a visible trail</h4><p>Every touchpoint shaped whether citizens trusted the system.</p></div></div>
+            <span class="gap__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+            <div class="gap__r"><p>A clear status and record of every action.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 USERS ================= -->
+<section class="sec" id="users">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">Primary research</p></div>
+      <div class="shead__r"><h2 class="h2">Five roles. Same tickets. <em>Very different days.</em></h2>
+        <p class="lead narrow">I spoke to Palghar’s department heads about how complaints move today, and to the development team about how the first version was built. The clearest finding: each role spends a very different share of its day on grievances.</p></div>
+    </header>
+
+    <div class="roles" data-roles>
+      <nav class="rtree" role="tablist" aria-label="Roles, by reporting hierarchy" aria-orientation="vertical"><p class="rtree__title">Reporting hierarchy</p><svg class="rtree__lines" aria-hidden="true"></svg></nav>
+      <div class="roles__body">
+        <article class="role role--v2" id="role-panel" role="tabpanel" aria-live="polite">
+          <div class="role__who">
+            <img class="role__img" alt="" width="420" height="600">
+            <h3 class="role__name"></h3>
+            <p class="role__count"></p>
+          </div>
+          <div class="role__duty">
+            <p class="role__k">Grievance duties</p>
+            <p class="role__duties"></p>
+          </div>
+          <div class="role__donut" role="img">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rd__track" cx="60" cy="60" r="48"/><circle class="rd__arc" cx="60" cy="60" r="48" pathLength="100"/></svg>
+            <div class="rd__c"><b class="rd__v"></b><span>of their duties</span></div>
+          </div>
+          <div class="role__painbox">
+            <p class="role__k role__k--pain">Pain point</p>
+            <p class="role__pain"></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 AUDIT ================= -->
+<section class="sec sec--dark" id="audit">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow eyebrow--lime">Analysis</p></div>
+      <div class="shead__r"><h2 class="h2">Auditing the first version, role by role</h2></div>
+    </header>
+    <div class="methods">
+      <div class="method"><p class="method__n">01</p><h3>UX audit</h3><p>Used each role’s screens the way that role would, day to day, noting friction as it happened.</p></div>
+      <div class="method"><p class="method__n">02</p><h3>Heuristic evaluation</h3><p>Every screen checked against Nielsen’s 10 heuristics, so each breakdown maps to a known principle.</p><p class="method__stat"><b>24</b> findings</p></div>
+      <div class="method"><p class="method__n">03</p><h3>IA audit</h3><p>Mapped the information architecture of all five profiles and flagged misplaced or duplicated content.</p><p class="method__stat"><b>5</b> profiles mapped</p></div>
+    </div>
+
+    <h3 class="h3 mt">Infrastructure Architecture of the first version</h3>
+    <figure class="figjam">
+      <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/board/HTu32sB4kMP8qcifBrfwoc/Maps?node-id=217-2842&amp;embed-host=share&amp;page-selector=false&amp;footer=false&amp;hide-ui=1" title="FigJam board: architecture of the first version of Smart Seva" loading="lazy" allowfullscreen></iframe>
+    </figure>
+
+    <h3 class="h3 mt">Seven recurring issues, cross-checked across methods</h3>
+    <div class="issues">
+      <div class="matrix" role="tablist" aria-label="Key issues">
+        <div class="matrix__head"><span></span><span>UX audit</span><span>Heuristic</span><span>IA audit</span></div>
+      </div>
+      <figure class="issues__shot">
+        <div class="browser browser--dark"><span class="browser__bar"><i></i><i></i><i></i></span><img class="zoom" alt="" width="2000" height="1142"></div>
+        <figcaption></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DESIGN OPPORTUNITIES ================= -->
+<section class="sec sec--opps" id="opportunities">
+  <div class="wrap">
+    <div class="oppbox">
+      <h2 class="oppbox__title">Design Opportunities</h2>
+      <div class="opps">
+      <div class="opp"><h4>Complete role-task coverage</h4><p>Cater to every role’s prioritised tasks, including the Service Hub’s full workflow and a dedicated mobile app for Supervisors.</p></div>
+      <div class="opp"><h4>Restructure the IA</h4><p>Rebuild navigation and grouping around how each role works, not around the database.</p></div>
+      <div class="opp"><h4>A consistent interaction system</h4><p>Standardise recurring components; make tickets searchable and prioritised so no one scans everything by hand.</p></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 MODEL ================= -->
+<section class="sec" id="model">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">Conceptual model</p></div>
+      <div class="shead__r"><h2 class="h2">Taking the bosses <em>out of the ticket’s path</em></h2>
+        <p class="lead narrow">In the old flow, the Department Head was an active step on every single ticket. In the new model, the Chief Officer and Department Head only monitor; allocation and closure sit directly between the Service Hub and the Manager. The model also designs for paths that don’t resolve cleanly the first time.</p></div>
+    </header>
+
+    <div class="flow" data-flow>
+      <div class="seg" role="tablist" aria-label="Flow version">
+        <button role="tab" aria-selected="true" data-v="new">New model</button>
+        <button role="tab" aria-selected="false" data-v="old" tabindex="-1">Old version</button>
+      </div>
+      <div class="fc-frame">
+        <div class="fc" data-v="new" role="img" aria-label="New model flowchart: the citizen reports on WhatsApp; the Service Hub checks for duplicates, raises a ticket and checks department and category; the Manager allocates a Supervisor, who assigns field workers, uploads photos and requests closure; the Manager reviews photos and closes the ticket or assigns a redo; the citizen can request a redo, which the Service Hub checks for credibility before reopening. The Chief Officer and Department Head only monitor."></div>
+        <div class="fc" data-v="old" role="img" aria-label="Old version flowchart: the citizen reports on WhatsApp; the Service Hub raises the ticket and allocates it to the Department Head, who allocates it to a Manager, who allocates a Supervisor; the Supervisor assigns field workers, uploads photos and requests closure; the Manager closes the ticket and the citizen gets an update. The Chief Officer has access to all actions."></div>
+      </div>
+    </div>
+
+    <div class="changes">
+      <div class="change"><h4>Citizens pre-sort their complaint</h4><p>Category and ward are picked at filing (or “I’m not sure”), so the Service Hub confirms instead of working it out from scratch.</p></div>
+      <div class="change"><h4>Duplicates handled at the door</h4><p>The Service Hub’s first task is a duplicate check; a repeat complaint links to the existing ticket.</p></div>
+      <div class="change"><h4>Redo &amp; reopen are first-class</h4><p>A Manager can send unacceptable work back; a citizen can reopen a closure they dispute.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 STRUCTURE ================= -->
+<section class="sec sec--tint" id="structure">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">Tasks → sketches → IA</p></div>
+      <div class="shead__r"><h2 class="h2">Prioritising what each role logs in to do</h2>
+        <p class="lead narrow">Each role’s needs were broken into tasks and ranked P0 (the job they log in for), P1 (frequent) and P2 (occasional). The P0s became each portal’s landing screen; sketches and a per-role IA followed from the ranking.</p></div>
+    </header>
+
+    <div class="prio" data-prio>
+      <div class="pills" role="tablist" aria-label="Role"></div>
+      <div class="prio__stack">
+        <div class="prio__cols" aria-live="polite"></div>
+        <button class="prio__more" type="button" aria-expanded="false" aria-controls="prio-extra"><span>View Sketches and Information Architecture</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="prio__extra" id="prio-extra" hidden>
+          <div class="sketches"></div>
+          <figure class="prio__ia"><img class="zoom" alt="" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 FIRST PASS ================= -->
+<section class="sec sec--dark" id="first-pass">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow eyebrow--lime">Initial design &amp; first evaluation</p></div>
+      <div class="shead__r"><h2 class="h2">A first pass, built for power users</h2>
+        <p class="lead narrow">The first design was dense and dark: attention cards that surface exceptions, a suggested Supervisor on every unassigned ticket, and a Supervisor app built for the phone. Shared screens were designed once and scoped per role.</p></div>
+    </header>
+
+    <div class="collage" role="img" aria-label="Collage of the first-pass dark interface: Chief Officer dashboard, Manager assignment and closure review, Service Hub backlog, map, complaints table and the Supervisor mobile app">
+      <div class="collage__row collage__row--a"><div class="collage__track"><figure class="cshot"><img class="zoom" src="assets/in_dash.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_assign.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot cshot--phone"><img class="zoom" src="assets/in_sup1.webp" alt="" loading="lazy" width="725" height="1568"></figure><figure class="cshot"><img class="zoom" src="assets/in_closure.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_sh.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_map.webp" alt="" loading="lazy" width="1300" height="924"></figure><span class="collage__dup" aria-hidden="true"><figure class="cshot"><img class="zoom" src="assets/in_dash.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_assign.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot cshot--phone"><img class="zoom" src="assets/in_sup1.webp" alt="" loading="lazy" width="725" height="1568"></figure><figure class="cshot"><img class="zoom" src="assets/in_closure.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_sh.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_map.webp" alt="" loading="lazy" width="1300" height="924"></figure></span></div></div>
+      <div class="collage__row collage__row--b"><div class="collage__track"><figure class="cshot"><img class="zoom" src="assets/in_complaints.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot cshot--phone"><img class="zoom" src="assets/in_sup2.webp" alt="" loading="lazy" width="725" height="1568"></figure><figure class="cshot"><img class="zoom" src="assets/in_closure.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_dash.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_map.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_assign.webp" alt="" loading="lazy" width="1300" height="924"></figure><span class="collage__dup" aria-hidden="true"><figure class="cshot"><img class="zoom" src="assets/in_complaints.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot cshot--phone"><img class="zoom" src="assets/in_sup2.webp" alt="" loading="lazy" width="725" height="1568"></figure><figure class="cshot"><img class="zoom" src="assets/in_closure.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_dash.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_map.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_assign.webp" alt="" loading="lazy" width="1300" height="924"></figure></span></div></div>
+    </div>
+
+    <div class="reuse">
+      <div class="reuse__copy">
+        <h3 class="h3">Build once, scope per role</h3>
+        <p>Instead of five separate products, shared screens show each role only what it can see and do. The Supervisor, who works outdoors, gets a separate mobile app.</p>
+      </div>
+      <div class="reuse__table" role="table" aria-label="Which roles use which shared screens">
+        <div role="row" class="reuse__row reuse__row--head"><span role="columnheader">Screen</span><span role="columnheader">CO</span><span role="columnheader">DH</span><span role="columnheader">Mgr</span><span role="columnheader">Sup</span><span role="columnheader">SH</span></div>
+        <div role="row" class="reuse__row"><span role="rowheader">Monitoring dashboard</span><i class="y"></i><i class="y"></i><i></i><i></i><i></i></div>
+        <div role="row" class="reuse__row"><span role="rowheader">Complaints table + sidecar</span><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y r" title="Read-only"></i></div>
+        <div role="row" class="reuse__row"><span role="rowheader">Ticket detail</span><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y"></i></div>
+        <div role="row" class="reuse__row"><span role="rowheader">Map</span><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i></div>
+        <div role="row" class="reuse__row"><span role="rowheader">Alerts sidecar</span><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i></div>
+        <p class="reuse__key"><i class="y"></i> uses &nbsp; <i class="y r"></i> read-only &nbsp; · CO Chief Officer, DH Dept Head, Mgr Manager, Sup Supervisor, SH Service Hub</p>
+      </div>
+    </div>
+
+    <div class="eval">
+      <h3 class="h3">Heuristic evaluation with a Department Head</h3>
+      <p class="muted narrow">Walking a Department Head through Dashboard, Complaints, Assign Supervisors and Profile surfaced five fixes, plus one broader note: the interface felt intimidating for a largely non-digital-native user base. Drag the slider to compare.</p>
+      <div class="ba" data-ba="prelim">
+        <div class="pills pills--dark" role="tablist" aria-label="Findings"></div>
+        <div class="ba__body">
+          <div class="ba__text" aria-live="polite"><p class="ba__tag"></p><h4></h4><p class="ba__k">The issue</p><p class="ba__issue"></p><p class="ba__k">The change</p><p class="ba__change"></p></div>
+          <div class="ba__stage"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 IDENTITY ================= -->
+<section class="sec" id="identity">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">Visual identity</p></div>
+      <div class="shead__r"><p class="lead narrow">The sixth finding reshaped the whole interface. The near-black, power-user look gave way to lighter surfaces, a rounder, more spacious shape language and a friendlier accent pair, while keeping the density oversight work needs.</p></div>
+    </header>
+    <div class="ident">
+      <div class="ident__type">
+        <p class="ident__k">Typeface</p>
+        <p class="ident__aa">Aa</p>
+        <p class="ident__name">DM Sans</p>
+        <p class="muted">Clear at small sizes and neutral across dense tables, KPI tiles and charts.</p>
+      </div>
+      <div class="ident__colors">
+        <p class="ident__k">Colour</p>
+        <div class="swatches">
+          <button class="sw" style="--c:#C6F135" data-hex="#C6F135"><span class="sw__chip"></span><b>Lime</b><code>#C6F135</code><small>Primary actions</small></button>
+          <button class="sw" style="--c:#7440F0" data-hex="#7440F0"><span class="sw__chip"></span><b>Violet</b><code>#7440F0</code><small>Supporting emphasis</small></button>
+          <button class="sw" style="--c:#1A1A1D" data-hex="#1A1A1D"><span class="sw__chip"></span><b>Charcoal</b><code>#1A1A1D</code><small>Base &amp; text</small></button>
+        </div>
+        <p class="ident__k">One time-risk vocabulary, everywhere</p>
+        <div class="risk"><span class="chip chip--red">Overdue</span><span class="chip chip--amber">Near ETR</span><span class="chip chip--green">On track</span></div>
+      </div>
+    </div>
+    <figure class="fig fig--card zoom-wrap"><img class="zoom" src="assets/components.webp" alt="Component library: primary and secondary buttons, tags, checkboxes, radios, toggles, toasts and search fields" loading="lazy" width="2000" height="1191"><figcaption>A few elements from the component library. Built once, reused across all five roles; buttons and tags fully rounded, cards on a larger fixed radius.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 10 FINAL ================= -->
+<section class="sec sec--tint" id="final">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">Final design</p></div>
+      <div class="shead__r"><h2 class="h2">A portal built around <em>each role’s job</em></h2>
+        <p class="lead narrow">Pick a role, then a screen. Every portal opens on its P0 task; shared screens carry the same filters, vocabulary and components.</p></div>
+    </header>
+
+    <div class="final" data-final>
+      <div class="roletabs" role="tablist" aria-label="Role"></div>
+      <div class="final__sub pills" role="tablist" aria-label="Screen"></div>
+      <div class="final__body">
+        <div class="final__stage"></div>
+        <div class="final__notes" aria-live="polite"><h3></h3><ol></ol></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIFECYCLE ================= -->
+<section class="sec" id="lifecycle">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">The lifecycle</p></div>
+      <div class="shead__r"><h2 class="h2">One complaint, four hand-offs</h2>
+        <p class="lead narrow">Every complaint runs one linear path. The Chief Officer and Department Head stay outside it by design, checking in through dashboards and reports, because grievances are only a slice of their job.</p></div>
+    </header>
+    <div class="life" data-life>
+      <ol class="life__steps" role="tablist" aria-label="Lifecycle steps"></ol>
+      <div class="life__body">
+        <div class="life__text" aria-live="polite"><p class="life__who"></p><h3></h3><p class="life__desc"></p><p class="life__alt"></p></div>
+        <div class="life__stage"></div>
+      </div>
+      <div class="life__progress"><span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 TESTING ================= -->
+<section class="sec sec--tint" id="testing">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">User testing</p></div>
+      <div class="shead__r"><h2 class="h2">56 sessions on a fully coded, navigable portal</h2>
+        <div class="cols">
+      <p class="lead">Participants worked through their role’s live portal in my own Test Lab tool, which logged every click and cursor path. Tasks were phrased as goals, never as “click here”, so the task never hinted at the interaction.</p>
+      <p class="muted">Municipal staff were available only to validate the final updates, so the detailed study ran with proxy users. Since it measured usability and functionality rather than domain judgement, tasks were set up so no domain knowledge was needed. The plan of 8 sessions grew to 56 for reliability.</p>
+    </div></div>
+    </header>
+
+    <div class="setup">
+      <div><b>4</b><span>role groups<br><small>CO &amp; DH tested together</small></span></div>
+      <div><b>14</b><span>participants<br>per role group</span></div>
+      <div><b>8</b><span>goal-based<br>tasks</span></div>
+      <div><b>5</b><span>measures: completion, confidence, SUS, heatmap, cursor path</span></div>
+    </div>
+
+    <div class="charts">
+      <figure class="chart">
+        <figcaption><p class="chart-title">Task completion and confidence by role</p><p class="chart-sub">Share of task attempts completed, and average “how sure” rating</p></figcaption>
+        <ul class="legend"><li><i style="--c:var(--violet)"></i>Effectiveness</li><li><i style="--c:var(--olive)"></i>Confidence</li><li><i class="k-thr"></i>80% target</li></ul>
+        <div class="gbar" data-gbar role="img" aria-label="Effectiveness and confidence: Overall 97% and 88%; CO and DH 100% and 96%; Manager 100% and 83%; Supervisor 97% and 86%; Service Hub 93% and 86%"></div>
+        <details class="tableview"><summary>View as table</summary>
+          <table><thead><tr><th>Role</th><th>Effectiveness</th><th>Confidence</th><th>SUS</th></tr></thead>
+          <tbody><tr><td>Overall</td><td>97%</td><td>88%</td><td>80.1</td></tr><tr><td>CO &amp; Dept Head</td><td>100%</td><td>96%</td><td>71.2</td></tr><tr><td>Manager</td><td>100%</td><td>83%</td><td>72.3</td></tr><tr><td>Supervisor</td><td>97%</td><td>86%</td><td>87.2</td></tr><tr><td>Service Hub</td><td>93%</td><td>86%</td><td>87.1</td></tr></tbody></table>
+        </details>
+      </figure>
+      <figure class="chart">
+        <figcaption><p class="chart-title">System Usability Scale by role</p><p class="chart-sub">Modified 10-item SUS · industry benchmark 68</p></figcaption>
+        <div class="sus" data-sus role="img" aria-label="SUS: Overall 80.1 Excellent; CO and DH 71.2 Good; Manager 72.3 Good; Supervisor 87.2 Excellent; Service Hub 87.1 Excellent"></div>
+      </figure>
+    </div>
+
+    <div class="insights">
+      <div class="insight"><b>15–16 pts</b><p>SUS gap between single-action screens (Supervisor 87.2, Service Hub 87.1) and dense oversight dashboards (71.2, 72.3).</p></div>
+      <div class="insight"><b>100% vs 83%</b><p>Managers finished every task but weren’t always sure they’d done it right, pointing back at the Assign Supervisors affordance.</p></div>
+      <div class="insight"><b>96%</b><p>Chief Officer &amp; Department Head confidence, the highest of any role, with perfect completion.</p></div>
+    </div>
+
+    <h3 class="h3 mt">What the heatmaps showed</h3>
+    <div class="hm" data-hm>
+      <div class="hm__list" role="tablist" aria-label="Tasks"></div>
+      <figure class="hm__stage"><div class="hm__img"></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 ITERATION ================= -->
+<section class="sec" id="iteration">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow">Reiteration</p></div>
+      <div class="shead__r"><h2 class="h2">Six changes, each traced to evidence</h2>
+        <p class="lead narrow">Every change below came from a heatmap, a confidence gap or a municipal reviewer. Drag to compare before and after.</p></div>
+    </header>
+    <div class="ba ba--light" data-ba="post">
+      <div class="pills" role="tablist" aria-label="Design changes"></div>
+      <div class="ba__body">
+        <div class="ba__text" aria-live="polite"><p class="ba__tag"></p><h4></h4><p class="ba__k">Evidence</p><p class="ba__issue"></p><p class="ba__k">The change</p><p class="ba__change"></p></div>
+        <div class="ba__stage"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 13 REFLECTION ================= -->
+<section class="sec sec--dark" id="reflection">
+  <div class="wrap">
+    <header class="shead">
+      <div class="shead__l"><p class="eyebrow eyebrow--lime">Reflection</p></div>
+      <div class="shead__r"><h2 class="h2">Match the accountability structure that already exists</h2></div>
+    </header>
+    <div class="reflect">
+      <div class="takeaway"><span>02</span><h3>Fit the institution, don’t replace it</h3><p>Smart Seva’s assign → verify → close sequence works because it mirrors how work already moves through the Nagarpalika informally, rather than imposing an unfamiliar process on staff with limited time.</p></div>
+      <div class="takeaway"><span>03</span><h3>The non-happy path builds credibility</h3><p>Redo and reopen mattered as much to the system’s trustworthiness as the straight assign-resolve-close path.</p></div>
+      <div class="takeaway"><span>04</span><h3>A new kind of user</h3><p>Government officials judge a tool through an existing hierarchy and informal process, not personal preference or team productivity.</p></div>
+      <div class="takeaway"><span>05</span><h3>One clear action beats a dense view</h3><p>The strongest scores came from screens built around a single next step, a pattern worth pushing into the oversight dashboards.</p></div>
+    </div>
+
+    <h3 class="h3 mt">Where it could go next</h3>
+    <ul class="future">
+      <li><b>Citizen status tracker</b>Check stage and closure photos without calling the office.</li>
+      <li><b>Smarter routing</b>Suggest department or Supervisor from history; flag likely ETR breaches early.</li>
+      <li><b>Routine tasks</b>Scheduled drain inspections and water-quality tests inside the Task Monitor, as a Department Head suggested.</li>
+      <li><b>Cross-cycle analytics</b>Seasonal spikes and hotspot wards to inform budget and staffing.</li>
+      <li><b>More services</b>Property tax, trade licences and certificates on the same assign-track-resolve spine.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="end">
+  <div class="wrap end__inner">
+    <p class="end__thanks">Thank you for viewing!</p>
+    <a class="end__next" href="../config-manager/"><span>Next project</span><b>Config Manager · Microsoft →</b></a>
+  </div>
+</footer>
+</main>
+
+<dialog class="lightbox" aria-label="Enlarged image">
+  <button class="lightbox__close" type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script src="script.js?v=16" defer></script>
+</body>
+</html>
