@@ -45,7 +45,8 @@
   var CASE_STUDIES = {
     "smart-seva": "Smart Seva: Grievance Management",
     "config-manager": "Config Manager: Microsoft Internship",
-    "dive": "Dive: UX Study on AI in Education"
+    "dive": "Dive: UX Study on AI in Education",
+    "milan": "Milan: Family Calendar Gadget"
   };
 
   // Guard against the file being included twice on one page.

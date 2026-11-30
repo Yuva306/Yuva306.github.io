@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Analytics: GA4 + Microsoft Clarity + portfolio events. Configure IDs in /analytics.js -->
+<script async src="../analytics.js?v=6"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milan: Family Calendar Gadget – Yuva Gharat</title>
+<meta name="description" content="Milan (मिलन) — a shared calendar gadget that helps Indian middle-class families plan together. Contextual inquiry with 28 people, hardware form, interface and usability testing.">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/icon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300..800&family=Mukta:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=41">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <a class="topnav__back" href="../#work" aria-label="Back to work"><img src="../framerusercontent.com/images/z09glKcOPKoNA1T3P0NiVghJYmk.png" width="32" height="32" alt=""></a>
+  <div class="topnav__left"><a class="topnav__name" href="../index.html">Yuva Gharat</a></div>
+  <div class="topnav__right"><p class="topnav__title">Milan<span class="topnav__sub">  |  Family Calendar Gadget</span></p></div>
+</nav>
+
+<nav class="rail" aria-label="Sections">
+  <ol>
+    <li><a href="#brief"><span class="rail__tip">Brief</span><i class="rail__tick"></i></a></li>
+    <li><a href="#research"><span class="rail__tip">Contextual inquiry</span><i class="rail__tick"></i></a></li>
+    <li><a href="#artefacts"><span class="rail__tip">Work models</span><i class="rail__tick"></i></a></li>
+    <li><a href="#insights"><span class="rail__tip">Insights</span><i class="rail__tick"></i></a></li>
+    <li><a href="#competitors"><span class="rail__tip">Competitors</span><i class="rail__tick"></i></a></li>
+    <li><a href="#opportunities"><span class="rail__tip">Opportunities</span><i class="rail__tick"></i></a></li>
+    <li><a href="#personas"><span class="rail__tip">Personas</span><i class="rail__tick"></i></a></li>
+    <li><a href="#goals"><span class="rail__tip">Usability goals</span><i class="rail__tick"></i></a></li>
+    <li><a href="#ia"><span class="rail__tip">Information architecture</span><i class="rail__tick"></i></a></li>
+    <li><a href="#model"><span class="rail__tip">Conceptual model</span><i class="rail__tick"></i></a></li>
+    <li><a href="#identity"><span class="rail__tip">Identity</span><i class="rail__tick"></i></a></li>
+    <li><a href="#gadget"><span class="rail__tip">The gadget</span><i class="rail__tick"></i></a></li>
+    <li><a href="#screens"><span class="rail__tip">Key screens</span><i class="rail__tick"></i></a></li>
+    <li><a href="#flows"><span class="rail__tip">User flows</span><i class="rail__tick"></i></a></li>
+    <li><a href="#evaluation"><span class="rail__tip">Evaluation</span><i class="rail__tick"></i></a></li>
+    <li><a href="#changes"><span class="rail__tip">Design changes</span><i class="rail__tick"></i></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================= COVER ================= -->
+<header class="cover">
+  <div class="cover__media"><img src="assets/cover.webp" alt="Milan, a white calendar tablet on a wooden stand, sitting on a table beside a stylus" width="1920" height="1199" fetchpriority="high"></div>
+  <div class="wrap cover__inner">
+    <p class="cover__deva" lang="hi" aria-hidden="true">मिलन</p>
+    <h1 class="cover__title">Milan</h1>
+    <p class="cover__sub">A shared calendar gadget that helps Indian families plan their lives <em>together</em></p>
+  </div>
+</header>
+
+<section class="meta" aria-label="Project details">
+  <div class="wrap">
+    <p class="meta__lede">Indian homes still hang a paper calendar in the kitchen, and it does far more than tell the date. It records milk deliveries, exam dates, bills and festivals. Meanwhile each family member keeps their own schedule on their own phone. <b>Milan brings the two together</b>: one shared screen for the family, with the regional calendars, chores and money that the paper calendar used to hold.</p>
+  </div>
+</section>
+
+<!-- ================= BRIEF ================= -->
+<section class="sec" id="brief">
+  <div class="wrap">
+    <p class="eyebrow">The brief</p>
+    <h2 class="h2">One calendar for <em>the whole household</em></h2>
+    <p class="lead narrow">Indian homes have long kept a shared calendar. Today families also stay in sync through WhatsApp groups, shared streaming accounts and shared online calendars. We started from a one-line brief.</p>
+
+    <div class="brief brief--static">
+      <div class="brief__card">
+        <p class="brief__label">Initial design brief</p>
+        <p class="brief__text">Design a hardware gadget that will serve as a calendar tool for shared use in a typical middle-class Indian household.</p>
+        <p class="brief__more">Our research widened it. <a href="#revised">See the revised brief ↓</a></p>
+      </div>
+    </div>
+
+    <div class="process">
+      <h3 class="h3">Three weeks, three phases</h3>
+      <ol class="process__track">
+        <li style="--c:var(--sky)"><span class="process__wk">Week 1</span><b>Understanding the users</b><span class="process__items"><a href="#research">Contextual inquiry</a><a href="#artefacts">Interpretations</a><a href="#artefacts">Work models</a></span></li>
+        <li style="--c:var(--butter)"><span class="process__wk">Week 2</span><b>Narrowing focus</b><span class="process__items"><a href="#insights">Affinity mapping</a><a href="#competitors">Competitor analysis</a><a href="#opportunities">Design opportunities</a><a href="#revised">Revised brief</a><a href="#personas">Personas</a><a href="#goals">Usability goals</a></span></li>
+        <li style="--c:var(--mint)"><span class="process__wk">Week 3</span><b>Design and evaluation</b><span class="process__items"><a href="#ia">Information architecture</a><a href="#screens">Wireframes &amp; prototype</a><a href="#identity">Visual identity</a><a href="#evaluation">User testing</a><a href="#changes">Redesigns</a></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESEARCH ================= -->
+<section class="sec sec--tint" id="research">
+  <div class="wrap">
+    <p class="eyebrow">Contextual inquiry</p>
+    <h2 class="h2">28 people, interviewed <em>where their calendars hang</em></h2>
+    <p class="lead narrow">We visited middle-class homes in Mumbai and in two coastal villages, Ganpatipule and Malgund. Most people used some kind of calendar every day. A few didn’t, and we wanted to know why.</p>
+
+    <div class="demo">
+      <figure class="card chart" data-chart="place">
+        <figcaption><b>Where they live</b><span>Participants by location</span></figcaption>
+        <div class="chart__body"></div>
+      </figure>
+      <figure class="card chart" data-chart="age">
+        <figcaption><b>How old they are</b><span>Participants by age group</span></figcaption>
+        <div class="chart__body"></div>
+      </figure>
+      <figure class="card occ">
+        <figcaption><b>What they do</b><span>15 occupations</span></figcaption>
+        <ul class="chips">
+          <li>Professor</li><li>Lab assistant</li><li>Shop owner</li><li>Hotel manager</li><li>Priest</li><li>PhD scholar</li><li>Student</li><li>Homemaker</li><li>Consultant</li><li>Nutritionist</li><li>Research scientist</li><li>Farmer</li><li>Business owner</li><li>Auto driver</li><li>Advocate</li>
+        </ul>
+      </figure>
+    </div>
+
+    <div class="focus">
+      <h3 class="h3">What we listened for</h3>
+      <ol class="focus__list">
+        <li>How people keep track of their children’s and other family members’ schedules</li>
+        <li>How they use digital calendars compared with paper ones</li>
+        <li>Whether each person has their own way of scheduling, and where it breaks</li>
+        <li>What gets written down, and what is simply remembered</li>
+        <li>How shared events, like a family trip, get planned</li>
+        <li>How people sync and share their events with others</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARTEFACTS / WORK MODELS ================= -->
+<section class="sec" id="artefacts">
+  <div class="wrap">
+    <p class="eyebrow">Interpretation &amp; work models</p>
+    <h2 class="h2">The wall calendar is a <em>family database</em></h2>
+    <p class="lead narrow">We transcribed every visit into user statements and observations, then drew work models to see how people, places and things shape the way a family plans.</p>
+
+    <div class="wall" data-wall>
+      <ul class="wall__grid">
+        <li><img class="zoom" src="assets/f_planner.webp" alt="A printed monthly planner with holidays and expenses written in" width="700" height="1327" loading="lazy"><span>Expenditures, upcoming holidays</span></li>
+        <li><img class="zoom" src="assets/f_wall.webp" alt="Wall calendar with meeting times, venues and a phone number written over the dates" width="1100" height="800" loading="lazy"><span>Meeting timings, venues, phone numbers</span></li>
+        <li><img class="zoom" src="assets/f_december.webp" alt="December wall calendar with exam dates circled" width="1100" height="847" loading="lazy"><span>Daughter’s HS exam schedule</span></li>
+        <li><img class="zoom" src="assets/f_marathi.webp" alt="Marathi almanac calendar with gas and milk payments marked" width="700" height="1244" loading="lazy"><span>Payment of bills: gas and milk</span></li>
+        <li><img class="zoom" src="assets/f_list.webp" alt="Printed list of school holidays with handwritten notes" width="700" height="1456" loading="lazy"><span>School vacations</span></li>
+        <li><img class="zoom" src="assets/f_hindi.webp" alt="Hindi panchang calendar with marks on several dates" width="700" height="1088" loading="lazy"><span>Regional calendar with daily marks</span></li>
+      </ul>
+      <p class="note">Shared calendars we photographed in people’s homes. Tap any photo to enlarge.</p>
+    </div>
+
+    <div class="diary">
+      <div class="diary__head">
+        <h3 class="h3">Artefact model: an office diary</h3>
+        <p class="muted">“Studying in detail what we intend to replace.”</p>
+      </div>
+      <div class="diary__pages">
+        <figure class="diary__page">
+          <img class="zoom" src="assets/diary_l.webp" alt="Diary page with a day's schedule written by hand" width="1100" height="1078" loading="lazy">
+          <figcaption>Front of the diary: 1 page = 1 day</figcaption>
+        </figure>
+        <figure class="diary__page">
+          <img class="zoom" src="assets/diary_r.webp" alt="Diary page used as a month overview with circled dates and red notes" width="1100" height="1078" loading="lazy">
+          <figcaption>Last 12 pages: 1 page = 1 month</figcaption>
+        </figure>
+      </div>
+      <ul class="diary__notes">
+        <li><b>Portability</b><p>A notebook rather than a desk or wall calendar, because entries get made both at home and at work.</p></li>
+        <li><b>Encoding</b><p>Abbreviations for entries that repeat regularly. A private shorthand only the owner can read.</p></li>
+        <li><b>Events across days</b><p>A bracket drawn across several dates shows one event spanning all of them.</p></li>
+        <li><b>Prioritisation</b><p>The most important information is written in red.</p></li>
+        <li class="is-key"><b>Two levels of time</b><p>Each day in detail at the front; each month at a glance at the back. Milan’s Day, Week, Month and Year views come straight from this.</p></li>
+      </ul>
+    </div>
+
+    <div class="cmodels">
+      <div class="cmodels__head">
+        <h3 class="h3">Cultural models</h3>
+        <p class="muted">Who and what pushes on one person’s planning. Red zigzags mark breakdowns.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Cultural models">
+        <button role="tab" aria-selected="true" data-cm="0">Neuroscience researcher, 35</button>
+        <button role="tab" aria-selected="false" data-cm="1">Life insurance consultant, 44</button>
+      </div>
+      <div class="cmodels__body">
+        <figure class="cmodels__fig"><img class="zoom" src="assets/cm_u10.webp" alt="Cultural model for a 35-year-old researcher: husband, daughter, Bengali heritage, Google calendar, WhatsApp, to-do apps around her" width="1400" height="1269" loading="lazy"></figure>
+        <ul class="cmodels__read" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSIGHTS ================= -->
+<section class="sec sec--butter" id="insights">
+  <div class="wrap">
+    <p class="eyebrow">Affinity mapping</p>
+    <div class="cols">
+      <div>
+        <h2 class="h2">Hundreds of notes, <em>eight insights</em></h2>
+        <p class="lead">We grouped every observation on an affinity wall, bottom-up: yellow notes for statements, pink for groupings, blue for the themes they added up to.</p>
+      </div>
+      <figure class="affinity"><img class="zoom" src="assets/affinity.webp" alt="Affinity map with yellow, pink and blue sticky notes in clusters" width="2369" height="1688" loading="lazy"></figure>
+    </div>
+
+    <ul class="notes" data-notes>
+      <li style="--r:-1.5deg"><b>Effective reminders</b><p>Digital reminders are easier to ignore than ones from people. Too many become noise, so they need a priority.</p></li>
+      <li style="--r:1deg"><b>Digital hesitation</b><p>People are too busy to change old habits, the benefit doesn’t feel worth the effort, and schedules keep changing.</p></li>
+      <li style="--r:-.6deg"><b>Seek vs. be found</b><p>Balance the information people go looking for with the information that finds them.</p></li>
+      <li style="--r:1.4deg"><b>Flexible sharing</b><p>Some things, like work schedules, stay private. Others are for the whole family.</p></li>
+      <li style="--r:-1.2deg"><b>Memory &amp; reflection</b><p>Calendars don’t just plan the future. They record the past moments that mattered.</p></li>
+      <li style="--r:.8deg"><b>Goal tracking</b><p>People set goals but lose motivation and lose track of progress.</p></li>
+      <li style="--r:-.9deg"><b>Aesthetic value</b><p>A calendar hangs in the most visible spot at home, so it shapes the room.</p></li>
+      <li style="--r:1.6deg"><b>Tactile experience</b><p>Writing by hand and flipping pages feels natural, and the physical feedback is satisfying.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= COMPETITORS ================= -->
+<section class="sec" id="competitors">
+  <div class="wrap">
+    <p class="eyebrow">Competitor analysis</p>
+    <h2 class="h2">Feature-rich, regional or friendly. <em>Never all three.</em></h2>
+    <p class="lead narrow">We rated five products across seven criteria. Work calendars bury their features, religious calendars bury their information, and smart displays look out of place at home.</p>
+
+    <div class="heat" data-heat>
+      <div class="heat__scroll">
+        <table class="heat__table">
+          <caption class="sr-only">Competitor ratings: Poor, Okay, Good or Outstanding for each criterion</caption>
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <ul class="takes">
+        <li><b>Notion &amp; Google Calendar</b><p>A wide range of features that suit work. But the features are so scattered that most people never find them, and they offer few Indian languages or regional calendars.</p></li>
+        <li><b>Kalnirnay &amp; Jain Panchang</b><p>Very extensive religious information, poorly organised. Showing it all at once clutters the screen and makes things hard to find. Neither connects with daily schedules.</p></li>
+        <li><b>Amazon Echo Show 15</b><p>A home organiser that also streams video and music, shops and runs home surveillance. Mostly easy to use, but the interface isn’t inviting, and its form doesn’t match its identity.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPPORTUNITIES ================= -->
+<section class="sec sec--tint" id="opportunities">
+  <div class="wrap">
+    <p class="eyebrow">Design opportunities</p>
+    <h2 class="h2">Nine places <em>a calendar could do more</em></h2>
+    <ul class="opps">
+      <li><i>01</i><b>Personalised entries</b><p>Learn the family’s habits and suggest details while a new entry is being made.</p></li>
+      <li><i>02</i><b>A notepad that knows the date</b><p>Room to be descriptive, connected to the calendar.</p></li>
+      <li><i>03</i><b>Progress beside the date</b><p>Show daily task progress next to the date tile, so reaching goals feels rewarding.</p></li>
+      <li><i>04</i><b>Filters, not clutter</b><p>Let people see only the information they came for.</p></li>
+      <li><i>05</i><b>Regional &amp; multilingual</b><p>Include regional calendars and an interface in Indian languages.</p></li>
+      <li><i>06</i><b>Reminders that rank themselves</b><p>Prioritise what is near and important, and make it harder to ignore.</p></li>
+      <li><i>07</i><b>Widgets</b><p>Weather, news and to-do lists on the home screen for quick access.</p></li>
+      <li><i>08</i><b>A screensaver worth looking at</b><p>Date, events and to-dos on a custom background when the device is idle.</p></li>
+      <li><i>09</i><b>Import, combine, share</b><p>Bring in schedules and lists from other platforms and formats, and share them back.</p></li>
+    </ul>
+
+    <div class="revised" id="revised">
+      <h3 class="h3">Revised design brief</h3>
+      <p class="muted narrow">The insights and opportunities turned a one-line brief into a tool for the whole household: a ledger, a to-do list and a link to one’s roots.</p>
+      <div class="brief" data-brief>
+        <div class="brief__toggle" role="tablist" aria-label="Brief version">
+          <button role="tab" aria-selected="false" data-v="0">Week 1 · Initial</button>
+          <button role="tab" aria-selected="true" data-v="1">Week 2 · Revised</button>
+          <i class="brief__thumb" aria-hidden="true"></i>
+        </div>
+        <div class="brief__card">
+          <p class="brief__text" aria-live="polite"></p>
+          <ul class="brief__adds" aria-label="What the research added"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PERSONAS ================= -->
+<section class="sec" id="personas">
+  <div class="wrap">
+    <p class="eyebrow">Personas</p>
+    <h2 class="h2">Meet the <em>Mukherjee family</em></h2>
+    <p class="lead narrow">One household, four generations of habits. We combined our participants into a single family so that every design decision had to work for all four of them.</p>
+
+    <div class="fam" data-fam>
+      <figure class="fam__pic">
+        <img src="assets/family.webp?v=2" alt="Illustration of the Mukherjee family: Usha, Shweta, Aarav and Vishal" width="1025" height="821" loading="lazy">
+      </figure>
+      <div class="tabs fam__tabs" role="tablist" aria-label="Family members">
+        <button role="tab" aria-selected="true">Usha</button>
+        <button role="tab" aria-selected="false">Shweta</button>
+        <button role="tab" aria-selected="false">Aarav</button>
+        <button role="tab" aria-selected="false">Vishal</button>
+      </div>
+      <article class="fam__card" aria-live="polite">
+        <div class="fam__top">
+          <img class="fam__face" src="assets/p_usha.webp?v=2" alt="" width="565" height="544">
+          <div><h3 class="fam__name"></h3><p class="fam__role"></p></div>
+        </div>
+        <p class="fam__story"></p>
+        <div class="fam__grid">
+          <div><p class="k">Struggles with</p><p class="fam__pain"></p></div>
+          <div><p class="k">Milan gives them</p><p class="fam__gain"></p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= USABILITY GOALS ================= -->
+<section class="sec sec--tint" id="goals">
+  <div class="wrap">
+    <p class="eyebrow">Usability goals</p>
+    <h2 class="h2">Familiar first, <em>fast second</em></h2>
+    <p class="lead narrow">We scored 30 usability goals from 0 to 5 using Prof. Anirudha Joshi’s Usability Goal Setting Tool. Five scored a full 5, and they shaped the four priorities on the right.</p>
+
+    <div class="goals">
+      <div class="card ug" data-ug>
+        <div class="ug__filters" role="group" aria-label="Filter goals">
+          <button aria-pressed="true" data-f="all">All 30</button>
+          <button aria-pressed="false" data-f="top">Scored 5</button>
+        </div>
+        <div class="ug__chart"></div>
+        <p class="note">Each bar is one goal’s priority score (0–5), grouped by category.</p>
+      </div>
+      <div class="top">
+        <h3 class="h3">Top priority goals</h3>
+        <ol class="top__list">
+          <li><b>Be consistent with existing calendars</b>, so new users find it easy to learn.</li>
+          <li><b>Keep the hierarchy shallow</b>, so the most frequent tasks are quick.</li>
+          <li><b>Give clear feedback</b>, and tolerate and prevent errors.</li>
+          <li><b>Be a pleasure to look at.</b> It will hang in the living room.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IA ================= -->
+<section class="sec" id="ia">
+  <div class="wrap">
+    <p class="eyebrow">Information architecture</p>
+    <h2 class="h2">Wider than it is <em>deep</em></h2>
+    <p class="lead narrow">Grandparents should be able to find things too. So most of the work happens on the homepage, and nothing is more than a few taps away.</p>
+
+    <div class="ia" data-ia>
+      <div class="ia__stats">
+        <div class="card ia__shape">
+          <p class="k">Screens and elements at each level</p>
+          <div class="ia__bars"></div>        </div>
+        <ul class="ia__legend">
+          <li><i class="lg lg--idle"></i>Visible when idle</li>
+          <li><i class="lg lg--home"></i>On the homepage</li>
+          <li><i class="lg lg--click"></i>Opened by a tap</li>
+        </ul>
+      </div>
+      <figure class="ia__map">
+        <img class="zoom" src="assets/ia.webp" alt="Information architecture of Milan: hardware buttons, screensaver and homepage, with the taskbar and Day, Week, Month and Year views branching below" width="2400" height="1313" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONCEPTUAL MODEL ================= -->
+<section class="sec" id="model">
+  <div class="wrap">
+    <p class="eyebrow">Conceptual model</p>
+    <h2 class="h2">One family calendar, <em>wherever you are</em></h2>
+    <p class="lead narrow">The gadget lives at home and holds a family profile with a profile for each member. A companion app lets anyone travelling read and add to the same calendar. Both sync through the cloud.</p>
+    <figure class="cm">
+      <svg viewBox="0 0 900 470" role="img" aria-labelledby="cmTitle">
+        <title id="cmTitle">Gadget at home and app on the go both sync with the cloud, which reaches the internet for calendars</title>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6c7a82"/></marker>
+        </defs>
+        <rect class="cm__zone" x="20" y="286" width="340" height="170" rx="22"/>
+        <text class="cm__zlab" x="40" y="310">Home</text>
+        <rect class="cm__zone" x="540" y="286" width="340" height="170" rx="22"/>
+        <text class="cm__zlab" x="860" y="310" text-anchor="end">Remote</text>
+
+        <path class="cm__flow" d="M240 300 L404 218" marker-end="url(#ah)"/>
+        <path class="cm__flow cm__flow--rev" d="M420 230 L262 312" marker-end="url(#ah)"/>
+        <path class="cm__flow" d="M660 300 L496 218" marker-end="url(#ah)"/>
+        <path class="cm__flow cm__flow--rev" d="M480 230 L638 312" marker-end="url(#ah)"/>
+        <path class="cm__flow" d="M444 132 L444 100" marker-end="url(#ah)"/>
+        <path class="cm__flow cm__flow--rev" d="M458 100 L458 132" marker-end="url(#ah)"/>
+
+        <text class="cm__lab" x="300" y="236" text-anchor="end">Via Wi-Fi</text>
+        <text class="cm__lab cm__lab--sub" x="300" y="254" text-anchor="end">download calendars</text>
+        <text class="cm__lab" x="600" y="236">Via internet</text>
+        <text class="cm__lab cm__lab--sub" x="600" y="254">add items to calendar</text>
+
+        <g class="cm__node"><circle cx="450" cy="50" r="46"/><text x="450" y="80">Internet</text></g>
+        <g class="cm__node"><circle cx="450" cy="186" r="52"/><text x="450" y="208">Cloud</text><text class="cm__small" x="450" y="224">sync</text></g>
+        <g class="cm__node"><rect x="52" y="318" width="110" height="108" rx="12"/><text x="107" y="408">Family</text></g>
+        <g class="cm__node"><rect x="200" y="318" width="110" height="108" rx="12"/><text x="255" y="408">Gadget</text></g>
+        <g class="cm__node"><rect x="590" y="318" width="110" height="108" rx="12"/><text x="645" y="408">App</text></g>
+        <g class="cm__node"><rect x="738" y="318" width="110" height="108" rx="12"/><text x="793" y="408">User</text></g>
+        <path class="cm__link" d="M200 372 L166 372" marker-end="url(#ah)"/>
+        <path class="cm__link" d="M700 372 L734 372" marker-end="url(#ah)"/>
+
+        <g class="cm__ic" aria-hidden="true">
+          <!-- globe -->
+          <circle cx="450" cy="42" r="15"/><ellipse cx="450" cy="42" rx="6.5" ry="15"/><path d="M435 42h30M437.5 34h25M437.5 50h25"/>
+          <!-- cloud -->
+          <path d="M433 182H467A9 9 0 0 0 467 164A13 13 0 0 0 442 160A11 11 0 0 0 433 182Z"/>
+          <!-- family -->
+          <circle cx="92" cy="345" r="6"/><circle cx="122" cy="345" r="6"/><circle cx="107" cy="352" r="4.5"/>
+          <path d="M80 372a12 11 0 0 1 24 0M110 372a12 11 0 0 1 24 0M98 375a9 9 0 0 1 18 0"/>
+          <!-- gadget: tablet with stylus on top -->
+          <rect x="232" y="342" width="46" height="32" rx="5"/><path d="M237 336h28M240 368h30"/>
+          <!-- app: phone -->
+          <rect x="633" y="334" width="24" height="40" rx="5"/><path d="M641 339h8M643 368h4"/>
+          <!-- user -->
+          <circle cx="793" cy="346" r="8"/><path d="M778 374a15 13 0 0 1 30 0"/>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= IDENTITY ================= -->
+<section class="sec sec--identity" id="identity">
+  <div class="intro-band">
+    <div class="intro">
+      <img src="assets/intro.webp" alt="Milan on its wooden base with stylus, wireless charger and wall-mount bracket" width="2000" height="1249" loading="lazy">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cols cols--mid">
+      <div>
+        <h2 class="h2"><span lang="hi">मिलन</span> means <em>coming together</em></h2>
+        <p class="lead">The name says what the gadget is for: bringing a family together, and bringing many calendars into one. The logo’s loop is two lines meeting, a convergence.</p>
+        <img class="logo-card__story" src="assets/name-convergence.svg" alt="The Devanagari letter म for मिलन, a looped convergence mark, and the two overlaid to form the logo" width="680" height="312" loading="lazy">
+      </div>
+      <div class="logo-card">
+        <img src="assets/logo.svg" alt="Milan logo: a looped mark beside the wordmark milan" width="644" height="344">
+      </div>
+    </div>
+    <div class="idk">
+      <div class="idk__type">
+        <p class="k">Typefaces</p>
+        <div class="type"><span class="type__aa" style="font-family:'Nunito Sans'">Aa</span><div><b>Nunito Sans</b><span>Regular, Semibold</span></div></div>
+        <div class="type"><span class="type__aa" style="font-family:Mukta" lang="hi">क</span><div><b>Mukta</b><span>Regular, Medium</span></div></div>
+      </div>
+      <div class="idk__col">
+        <p class="k">Colours</p>
+        <ul class="sw">
+          <li><button data-hex="#D8F6FF" style="--c:#D8F6FF"><i></i><b>#D8F6FF</b><span>Primary</span></button></li>
+          <li><button data-hex="#FFE19B" style="--c:#FFE19B"><i></i><b>#FFE19B</b><span>Secondary</span></button></li>
+          <li><button data-hex="#F6F6F6" style="--c:#F6F6F6"><i></i><b>#F6F6F6</b><span>Background</span></button></li>
+          <li><button data-hex="#FFFFFF" style="--c:#FFFFFF"><i></i><b>#FFFFFF</b><span>Surface</span></button></li>
+          <li><button data-hex="#1E1E1E" style="--c:#1E1E1E"><i></i><b>#1E1E1E</b><span>Primary text</span></button></li>
+          <li><button data-hex="#8E8E8E" style="--c:#8E8E8E"><i></i><b>#8E8E8E</b><span>Secondary text</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GADGET ================= -->
+<section class="sec sec--wood" id="gadget">
+  <div class="wrap">
+    <p class="eyebrow">The gadget</p>
+    <h2 class="h2"><em>Technatural:</em> tech that belongs in an Indian home</h2>
+    <p class="lead narrow">We wanted technology to blend into traditional rooms through organic forms and natural materials: warm wood, rounded corners, soft colour.</p>
+
+    <div class="mood">
+      <figure><img class="zoom" src="assets/mood.webp" alt="Moodboard: Indian interiors with wood, cane, arches and plants" width="1319" height="470" loading="lazy"><figcaption>Moodboard: the homes it lives in</figcaption></figure>
+      <figure><img class="zoom" src="assets/inspo.webp" alt="Inspiration: products mixing wood with technology, such as a wooden mouse and speakers with wooden grilles" width="1300" height="890" loading="lazy"><figcaption>Inspiration: products that pair wood with tech</figcaption></figure>
+    </div>
+
+    <div class="ideate" data-steps>
+      <div class="steps" role="tablist" aria-label="Ideation stages">
+        <button role="tab" aria-selected="true" data-s="0"><i>1</i>Initial concepts</button>
+        <button role="tab" aria-selected="false" data-s="1"><i>2</i>Evolution</button>
+        <button role="tab" aria-selected="false" data-s="2"><i>3</i>Final concept</button>
+      </div>
+      <div class="ideate__stage">
+        <img src="assets/sk_initial.webp" alt="" width="952" height="371" loading="lazy" data-i="0" class="is-on">
+        <img src="assets/sk_evolution.webp" alt="" width="952" height="387" loading="lazy" data-i="1">
+        <img src="assets/sk_final.webp" alt="" width="1103" height="840" loading="lazy" data-i="2">
+      </div>
+      <p class="ideate__cap" aria-live="polite"></p>
+    </div>
+
+    <div class="modes" data-modes>
+      <div class="modes__text">
+        <h3 class="h3">One handle, three ways to use it</h3>
+        <p class="muted">Like the paper calendar it replaces, Milan can hang on a wall or stand on a table. Fold the handle down and it lies at an angle for writing.</p>
+        <div class="modes__btns" role="tablist" aria-label="Ways to use Milan">
+          <button role="tab" aria-selected="true" data-m="0">Hang it</button>
+          <button role="tab" aria-selected="false" data-m="1">Stand it</button>
+          <button role="tab" aria-selected="false" data-m="2">Write on it</button>
+        </div>
+        <p class="modes__cap" aria-live="polite"></p>
+      </div>
+      <figure class="modes__pic">
+        <img src="assets/modes.webp" alt="Three Milans: hanging on a wall from its handle, standing on a table, and lying in a wooden tray for writing" width="1920" height="1199" loading="lazy">
+        <span class="modes__ring" aria-hidden="true"></span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KEY SCREENS ================= -->
+<section class="sec" id="screens">
+  <div class="wrap">
+    <p class="eyebrow">Key screens</p>
+    <h2 class="h2">Everything a family checks, <em>at a glance</em></h2>
+
+    <div class="screens" data-screens>
+      <div class="tabs tabs--wide" role="tablist" aria-label="Key screens">
+        <button role="tab" aria-selected="true" data-k="0">Homepage</button>
+        <button role="tab" aria-selected="false" data-k="1">Finances</button>
+        <button role="tab" aria-selected="false" data-k="2">Compare schedules</button>
+        <button role="tab" aria-selected="false" data-k="3">Screensaver</button>
+        <button role="tab" aria-selected="false" data-k="4">Festive themes</button>
+      </div>
+      <div class="screens__body">
+        <figure class="device">
+          <div class="device__screen">
+            <img src="assets/s_home.webp" alt="" width="1800" height="1138" loading="lazy">
+          </div>
+        </figure>
+        <div class="screens__text" aria-live="polite">
+          <h3 class="h3 screens__t"></h3>
+          <p class="screens__d"></p>
+          <ol class="screens__list"></ol>
+          <p class="screens__why"></p>
+          <div class="screens__theme" hidden>
+            <button aria-pressed="true" data-th="0">Independence Day</button>
+            <button aria-pressed="false" data-th="1">Rakshabandhan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLOWS ================= -->
+<section class="sec sec--tint" id="flows">
+  <div class="wrap">
+    <p class="eyebrow">User flows</p>
+    <h2 class="h2">The same family, <em>after Milan</em></h2>
+
+    <div class="flows" data-flows>
+      <div class="flows__dots" role="tablist" aria-label="Scenarios">
+        <button role="tab" aria-selected="true" aria-label="Shweta: household finances"></button>
+        <button role="tab" aria-selected="false" aria-label="Usha: regional calendars"></button>
+        <button role="tab" aria-selected="false" aria-label="Vishal: companion app"></button>
+      </div>
+      <div class="flows__carousel">
+        <button class="flows__nav flows__nav--prev" type="button" aria-label="Previous scenario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <article class="flows__quote" aria-live="polite">
+          <div class="flows__face"><img src="assets/af_shweta.webp" alt="" width="420" height="420"></div>
+          <p class="flows__s"></p>
+        </article>
+        <button class="flows__nav flows__nav--next" type="button" aria-label="Next scenario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <h3 class="h3 flows__t" aria-live="polite"></h3>
+      <div class="flows__body">
+        <figure class="flows__map"><img class="zoom" src="assets/fl_fin.webp?v=2" alt="" width="1400" height="1328" loading="lazy"></figure>
+        <figure class="flows__screen"><img src="assets/fg_fin.gif?v=2" alt="" width="1318" height="919" loading="lazy"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVALUATION ================= -->
+<section class="sec" id="evaluation">
+  <div class="wrap">
+    <p class="eyebrow">Evaluation</p>
+    <h2 class="h2">Testing with <em>think-aloud</em></h2>
+    <div class="cols">
+      <div>
+        <p class="lead">We gave people four tasks on the prototype and asked them to say what they were thinking as they worked. Their running commentary showed us where they got stuck, frustrated or confused.</p>
+        <h3 class="h3 mt-s">What we wanted to learn</h3>
+        <ul class="qs">
+          <li>Can every member of the family find their way through the interface?</li>
+          <li>Can they find actions like importing and browsing calendars within a minute?</li>
+          <li>Is making a new entry intuitive?</li>
+          <li>Is it learnable for every age group and level of internet use?</li>
+        </ul>
+      </div>
+      <ol class="tasks">
+        <li><i>Task 1</i><p>Your son’s exam schedule is on your phone. <b>Import it into the gadget.</b></p></li>
+        <li><i>Task 2</i><p>You’re on the family’s shared calendar. <b>Add a task to your personal to-do list.</b></p></li>
+        <li><i>Task 3</i><p>Today’s milk was just delivered. <b>Log it, then check this month’s total for milk.</b></p></li>
+        <li><i>Task 4</i><p>You’re planning a family trip. <b>Find a day when everyone is free.</b></p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHANGES ================= -->
+<section class="sec sec--tint" id="changes">
+  <div class="wrap">
+    <p class="eyebrow">Design changes</p>
+    <h2 class="h2">Five things testing <em>made us fix</em></h2>
+    <p class="lead narrow">Each change below came from watching someone get stuck. Drag the handle to compare before and after.</p>
+    <div class="ba" data-ba>
+      <div class="pills" role="tablist" aria-label="Design changes"></div>
+      <div class="ba__body">
+        <div class="ba__text" aria-live="polite">
+          <p class="ba__k">Problem</p><p class="ba__issue"></p>
+          <p class="ba__k ba__k--fix">Solution</p><p class="ba__change"></p>
+        </div>
+        <div class="ba__stage"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <img src="assets/screensaver_render.webp" alt="Milan on its stand showing the photo screensaver with today's events" width="1600" height="999" loading="lazy">
+  <div class="wrap end__inner">
+    <p class="end__thanks">Thanks for coming together with us till the end.</p>
+    <p class="end__team">Yuva Gharat · Arjun Chawla · Manya Wahi · Shashwata Malakar<br><span>Guided by Prof. Anirudha Joshi</span></p>
+  </div>
+</footer>
+</main>
+
+<dialog class="lightbox" aria-label="Enlarged image">
+  <button class="lightbox__close" type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="tip" role="tooltip"></div>
+
+<script src="script.js?v=21" defer></script>
+</body>
+</html>

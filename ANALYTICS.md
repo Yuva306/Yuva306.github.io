@@ -4,12 +4,13 @@ Everything lives in one file, [`analytics.js`](analytics.js), included once in t
 
 | Page | Include |
 |---|---|
-| `index.html` (Home) | `<script async src="./analytics.js?v=5">` |
-| `dive/index.html` | `<script async src="../analytics.js?v=5">` |
-| `smart-seva/index.html` | `<script async src="../analytics.js?v=5">` |
-| `config-manager/index.html` | `<script async src="../analytics.js?v=5">` |
+| `index.html` (Home) | `<script async src="./analytics.js?v=6">` |
+| `dive/index.html` | `<script async src="../analytics.js?v=6">` |
+| `smart-seva/index.html` | `<script async src="../analytics.js?v=6">` |
+| `config-manager/index.html` | `<script async src="../analytics.js?v=6">` |
+| `milan/index.html` | `<script async src="../analytics.js?v=6">` |
 
-When you edit `analytics.js`, bump `?v=` on all four pages so browsers drop the cached copy.
+When you edit `analytics.js`, bump `?v=` on all five pages so browsers drop the cached copy.
 
 **Adding a new case study:** add its folder to `CASE_STUDIES` in `analytics.js`, include the script in its `<head>`, and give its sections an `id` (or `data-analytics-section="name"`).
 
