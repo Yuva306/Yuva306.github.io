@@ -449,9 +449,9 @@
 
   /* ================= BEFORE / AFTER ================= */
   function compare(b, a, phoneMode) {
-    if (phoneMode) return '<div class="cmp cmp--phone"><figure><img class="zoom" src="' + A + b + '.webp" alt="Before" loading="lazy">Before</figure><figure><img class="zoom" src="' + A + a + '.webp" alt="After" loading="lazy">After</figure></div>';
     if (!b) return '<div class="single"><img class="zoom" src="' + A + a + '.webp" alt="New screen" loading="lazy" width="2000" height="1422"><span class="cmp__lbl">New</span></div>';
-    return '<div class="cmp"><img src="' + A + b + '.webp" alt="Before" loading="lazy"><img class="cmp__after" src="' + A + a + '.webp" alt="After" loading="lazy">' +
+    /* phones use the same drag slider, just in a phone-shaped frame */
+    return '<div class="cmp' + (phoneMode ? ' cmp--ph' : '') + '"><img src="' + A + b + '.webp" alt="Before" loading="lazy"><img class="cmp__after" src="' + A + a + '.webp" alt="After" loading="lazy">' +
       '<span class="cmp__line"></span><span class="cmp__knob">‹›</span><span class="cmp__lbl cmp__lbl--b">Before</span><span class="cmp__lbl cmp__lbl--a">After</span>' +
       '<input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>';
   }
@@ -551,19 +551,37 @@
         ['Tickets', 'f_sh_tickets', ['Reuses the same table the Chief Officer’s Tickets screen is built on.', 'A full list of everything raised, not only what this operator reviewed.']]
       ]
     };
-    var rt = $('.roletabs', root), sub = $('.final__sub', root), stage = $('.final__stage', root), notes = $('.final__notes', root), role = 'co';
+    var rt = $('.roletabs', root), stage = $('.final__stage', root), notes = $('.final__notes', root), role = 'co', cur = 0;
     var rbtns = ROLES.map(function (r) { var b = h('button', { class: 'roletab', type: 'button' }, '<img src="' + A + r.img + '.webp" alt="">' + r.short); rt.appendChild(b); return b; });
-    function showScreen(i) {
-      var s = F[role][i], r = ROLES.filter(function (x) { return x.id === role; })[0];
-      stage.innerHTML = Array.isArray(s[1]) ? s[1].map(function (p) { return phone(p, r.name + ': ' + s[0]); }).join('') : browser(s[1], r.name + ': ' + s[0]);
+    var CHEV = function (d) { return '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="' + (d < 0 ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5') + '" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    /* prev / next chevrons that live on the browser bar (or above the phones) */
+    function nav(i, n) {
+      return '<span class="bnav"><button class="bnav__b" type="button" data-d="-1" aria-label="Previous screen">' + CHEV(-1) + '</button>' +
+        '<span class="bnav__c" aria-live="polite">' + (i + 1) + ' / ' + n + '</span>' +
+        '<button class="bnav__b" type="button" data-d="1" aria-label="Next screen">' + CHEV(1) + '</button></span>';
+    }
+    function showScreen(i, focusDir) {
+      var list = F[role], n = list.length;
+      cur = (i + n) % n;
+      var s = list[cur], r = ROLES.filter(function (x) { return x.id === role; })[0];
+      if (Array.isArray(s[1])) {
+        stage.classList.add('final__stage--phones');
+        stage.innerHTML = '<div class="final__pnav">' + nav(cur, n) + '</div><div class="final__phones">' + s[1].map(function (p) { return phone(p, r.name + ': ' + s[0]); }).join('') + '</div>';
+      } else {
+        stage.classList.remove('final__stage--phones');
+        stage.innerHTML = browser(s[1], r.name + ': ' + s[0]);
+        $('.browser__bar', stage).insertAdjacentHTML('beforeend', nav(cur, n));
+      }
       $('h3', notes).textContent = r.name + ' · ' + s[0];
       $('ol', notes).innerHTML = s[2].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+      if (focusDir) { var fb = $('.bnav__b[data-d="' + focusDir + '"]', stage); if (fb) fb.focus(); }
     }
-    tabs(rbtns, function (i) {
-      role = ROLES[i].id; sub.innerHTML = '';
-      var sb = F[role].map(function (s) { var b = h('button', { class: 'pill', type: 'button' }, s[0]); sub.appendChild(b); return b; });
-      tabs(sb, showScreen);
+    stage.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.bnav__b'); if (!b) return;
+      e.stopPropagation();
+      var d = +b.getAttribute('data-d'); showScreen(cur + d, d);
     });
+    tabs(rbtns, function (i) { role = ROLES[i].id; showScreen(0); });
   })();
 
   /* ================= TICKET JOURNEY (five journeys at once, flat grid layers) ================= */
@@ -844,22 +862,44 @@
     ];
     var ol = $('.life__steps', root), stage = $('.life__stage', root), txt = $('.life__text', root), bar = $('.life__progress span', root);
     var DUR = 6500, timer = null, visible = false, paused = false, cur = 0;
-    var btns = L.map(function (l, i) { var li = h('li'); var b = h('button', { class: 'lstep', type: 'button' }, '<b>Step ' + (i + 1) + '</b><span>' + l[1] + '</span>'); li.appendChild(b); ol.appendChild(li); return b; });
+    var btns = L.map(function (l, i) { var li = h('li'); var b = h('button', { class: 'lstep', type: 'button', 'aria-label': 'Step ' + (i + 1) + ': ' + l[1] }, '<span class="lstep__n">' + (i + 1) + '</span><span class="lstep__t">' + l[1] + '</span>'); li.appendChild(b); if (i < L.length - 1) li.appendChild(h('i', { class: 'lline', 'aria-hidden': 'true' }, '<i></i>')); ol.appendChild(li); return b; });
+    function fillOf(i) { return $('.lline i', btns[i].parentNode); }
     function play() {
-      clearTimeout(timer); bar.classList.remove('run'); void bar.offsetWidth;
+      clearTimeout(timer); bar.classList.remove('run');
+      $$('.lline i', ol).forEach(function (f) { f.classList.remove('run'); }); void bar.offsetWidth;
       if (reduce || !visible || paused) return;
-      bar.style.setProperty('--dur', DUR + 'ms'); bar.classList.add('run');
-      timer = setTimeout(function () { sel((cur + 1) % L.length); }, DUR);
+      /* the connector after the current step fills up while it plays */
+      var f = fillOf(cur) || bar;
+      f.style.setProperty('--dur', DUR + 'ms'); f.style.animationPlayState = ''; f.classList.add('run');
+      runEl = f; remain = DUR; t0 = performance.now(); held = false;
+      timer = setTimeout(next, DUR);
     }
+    function next() { sel((cur + 1) % L.length); }
+    /* press and hold anywhere on the stepper to freeze it; let go to carry on from the same point */
+    var runEl = null, remain = DUR, t0 = 0, held = false;
+    function hold() {
+      if (held || !runEl || !runEl.classList.contains('run')) return;
+      held = true; clearTimeout(timer);
+      remain = Math.max(0, remain - (performance.now() - t0));
+      runEl.style.animationPlayState = 'paused';
+    }
+    function release() {
+      if (!held) return;
+      held = false; t0 = performance.now();
+      runEl.style.animationPlayState = '';
+      timer = setTimeout(next, remain);
+    }
+    root.addEventListener('pointerdown', hold);
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { root.addEventListener(ev, release); });
+    window.addEventListener('blur', release);
     var sel = tabs(btns, function (i) {
       cur = i; var l = L[i];
+      btns.forEach(function (b, j) { b.parentNode.classList.toggle('done', j < i); b.parentNode.classList.toggle('on', j === i); });
       txt.innerHTML = '<p class="life__who">' + l[0] + '</p><h3>' + l[1] + '</h3><p class="life__desc">' + l[2] + '</p><p class="life__alt">' + l[3] + '</p>';
       stage.innerHTML = Array.isArray(l[4]) ? l[4].map(function (p) { return phone(p, l[1]); }).join('') : browser(l[4], l[1]);
       play();
     });
-    btns.forEach(function (b) { b.addEventListener('click', function () { paused = true; play(); }); });
-    root.addEventListener('mouseenter', function () { paused = true; play(); });
-    root.addEventListener('mouseleave', function () { paused = false; play(); });
+    /* autoplay keeps running on hover; picking a step restarts the timer from there (sel already calls play) */
     if (io) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; play(); }, { threshold: .4 }).observe(root);
   })();
 
@@ -872,7 +912,7 @@
     D.forEach(function (d, i) {
       html += '<div class="ggrp' + (i === 0 ? ' ggrp--all' : '') + '">' +
         '<span class="gb" style="--c:var(--violet);--h:' + d[1] + '%" data-t="<b>' + d[0] + '</b><br>Effectiveness: ' + d[1] + '%"><span class="gb__v">' + d[1] + '</span></span>' +
-        '<span class="gb" style="--c:var(--olive);--h:' + d[2] + '%" data-t="<b>' + d[0] + '</b><br>Confidence: ' + d[2] + '%"><span class="gb__v">' + d[2] + '</span></span>' +
+        '<span class="gb" style="--c:var(--conf);--h:' + d[2] + '%" data-t="<b>' + d[0] + '</b><br>Confidence: ' + d[2] + '%"><span class="gb__v">' + d[2] + '</span></span>' +
         '<span class="ggrp__lbl">' + d[0] + '</span></div>';
     });
     el.innerHTML = html;
@@ -901,6 +941,9 @@
     el.innerHTML = html;
     watch(el);
   })();
+
+  /* ================= TESTING: headline stats + role matrix (bars grow in on reveal) ================= */
+  watch($('[data-tstats]'));
 
   /* ================= HEATMAPS ================= */
   (function () {

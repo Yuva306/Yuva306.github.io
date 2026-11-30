@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..700;1,9..40,400&family=Manrope:wght@300..700&display=swap">
-<link rel="stylesheet" href="style.css?v=53">
+<link rel="stylesheet" href="style.css?v=83">
 </head>
 <body>
 
@@ -40,7 +40,6 @@
     <li><a href="#lifecycle"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Lifecycle</span><i class="rail__tick"></i></a></li>
     <li><a href="#testing"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg>User testing</span><i class="rail__tick"></i></a></li>
     <li><a href="#iteration"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a3.5 3.5 0 0 0-4.7 4.4L4 16.7 7.3 20l5.8-5.8a3.5 3.5 0 0 0 4.4-4.7l-2.2 2.2-2.4-.6-.6-2.4z"/></svg>Reiteration</span><i class="rail__tick"></i></a></li>
-    <li><a href="#reflection"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg>Reflection</span><i class="rail__tick"></i></a></li>
   </ol>
 </nav>
 
@@ -440,7 +439,6 @@
 
     <div class="final" data-final>
       <div class="roletabs" role="tablist" aria-label="Role"></div>
-      <div class="final__sub pills" role="tablist" aria-label="Screen"></div>
       <div class="final__body">
         <div class="final__stage"></div>
         <div class="final__notes" aria-live="polite"><h3></h3><ol></ol></div>
@@ -482,33 +480,38 @@
     <header class="shead">
       <div class="shead__l"><p class="eyebrow">User testing</p></div>
       <div class="shead__r"><h2 class="h2">56 sessions on a fully coded, navigable portal</h2>
-        <div class="cols">
-      <p class="lead">Participants worked through their role’s live portal in my own Test Lab tool, which logged every click and cursor path. Tasks were phrased as goals, never as “click here”, so the task never hinted at the interaction.</p>
-      <p class="muted">Municipal staff were available only to validate the final updates, so the detailed study ran with proxy users. Since it measured usability and functionality rather than domain judgement, tasks were set up so no domain knowledge was needed. The plan of 8 sessions grew to 56 for reliability.</p>
-    </div></div>
+</div>
     </header>
 
-    <div class="setup">
-      <div><b>4</b><span>role groups<br><small>CO &amp; DH tested together</small></span></div>
-      <div><b>14</b><span>participants<br>per role group</span></div>
-      <div><b>8</b><span>goal-based<br>tasks</span></div>
-      <div><b>5</b><span>measures: completion, confidence, SUS, heatmap, cursor path</span></div>
+    <div class="study">
+      <h3 class="h3">How the study ran</h3>
+      <div class="study__body">
+        <div class="study__text">
+          <p class="lead">Participants worked through their role’s live portal in my own Test Lab tool, which logged every click and cursor path. Tasks were phrased as goals, never as “click here”, so the task never hinted at the interaction.</p>
+          <p class="muted">Municipal staff were available only to validate the final updates, so the detailed study ran with proxy users. Since it measured usability and functionality rather than domain judgement, tasks were set up so no domain knowledge was needed. The plan of 8 sessions grew to 56 for reliability.</p>
+        </div>
+        <div class="setup">
+          <div><b>4</b><span>role groups<br><small>CO &amp; DH tested together</small></span></div>
+          <div><b>14</b><span>participants<br>per role group</span></div>
+          <div><b>8</b><span>goal-based<br>tasks</span></div>
+          <div><b>5</b><span>measures: completion, confidence, SUS, heatmap, cursor path</span></div>
+        </div>
+      </div>
     </div>
 
-    <div class="charts">
-      <figure class="chart">
-        <figcaption><p class="chart-title">Task completion and confidence by role</p><p class="chart-sub">Share of task attempts completed, and average “how sure” rating</p></figcaption>
-        <ul class="legend"><li><i style="--c:var(--violet)"></i>Effectiveness</li><li><i style="--c:var(--olive)"></i>Confidence</li><li><i class="k-thr"></i>80% target</li></ul>
-        <div class="gbar" data-gbar role="img" aria-label="Effectiveness and confidence: Overall 97% and 88%; CO and DH 100% and 96%; Manager 100% and 83%; Supervisor 97% and 86%; Service Hub 93% and 86%"></div>
-        <details class="tableview"><summary>View as table</summary>
-          <table><thead><tr><th>Role</th><th>Effectiveness</th><th>Confidence</th><th>SUS</th></tr></thead>
-          <tbody><tr><td>Overall</td><td>97%</td><td>88%</td><td>80.1</td></tr><tr><td>CO &amp; Dept Head</td><td>100%</td><td>96%</td><td>71.2</td></tr><tr><td>Manager</td><td>100%</td><td>83%</td><td>72.3</td></tr><tr><td>Supervisor</td><td>97%</td><td>86%</td><td>87.2</td></tr><tr><td>Service Hub</td><td>93%</td><td>86%</td><td>87.1</td></tr></tbody></table>
-        </details>
-      </figure>
-      <figure class="chart">
-        <figcaption><p class="chart-title">System Usability Scale by role</p><p class="chart-sub">Modified 10-item SUS · industry benchmark 68</p></figcaption>
-        <div class="sus" data-sus role="img" aria-label="SUS: Overall 80.1 Excellent; CO and DH 71.2 Good; Manager 72.3 Good; Supervisor 87.2 Excellent; Service Hub 87.1 Excellent"></div>
-      </figure>
+    <div class="tstats" data-tstats>
+      <div class="tstats__hero">
+        <div><b>97%</b><span>Effectiveness</span></div>
+        <div><b>88%</b><span>Confidence</span></div>
+        <div><b>80.1</b><span>SUS score</span></div>
+      </div>
+      <div class="tm" role="group" aria-label="Effectiveness, confidence and SUS by role">
+        
+        <span class="tm__metric">CO &amp; Dept Head</span><div class="tm__cell"><b>100%</b><i class="tm__bar"><i style="--w:100%"></i></i></div><div class="tm__cell"><b>96%</b><i class="tm__bar"><i style="--w:96%"></i></i></div><div class="tm__cell"><b>71.2</b><i class="tm__bar"><i style="--w:71.2%"></i></i></div>
+        <span class="tm__metric">Manager</span><div class="tm__cell"><b>100%</b><i class="tm__bar"><i style="--w:100%"></i></i></div><div class="tm__cell"><b>83%</b><i class="tm__bar"><i style="--w:83%"></i></i></div><div class="tm__cell"><b>72.3</b><i class="tm__bar"><i style="--w:72.3%"></i></i></div>
+        <span class="tm__metric">Supervisor</span><div class="tm__cell"><b>97%</b><i class="tm__bar"><i style="--w:97%"></i></i></div><div class="tm__cell"><b>86%</b><i class="tm__bar"><i style="--w:86%"></i></i></div><div class="tm__cell"><b>87.2</b><i class="tm__bar"><i style="--w:87.2%"></i></i></div>
+        <span class="tm__metric">Service Hub</span><div class="tm__cell"><b>93%</b><i class="tm__bar"><i style="--w:93%"></i></i></div><div class="tm__cell"><b>86%</b><i class="tm__bar"><i style="--w:86%"></i></i></div><div class="tm__cell"><b>87.1</b><i class="tm__bar"><i style="--w:87.1%"></i></i></div>
+      </div>
     </div>
 
     <div class="insights">
@@ -530,7 +533,7 @@
   <div class="wrap">
     <header class="shead">
       <div class="shead__l"><p class="eyebrow">Reiteration</p></div>
-      <div class="shead__r"><h2 class="h2">Six changes, each traced to evidence</h2>
+      <div class="shead__r">
         <p class="lead narrow">Every change below came from a heatmap, a confidence gap or a municipal reviewer. Drag to compare before and after.</p></div>
     </header>
     <div class="ba ba--light" data-ba="post">
@@ -543,35 +546,9 @@
   </div>
 </section>
 
-<!-- ================= 13 REFLECTION ================= -->
-<section class="sec sec--dark" id="reflection">
-  <div class="wrap">
-    <header class="shead">
-      <div class="shead__l"><p class="eyebrow eyebrow--lime">Reflection</p></div>
-      <div class="shead__r"><h2 class="h2">Match the accountability structure that already exists</h2></div>
-    </header>
-    <div class="reflect">
-      <div class="takeaway"><span>02</span><h3>Fit the institution, don’t replace it</h3><p>Smart Seva’s assign → verify → close sequence works because it mirrors how work already moves through the Nagarpalika informally, rather than imposing an unfamiliar process on staff with limited time.</p></div>
-      <div class="takeaway"><span>03</span><h3>The non-happy path builds credibility</h3><p>Redo and reopen mattered as much to the system’s trustworthiness as the straight assign-resolve-close path.</p></div>
-      <div class="takeaway"><span>04</span><h3>A new kind of user</h3><p>Government officials judge a tool through an existing hierarchy and informal process, not personal preference or team productivity.</p></div>
-      <div class="takeaway"><span>05</span><h3>One clear action beats a dense view</h3><p>The strongest scores came from screens built around a single next step, a pattern worth pushing into the oversight dashboards.</p></div>
-    </div>
-
-    <h3 class="h3 mt">Where it could go next</h3>
-    <ul class="future">
-      <li><b>Citizen status tracker</b>Check stage and closure photos without calling the office.</li>
-      <li><b>Smarter routing</b>Suggest department or Supervisor from history; flag likely ETR breaches early.</li>
-      <li><b>Routine tasks</b>Scheduled drain inspections and water-quality tests inside the Task Monitor, as a Department Head suggested.</li>
-      <li><b>Cross-cycle analytics</b>Seasonal spikes and hotspot wards to inform budget and staffing.</li>
-      <li><b>More services</b>Property tax, trade licences and certificates on the same assign-track-resolve spine.</li>
-    </ul>
-  </div>
-</section>
-
 <footer class="end">
   <div class="wrap end__inner">
-    <p class="end__thanks">Thank you for viewing!</p>
-    <a class="end__next" href="../config-manager/"><span>Next project</span><b>Config Manager · Microsoft →</b></a>
+    <p class="end__thanks">Status: resolved. Thanks for staying till the end ✓</p>
   </div>
 </footer>
 </main>
@@ -581,6 +558,6 @@
   <img alt="">
 </dialog>
 
-<script src="script.js?v=28" defer></script>
+<script src="script.js?v=35" defer></script>
 </body>
 </html>
