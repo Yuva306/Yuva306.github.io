@@ -20,3 +20,8 @@ kills all interactivity. Run a local server from this folder instead:
     python3 -m http.server 8000
 
 and open http://localhost:8000
+
+## Analytics
+
+Google Analytics 4 and Microsoft Clarity are loaded by `analytics.js`, which every page includes once.
+Setup steps, the event list, a testing checklist and where to find each report are in [ANALYTICS.md](ANALYTICS.md).
