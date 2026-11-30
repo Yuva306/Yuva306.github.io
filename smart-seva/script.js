@@ -467,25 +467,27 @@
     var btns = DATA.map(function (d) { var b = h('button', { class: 'pill', type: 'button' }, d.tab); pills.appendChild(b); return b; });
     tabs(btns, function (i) {
       var d = DATA[i];
-      txt.innerHTML = '<p class="ba__tag">' + d.tag + '</p><h4>' + d.title + '</h4><p class="ba__k">' + (d.k1 || 'The issue') + '</p><p class="ba__issue">' + d.issue + '</p><p class="ba__k">The change</p><p class="ba__change">' + d.change + '</p>';
+      txt.innerHTML = d.sum
+        ? '<p class="ba__tag">' + d.tag + '</p><div class="ba__row"><h4>' + d.title + '</h4><p class="ba__sum">' + d.sum + '</p></div>'
+        : '<p class="ba__tag">' + d.tag + '</p><h4>' + d.title + '</h4><p class="ba__k">' + (d.k1 || 'The issue') + '</p><p class="ba__issue">' + d.issue + '</p><p class="ba__k">The change</p><p class="ba__change">' + d.change + '</p>';
       stage.innerHTML = compare(d.b, d.a, d.phone);
       bindCompare(stage);
     });
   }
   baSection('[data-ba="prelim"]', [
-    { tab: 'Dashboard', tag: 'Visibility of system status', title: 'Show where the backlog is concentrated', b: 'pe1_b', a: 'pe1_a',
+    { tab: 'Dashboard', tag: 'Visibility of system status', title: 'Show where the backlog is concentrated', sum: 'Counts alone didn’t show where the backlog sat. Department tabs now filter the whole panel, and a ranked category breakdown replaces the daily trend.', b: 'pe1_b', a: 'pe1_a',
       issue: 'KPI tiles and a daily trend chart gave counts, but not which categories drove the backlog. Oversight cared about concentration, not history.',
       change: 'Department tabs sit beside the KPI tiles and filter the whole panel; a ranked category breakdown replaced the stacked daily bars.' },
-    { tab: 'Complaints', tag: 'Flexibility & efficiency', title: 'Filters on demand, not up front', b: 'pe2_b', a: 'pe2_a',
+    { tab: 'Complaints', tag: 'Flexibility & efficiency', title: 'Filters on demand, not up front', sum: 'Up-front filters made browsing feel like filling in a form. They now open on demand in a sidecar, leaving the table clear.', b: 'pe2_b', a: 'pe2_a',
       issue: 'Filters sat in the main view, so browsing felt like filling in a form before seeing anything. Hunting for one complaint isn’t the common case.',
       change: 'Filters moved behind a single control that opens a sidecar. The finding also confirmed a dedicated Service Hub role to triage every complaint first.' },
-    { tab: 'Assign supervisors', tag: 'Discoverability & affordance', title: 'Make the interaction visible', b: 'pe3_b', a: 'pe3_a',
+    { tab: 'Assign supervisors', tag: 'Discoverability & affordance', title: 'Make the interaction visible', sum: 'Nobody discovered drag-and-drop unaided. Every ticket now carries a suggested Supervisor and ETR, with “Assign all” and cards that read as draggable.', b: 'pe3_b', a: 'pe3_a',
       issue: 'Drag-and-drop had no visible affordance; nobody discovered it unaided. A failure of recognition over recall.',
       change: 'Each ticket carries a suggested Supervisor and ETR with “Assign all” to preview the outcome; cards read as draggable Kanban tiles.' },
-    { tab: 'Reports', tag: 'Match with real-world needs', title: 'Something to hold on to', b: null, a: 'pe4_a',
+    { tab: 'Reports', tag: 'Match with real-world needs', title: 'Something to hold on to', sum: 'Oversight roles needed records to refer back to, not just a live view. A new Reports tab generates department, manager and supervisor performance on demand.', b: null, a: 'pe4_a',
       issue: 'Chief Officers and Department Heads need records of department performance they can refer back to, not only a live view.',
       change: 'A new Reports tab generates department-, manager- and supervisor-wise performance on demand.' },
-    { tab: 'User profile', tag: 'Visibility of system status', title: 'See workload before assigning', b: null, a: 'pe5_a',
+    { tab: 'User profile', tag: 'Visibility of system status', title: 'See workload before assigning', sum: 'Managers couldn’t see how stretched a Supervisor was before assigning. Profiles now show a Gantt-style view of each active ticket up to its ETR.', b: null, a: 'pe5_a',
       issue: 'Profiles showed basic details but no workload, so a Manager couldn’t tell if a Supervisor was already stretched.',
       change: 'A Gantt-style workload panel shows each active ticket from assignment to ETR, with overdue days highlighted.' }
   ]);
@@ -562,6 +564,273 @@
       var sb = F[role].map(function (s) { var b = h('button', { class: 'pill', type: 'button' }, s[0]); sub.appendChild(b); return b; });
       tabs(sb, showScreen);
     });
+  })();
+
+  /* ================= TICKET JOURNEY (five journeys at once, flat grid layers) ================= */
+  (function () {
+    var root = $('[data-journey]'); if (!root) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = $('.tj__svg', root);
+    function s(tag, attrs, parent, text) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (text != null) e.textContent = text;
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    /* tall rhombi; N grid divisions put intersections on the vertical diagonal every 2·HH/N */
+    var CX = [150, 450, 750, 1050], CY = 262, HW = 138, HH = 222, N = 6;
+    /* ticket = Figma "year-panel" (189 x 76 + 19px stem), drawn at K scale with its marker on the grid point */
+    var K = 0.72, FW = 189, FH = 70, CW = FW * K;
+    var ROLE = [['Citizen', 'On WhatsApp'], ['Service Hub', 'Triages complaints'], ['Manager', 'Assigns & closes'], ['Supervisor', 'Fieldwork & proof']];
+    /* one grid point per journey on the vertical diagonal, spaced so no ticket hides another's marker */
+    var STEP = 2 * HH / N, SLOT = [-2, -1, 0, 1, 2].map(function (k) { return [0, k * STEP]; });
+    /* bg / stem = Figma ticket colours, c = a deeper tint of the same hue for the dotted paths; o = position on the diagonal (top to bottom) */
+    var JN = [
+      { name: 'Happy path', bg: '#e3fb92', stem: '#c6f135', c: '#b4e318', o: 0 },
+      { name: 'Complaint declined', bg: '#d7d7d7', stem: '#d7d7d7', c: '#b3b3b3', o: 4 },
+      { name: 'Duplicate complaint', bg: '#ded4ff', stem: '#ded4ff', c: '#b7a5fb', o: 1 },
+      { name: 'Rework needed', bg: '#ffe890', stem: '#ffe890', c: '#f2cf45', o: 2 },
+      { name: 'Citizen dissatisfied', bg: '#f7bcbc', stem: '#f7bcbc', c: '#ee9191', o: 3 }
+    ];
+    function slotOf(j) { return SLOT[JN[j].o]; }
+
+    /* ---------- static scene: flat grids, junction nodes, labels ---------- */
+    var defs = s('defs', {}, svg);
+    var f = s('filter', { id: 'tj-sh', x: '-30%', y: '-40%', width: '160%', height: '200%' }, defs);
+    s('feDropShadow', { dx: 0, dy: 2, stdDeviation: 4, 'flood-color': '#000', 'flood-opacity': 0.12 }, f);
+    var gPlanes = s('g', {}, svg), gTrails = s('g', {}, svg), gCards = s('g', {}, svg), gTop = s('g', {}, svg);
+    function lerp(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+    function pts(a) { return a.map(function (p) { return p[0] + ',' + p[1]; }).join(' '); }
+    CX.forEach(function (cx, i) {
+      var g = s('g', { class: 'tj-pl' + (i === 0 ? ' tj-pl--cit' : '') }, gPlanes);
+      var L = [cx - HW, CY], T = [cx, CY - HH], R = [cx + HW, CY], B = [cx, CY + HH];
+      var grid = s('g', { class: 'tj-grid' }, g);
+      for (var k = 1; k < N; k++) {
+        var t = k / N, a = lerp(L, B, t), b = lerp(T, R, t), c = lerp(L, T, t), d = lerp(B, R, t);
+        s('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, grid);
+        s('line', { x1: c[0], y1: c[1], x2: d[0], y2: d[1] }, grid);
+      }
+      s('polygon', { class: 'tj-edge', points: pts([L, T, R, B]) }, g);
+      var dots = s('g', { class: 'tj-dots' }, g);
+      for (var u = 1; u < N; u++) for (var v = 1; v < N; v++) {
+        var p = [L[0] + (u / N) * HW + (v / N) * HW, L[1] + (u / N) * HH - (v / N) * HH];
+        s('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 1.8 }, dots);
+      }
+      s('text', { class: 'tj-role', x: cx, y: CY + HH + 34 }, gPlanes, ROLE[i][0]);
+      s('text', { class: 'tj-sub', x: cx, y: CY + HH + 54 }, gPlanes, ROLE[i][1]);
+    });
+    var oy = CY + HH + 78, org = s('g', { class: 'tj-org' }, gPlanes);
+    s('line', { x1: CX[1] - HW, y1: oy, x2: CX[3] + HW, y2: oy }, org);
+    s('line', { x1: CX[1] - HW, y1: oy - 6, x2: CX[1] - HW, y2: oy }, org);
+    s('line', { x1: CX[3] + HW, y1: oy - 6, x2: CX[3] + HW, y2: oy }, org);
+    s('text', { x: CX[2], y: oy + 21 }, org, 'Palghar Municipal Council');
+
+    /* ---------- timing (pauses off-screen, cancellable) ---------- */
+    var token = 0, visible = false, CANCEL = {};
+    function ease(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+    function tween(ms, fn) {
+      var t0 = token;
+      return new Promise(function (res, rej) {
+        if (reduce || ms <= 0) { fn(1); return res(); }
+        var el = 0, last = null;
+        function fr(now) {
+          if (t0 !== token) return rej(CANCEL);
+          if (last !== null && visible) el += Math.min(now - last, 64);
+          last = now;
+          var p = Math.min(1, el / ms); fn(ease(p));
+          if (p < 1) requestAnimationFrame(fr); else res();
+        }
+        requestAnimationFrame(fr);
+      });
+    }
+    function wait(ms) {
+      if (!reduce) return tween(ms, function () {});
+      var t0 = token;
+      return new Promise(function (res, rej) { setTimeout(function () { t0 === token ? res() : rej(CANCEL); }, ms * 1.3); });
+    }
+    function quiet(p) { return p.catch(function () {}); }
+
+    /* ---------- tickets: path name + status; card floats above its grid point ---------- */
+    function floorAt(plane, slot) { return [CX[plane] + slot[0], CY + slot[1]]; }
+    function fit(t, size) {
+      t.style.fontSize = size + 'px';
+      try { var w = t.getComputedTextLength(), max = FW - 32; if (w > max) t.style.fontSize = (size * max / w).toFixed(2) + 'px'; } catch (e) {}
+    }
+    /* Figma layout in its own units; the group is scaled so the stem's marker lands on (0,0) */
+    function panel(parent, j, title, status, msg) {
+      var g = s('g', { transform: 'scale(' + K + ') translate(-95,-88)' }, parent);
+      s('path', { transform: 'translate(89.67,70)', fill: JN[j].stem, d: 'M5.33333 0L4.33333 0L4.33333 18H5.33333H6.33333L6.33333 0L5.33333 0ZM5.33333 12.6667C2.38781 12.6667 0 15.0545 0 18C0 20.9455 2.38781 23.3333 5.33333 23.3333C8.27885 23.3333 10.6667 20.9455 10.6667 18C10.6667 15.0545 8.27885 12.6667 5.33333 12.6667Z' }, g);
+      s('rect', msg ? { class: 'tj-card__box', width: FW, height: FH, rx: 4, fill: '#fff', stroke: JN[j].stem, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', filter: 'url(#tj-sh)' }
+        : { class: 'tj-card__box', width: FW, height: FH, rx: 4, fill: JN[j].bg, filter: 'url(#tj-sh)' }, g);
+      s('rect', { x: 2, y: 34, width: FW - 4, height: 34, rx: 4, fill: msg ? JN[j].bg : '#fff' }, g);
+      var ti = s('text', { class: 'tj-card__title' + (msg ? ' tj-card__title--msg' : ''), x: FW / 2, y: 22 }, g, title);
+      var st = s('text', { class: 'tj-card__status', x: FW / 2, y: 56 }, g, status);
+      fit(ti, msg ? 12 : 14); fit(st, 14);
+      return [ti, st];
+    }
+    function card(j, plane, status, behind) {
+      var p = floorAt(plane, slotOf(j));
+      var g = s('g', { class: 'tj-card', 'data-j': j, opacity: 0 }, gCards);
+      if (behind) { g.parentNode.insertBefore(g, g.parentNode.firstChild); }
+      var inner = s('g', behind ? { transform: 'translate(8,-5)' } : {}, g);
+      var tx = panel(inner, j, JN[j].name, status);
+      var c = { j: j, g: g, ti: tx[0], st: tx[1], plane: plane, x: p[0], y: p[1] };
+      place(c);
+      return c;
+    }
+    function place(c, lift) {
+      c.g.setAttribute('transform', 'translate(' + c.x.toFixed(1) + ',' + (c.y - (lift || 0)).toFixed(1) + ')');
+    }
+    function set(c, status) {
+      c.st.textContent = status; fit(c.st, 14);
+      return quiet(tween(300, function (e) { c.g.setAttribute('opacity', 0.55 + 0.45 * e); }));
+    }
+    function show(c) {
+      return tween(450, function (e) { c.g.setAttribute('opacity', e); place(c, (1 - e) * -10); });
+    }
+
+    /* ---------- connectors: one straight line from a ticket's point on one grid to its point on the next ---------- */
+    /* quadratic arc between two grid points; bends up unless told to bend down */
+    function arc(x0, y0, x1, y1, down) {
+      var dist = Math.abs(x1 - x0) / 300, mx = (x0 + x1) / 2;
+      var my = (y0 + y1) / 2 + (down ? 1 : -1) * (36 + 14 * dist);
+      return {
+        d: 'M' + x0.toFixed(1) + ',' + y0.toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + x1.toFixed(1) + ',' + y1.toFixed(1),
+        at: function (t) { var u = 1 - t; return [u * u * x0 + 2 * u * t * mx + t * t * x1, u * u * y0 + 2 * u * t * my + t * t * y1]; }
+      };
+    }
+    /* dotted connector, revealed through a solid mask; holds 500ms once fully drawn, then fades out over 1.5s */
+    var mid = 0;
+    function connector(j, A) {
+      var id = 'tj-m' + (++mid);
+      var mask = s('mask', { id: id, maskUnits: 'userSpaceOnUse', x: 0, y: -100, width: 1200, height: 800 }, defs);
+      var mp = s('path', { d: A.d, fill: 'none', stroke: '#fff', 'stroke-width': 8, 'stroke-linecap': 'round' }, mask);
+      var p = s('path', { class: 'tj-trail', 'data-j': j, d: A.d, stroke: JN[j].c, mask: 'url(#' + id + ')' }, gTrails);
+      var len = mp.getTotalLength ? mp.getTotalLength() : 400;
+      mp.style.strokeDasharray = len; mp.style.strokeDashoffset = len;
+      return {
+        draw: function (e) { mp.style.strokeDashoffset = len * (1 - e); },
+        done: function () {
+          quiet(wait(500).then(function () { return tween(1500, function (e) { p.setAttribute('opacity', 1 - e); }); })
+            .then(function () { p.remove(); mask.remove(); }));
+        }
+      };
+    }
+    function move(c, to, status, down) {
+      var p1 = floorAt(to, slotOf(c.j)), A = arc(c.x, c.y, p1[0], p1[1], down), k = connector(c.j, A);
+      return tween(1000 + 260 * Math.abs(to - c.plane), function (e) {
+        var q = A.at(e); c.x = q[0]; c.y = q[1]; place(c, Math.sin(e * Math.PI) * 6);
+        k.draw(e);
+      }).then(function () { k.done(); c.x = p1[0]; c.y = p1[1]; c.plane = to; place(c); if (status) return set(c, status); });
+    }
+    /* WhatsApp update: a ping arcs back to this journey's point on the Citizen grid */
+    function notify(c, msg, down) {
+      var p1 = floorAt(0, slotOf(c.j)), A = arc(c.x, c.y, p1[0], p1[1], down), k = connector(c.j, A);
+      var dot = s('circle', { r: 4, fill: JN[c.j].c, 'data-j': c.j }, gTop);
+      return tween(900 + 200 * c.plane, function (e) {
+        var q = A.at(e); dot.setAttribute('cx', q[0]); dot.setAttribute('cy', q[1]); k.draw(e);
+      }).then(function () {
+        dot.remove(); k.done();
+        var g = s('g', { class: 'tj-msg', 'data-j': c.j, transform: 'translate(' + p1[0] + ',' + p1[1] + ')', opacity: 0 }, gTop);
+        panel(g, c.j, 'WhatsApp update', msg, true);
+        quiet(tween(300, function (e) { g.setAttribute('opacity', e); })
+          .then(function () { return wait(1800); })
+          .then(function () { return tween(400, function (e) { g.setAttribute('opacity', 1 - e); }); })
+          .then(function () { g.remove(); }));
+      });
+    }
+
+    /* ---------- the five journeys, one beat per step so shared steps move together ---------- */
+    var T = {};
+    function seq(c, list) {
+      return list.reduce(function (pr, st) { return pr.then(function () { return set(c, st); }).then(function () { return wait(520); }); }, Promise.resolve());
+    }
+    function C(j) { return function () { T[j] = card(j, 0, 'New complaint'); return show(T[j]); }; }
+    function G(j, down) {
+      return function () {
+        return move(T[j], 1, 'Ticket generated', down).then(function () { return notify(T[j], 'Ticket generated'); });
+      };
+    }
+    function M(j) {
+      return function () {
+        return move(T[j], 2).then(function () { return wait(300); })
+          .then(function () { return set(T[j], 'Assigned supervisor'); }).then(function () { return wait(350); })
+          .then(function () { return move(T[j], 3); });
+      };
+    }
+    function W(j, redo) {
+      return function () {
+        return seq(T[j], (redo ? [] : ['Accepted assignment']).concat(['Fieldwork', 'Proof uploaded', 'Closure requested']))
+          .then(function () { return move(T[j], 2); });
+      };
+    }
+    function X(j) { return function () { return wait(250).then(function () { return set(T[j], 'Closed'); }); }; }
+    function R(j) { return function () { return move(T[j], 0); }; }
+    var STEPS = [
+      [C(0), G(0), M(0), W(0), X(0), R(0)],
+      [C(1),
+        function () { return move(T[1], 1, 'Declined ticket'); },
+        function () { return move(T[1], 0, null, true); }],
+      [function () {
+        T.dup = card(2, 0, 'New complaint', true);
+        T[2] = card(2, 0, 'New complaint');
+        return Promise.all([show(T[2]), wait(150).then(function () { return show(T.dup); })]);
+      },
+      function () {
+        var a = T[2], b = T.dup;
+        return Promise.all([move(a, 1), wait(120).then(function () { return move(b, 1); })])
+          .then(function () { return tween(350, function (e) { b.g.setAttribute('opacity', 1 - e); }); })
+          .then(function () { b.g.remove(); delete T.dup; return set(a, 'Linked ticket'); });
+      },
+      M(2), W(2), X(2), R(2)],
+      [C(3), G(3), M(3), W(3),
+        function () {
+          return wait(250).then(function () { return set(T[3], 'Redo requested'); })
+            .then(function () { return wait(400); }).then(function () { return move(T[3], 3, null, true); });
+        },
+        W(3, true), X(3), R(3)],
+      [C(4), G(4), M(4), W(4), X(4), R(4),
+        function () { return wait(300).then(function () { return set(T[4], 'Reopen requested'); }); },
+        G(4, true), M(4), W(4), X(4), R(4)]
+    ];
+    var BEATS = Math.max.apply(null, STEPS.map(function (x) { return x.length; }));
+
+    function reset() { gTrails.innerHTML = ''; gCards.innerHTML = ''; gTop.innerHTML = ''; T = {}; }
+    function run() {
+      var my = ++token; reset();
+      var k = 0;
+      (function beat() {
+        if (my !== token) return;
+        if (k >= BEATS) {
+          /* finished journeys wait at their end until the longest one is done; hold, fade, loop */
+          return quiet(wait(3200).then(function () {
+            return tween(500, function (e) { gCards.style.opacity = gTrails.style.opacity = 1 - e; });
+          }).then(function () { gCards.style.opacity = gTrails.style.opacity = ''; run(); }));
+        }
+        var live = STEPS.map(function (st) { return st[k] ? st[k]() : null; });
+        Promise.all(live).then(function () { return wait(700); })
+          .then(function () { k++; beat(); }, function (e) { if (e !== CANCEL) throw e; });
+      })();
+    }
+
+    /* ---------- click a ticket to follow its journey; click anywhere else to see all ---------- */
+    document.head.appendChild(h('style', null, JN.map(function (_, j) {
+      return '.tj[data-focus="' + j + '"] .tj__svg [data-j]:not([data-j="' + j + '"]){opacity:.1}';
+    }).join('')));
+    document.addEventListener('click', function (e) {
+      var c = e.target.closest && e.target.closest('.tj-card');
+      if (c && root.contains(c)) root.setAttribute('data-focus', c.getAttribute('data-j'));
+      else root.removeAttribute('data-focus');
+    });
+
+    var started = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible && !started) { started = true; run(); }
+      }, { threshold: 0.25 }).observe(svg);
+    } else { visible = true; started = true; run(); }
   })();
 
   /* ================= LIFECYCLE ================= */

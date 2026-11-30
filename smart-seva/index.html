@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..700;1,9..40,400&family=Manrope:wght@300..700&display=swap">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=53">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
     <li><a href="#model"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="12" r="2.2"/><path d="M6 8.2v7.6M8 6.8c5 .5 6.5 2.5 8 4M8 17.2c5-.5 6.5-2.5 8-4"/></svg>Conceptual model</span><i class="rail__tick"></i></a></li>
     <li><a href="#structure"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Tasks, sketches & IA</span><i class="rail__tick"></i></a></li>
     <li><a href="#first-pass"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Initial design</span><i class="rail__tick"></i></a></li>
+    <li><a href="#evaluation"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M9 2.5h6v3H9z"/><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8.5 11h7M8.5 15h4"/></svg>Preliminary evaluation</span><i class="rail__tick"></i></a></li>
     <li><a href="#identity"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2-.5-1.3.4-2.5 1.8-2.5H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/></svg>Visual identity</span><i class="rail__tick"></i></a></li>
     <li><a href="#final"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Final design</span><i class="rail__tick"></i></a></li>
     <li><a href="#lifecycle"><span class="rail__tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Lifecycle</span><i class="rail__tick"></i></a></li>
@@ -368,9 +369,8 @@
 <section class="sec sec--dark" id="first-pass">
   <div class="wrap">
     <header class="shead">
-      <div class="shead__l"><p class="eyebrow eyebrow--lime">Initial design &amp; first evaluation</p></div>
-      <div class="shead__r"><h2 class="h2">A first pass, built for power users</h2>
-        <p class="lead narrow">The first design was dense and dark: attention cards that surface exceptions, a suggested Supervisor on every unassigned ticket, and a Supervisor app built for the phone. Shared screens were designed once and scoped per role.</p></div>
+      <div class="shead__l"><p class="eyebrow eyebrow--lime">Initial design</p></div>
+      <div class="shead__r"><p class="lead narrow">The first design was dense and dark: attention cards that surface exceptions, a suggested Supervisor on every unassigned ticket, and a Supervisor app built for the phone. Shared screens were designed once and scoped per role.</p></div>
     </header>
 
     <div class="collage" role="img" aria-label="Collage of the first-pass dark interface: Chief Officer dashboard, Manager assignment and closure review, Service Hub backlog, map, complaints table and the Supervisor mobile app">
@@ -378,25 +378,17 @@
       <div class="collage__row collage__row--b"><div class="collage__track"><figure class="cshot"><img class="zoom" src="assets/in_complaints.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot cshot--phone"><img class="zoom" src="assets/in_sup2.webp" alt="" loading="lazy" width="725" height="1568"></figure><figure class="cshot"><img class="zoom" src="assets/in_closure.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_dash.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_map.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_assign.webp" alt="" loading="lazy" width="1300" height="924"></figure><span class="collage__dup" aria-hidden="true"><figure class="cshot"><img class="zoom" src="assets/in_complaints.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot cshot--phone"><img class="zoom" src="assets/in_sup2.webp" alt="" loading="lazy" width="725" height="1568"></figure><figure class="cshot"><img class="zoom" src="assets/in_closure.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_dash.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_map.webp" alt="" loading="lazy" width="1300" height="924"></figure><figure class="cshot"><img class="zoom" src="assets/in_assign.webp" alt="" loading="lazy" width="1300" height="924"></figure></span></div></div>
     </div>
 
-    <div class="reuse">
-      <div class="reuse__copy">
-        <h3 class="h3">Build once, scope per role</h3>
-        <p>Instead of five separate products, shared screens show each role only what it can see and do. The Supervisor, who works outdoors, gets a separate mobile app.</p>
-      </div>
-      <div class="reuse__table" role="table" aria-label="Which roles use which shared screens">
-        <div role="row" class="reuse__row reuse__row--head"><span role="columnheader">Screen</span><span role="columnheader">CO</span><span role="columnheader">DH</span><span role="columnheader">Mgr</span><span role="columnheader">Sup</span><span role="columnheader">SH</span></div>
-        <div role="row" class="reuse__row"><span role="rowheader">Monitoring dashboard</span><i class="y"></i><i class="y"></i><i></i><i></i><i></i></div>
-        <div role="row" class="reuse__row"><span role="rowheader">Complaints table + sidecar</span><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y r" title="Read-only"></i></div>
-        <div role="row" class="reuse__row"><span role="rowheader">Ticket detail</span><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i class="y"></i></div>
-        <div role="row" class="reuse__row"><span role="rowheader">Map</span><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i></div>
-        <div role="row" class="reuse__row"><span role="rowheader">Alerts sidecar</span><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i></div>
-        <p class="reuse__key"><i class="y"></i> uses &nbsp; <i class="y r"></i> read-only &nbsp; · CO Chief Officer, DH Dept Head, Mgr Manager, Sup Supervisor, SH Service Hub</p>
-      </div>
-    </div>
+  </div>
+</section>
 
+<!-- ================= PRELIMINARY EVALUATION ================= -->
+<section class="sec" id="evaluation">
+  <div class="wrap">
     <div class="eval">
-      <h3 class="h3">Heuristic evaluation with a Department Head</h3>
-      <p class="muted narrow">Walking a Department Head through Dashboard, Complaints, Assign Supervisors and Profile surfaced five fixes, plus one broader note: the interface felt intimidating for a largely non-digital-native user base. Drag the slider to compare.</p>
+      <header class="shead">
+        <div class="shead__l"><p class="eyebrow">Preliminary evaluation</p></div>
+        <div class="shead__r"><p class="lead narrow">Walking a Department Head through Dashboard, Complaints, Assign Supervisors and Profile surfaced five fixes, plus one broader note: the interface felt intimidating for a largely non-digital-native user base.</p></div>
+      </header>
       <div class="ba" data-ba="prelim">
         <div class="pills pills--dark" role="tablist" aria-label="Findings"></div>
         <div class="ba__body">
@@ -465,6 +457,14 @@
       <div class="shead__r"><h2 class="h2">One complaint, four hand-offs</h2>
         <p class="lead narrow">Every complaint runs one linear path. The Chief Officer and Department Head stay outside it by design, checking in through dashboards and reports, because grievances are only a slice of their job.</p></div>
     </header>
+    <div class="tj" data-journey>
+      <div class="tj__stage">
+        <div class="tj__canvas" role="img" aria-label="Five colour-coded tickets moving at once; click a ticket to follow its journey between the Citizen, Service Hub, Manager and Supervisor layers, one per journey: happy path, complaint declined, duplicate complaint, work not well done and citizen dissatisfaction">
+          <svg class="tj__svg" viewBox="0 0 1200 590" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </div>
+
     <div class="life" data-life>
       <ol class="life__steps" role="tablist" aria-label="Lifecycle steps"></ol>
       <div class="life__body">
@@ -581,6 +581,6 @@
   <img alt="">
 </dialog>
 
-<script src="script.js?v=16" defer></script>
+<script src="script.js?v=28" defer></script>
 </body>
 </html>

@@ -1244,3 +1244,78 @@ b { font-weight: 600; }
 .rail a.is-on .rail__tick { height: 2px; }
 .rail__tip svg { width: 17px; height: 17px; fill: none; stroke: var(--ink-2); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .rail__tip svg path, .rail__tip svg circle, .rail__tip svg rect { fill: none; stroke: var(--ink-2); stroke-width: 1.7; }
+.eval { border-top: 0; padding-top: 0; }
+
+/* ================= Preliminary evaluation: one screen, stacked ================= */
+.eval { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 84px 0 28px; margin-top: 0; }
+.eval > .h3, .eval > p { text-align: center; margin-inline: auto; }
+.eval > p { margin-bottom: 22px; max-width: 70ch; }
+.eval .pills { justify-content: center; margin-bottom: 22px; }
+.eval .ba__body { display: flex; flex-direction: column; gap: 16px; }
+.eval .ba__stage { order: 2; display: flex; justify-content: center; }
+.eval .ba__text { order: 1; }
+.eval .ba__tag { margin-bottom: 10px; }
+.ba__row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px clamp(24px, 4vw, 56px); align-items: center; }
+.ba__row h4 { margin: 0; font-size: clamp(20px, 1.9vw, 24px); }
+.ba__sum { font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+/* screen as large as the column allows, but never taller than the space left in the viewport */
+.eval .cmp, .eval .single { width: min(100%, calc((100svh - 420px) * 2000 / 1422)); min-width: min(100%, 520px); }
+.eval .single img { width: 100%; height: auto; display: block; }
+@media (max-width: 760px), (max-height: 620px) {
+  .eval { min-height: 0; padding: 56px 0 0; }
+  .ba__row { grid-template-columns: 1fr; }
+  .eval .cmp, .eval .single { width: 100%; }
+}
+.eval .ba__body { align-items: stretch; } .eval .ba__stage { width: 100%; }
+
+/* ================= Preliminary evaluation v2: text column left, screen right ================= */
+.eval .ba__body { display: grid; grid-template-columns: minmax(200px, 270px) minmax(0, 1fr); gap: 20px clamp(28px, 3.5vw, 48px); align-items: center; }
+.eval .ba__text { order: 0; }
+.eval .ba__stage { order: 0; width: auto; justify-content: flex-end; }
+.eval .ba__row { display: flex; flex-direction: column; gap: 12px; }
+.eval .ba__row h4 { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.2; }
+.eval .ba__sum { font-size: 15.5px; }
+.eval .cmp, .eval .single { width: min(100%, calc((100svh - 300px) * 2000 / 1422)); min-width: 0; }
+@media (max-width: 860px), (max-height: 620px) {
+  .eval .ba__body { grid-template-columns: 1fr; }
+  .eval .ba__stage { justify-content: center; }
+  .eval .cmp, .eval .single { width: 100%; }
+}
+
+/* Preliminary evaluation as its own section (two-column header like the others) */
+#evaluation { padding-top: 0; padding-bottom: 0; }
+#evaluation .eval { padding: 84px 0 32px; }
+#evaluation .shead { margin-bottom: clamp(20px, 3.5vh, 40px); }
+#evaluation .shead__r .lead { margin: 0; text-align: left; }
+#evaluation .eval .cmp, #evaluation .eval .single { width: min(100%, calc((100svh - 360px) * 2000 / 1422)); }
+#first-pass { padding-bottom: clamp(40px, 6vw, 80px); }
+/* evaluation: more air between header, tabs and finding; text top-aligned with the screen */
+#evaluation .shead { margin-bottom: clamp(28px, 5vh, 56px); }
+#evaluation .eval .pills { margin-bottom: clamp(24px, 4.4vh, 48px); }
+#evaluation .eval .ba__body { align-items: start; }
+#evaluation .eval .cmp, #evaluation .eval .single { width: min(100%, calc((100svh - 410px) * 2000 / 1422)); }
+
+/* ================= ticket journey infographic: five journeys at once on flat grids ================= */
+.tj { margin: 8px 0 88px; }
+.tj__stage { position: relative; width: min(1320px, calc(100vw - 120px)); left: 50%; transform: translateX(-50%); }
+.tj__svg { display: block; width: 100%; height: auto; overflow: visible; font-family: "DM Sans", system-ui, sans-serif; }
+.tj__svg [data-j] { transition: opacity .3s; }
+@media (max-width: 760px) { .tj__stage { width: auto; left: 0; transform: none; overflow-x: auto; margin: 0 -16px; padding: 0 16px; } .tj__svg { min-width: 820px; } }
+
+.tj-edge { fill: none; stroke: #ddd0fb; stroke-width: 1.2; stroke-linejoin: round; }
+.tj-grid line { stroke: #ece5fd; stroke-width: 1; }
+.tj-dots circle { fill: #e2d6fc; }
+.tj-pl--cit .tj-edge { stroke: #e2e1dc; }
+.tj-pl--cit .tj-grid line { stroke: #efeeea; }
+.tj-pl--cit .tj-dots circle { fill: #e3e2dc; }
+.tj-role { font-size: 17px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.tj-sub { font-size: 13px; fill: var(--ink-3); text-anchor: middle; }
+.tj-org line { stroke: #cfc6ee; stroke-width: 1; }
+.tj-org text { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; fill: #9a8fc4; text-anchor: middle; }
+
+.tj-trail { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0 6; }
+.tj-ping-h { opacity: .2; }
+.tj-card { cursor: pointer; }
+.tj-card__box { stroke: none; }
+.tj-card__title, .tj-card__status { font-size: 14px; font-weight: 500; fill: #4a4a52; text-anchor: middle; }
+.tj-card__title--msg { font-size: 12px; font-weight: 600; letter-spacing: .02em; }
