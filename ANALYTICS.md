@@ -4,11 +4,11 @@ Everything lives in one file, [`analytics.js`](analytics.js), included once in t
 
 | Page | Include |
 |---|---|
-| `index.html` (Home) | `<script async src="./analytics.js?v=8">` |
-| `dive/index.html` | `<script async src="../analytics.js?v=8">` |
-| `smart-seva/index.html` | `<script async src="../analytics.js?v=8">` |
-| `config-manager/index.html` | `<script async src="../analytics.js?v=8">` |
-| `milan/index.html` | `<script async src="../analytics.js?v=8">` |
+| `index.html` (Home) | `<script async src="./analytics.js?v=9">` |
+| `dive/index.html` | `<script async src="../analytics.js?v=9">` |
+| `smart-seva/index.html` | `<script async src="../analytics.js?v=9">` |
+| `config-manager/index.html` | `<script async src="../analytics.js?v=9">` |
+| `milan/index.html` | `<script async src="../analytics.js?v=9">` |
 
 When you edit `analytics.js`, bump `?v=` on all five pages so browsers drop the cached copy.
 

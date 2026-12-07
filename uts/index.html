@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Analytics: GA4 + Microsoft Clarity + portfolio events. Configure IDs in /analytics.js -->
+<script async src="../analytics.js?v=9"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTS App: Ergonomic Analysis and Redesign – Yuva Gharat</title>
+<meta name="description" content="An ergonomic study and redesign of Indian Railways' UTS ticketing app. HTA, SHERPA, heuristics, SUS, NASA-TLX and eye tracking led to a redesign that raised task success from 39% to 96% and SUS from 32 to 70.">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/icon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300..900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <a class="topnav__back" href="../#work" aria-label="Back to work"><img src="../framerusercontent.com/images/z09glKcOPKoNA1T3P0NiVghJYmk.png" width="32" height="32" alt=""></a>
+  <div class="topnav__left"><a class="topnav__name" href="../index.html">Yuva Gharat</a></div>
+  <div class="topnav__right"><p class="topnav__title">UTS App<span class="topnav__sub">  |  Ergonomic Redesign</span></p></div>
+</nav>
+
+<nav class="rail" aria-label="Sections">
+  <ol>
+    <li><a href="#outcome"><span class="rail__tip">Outcome</span><i class="rail__stn"></i></a></li>
+    <li><a href="#context"><span class="rail__tip">Context</span><i class="rail__stn"></i></a></li>
+    <li><a href="#process"><span class="rail__tip">Process</span><i class="rail__stn"></i></a></li>
+    <li><a href="#users"><span class="rail__tip">Participants</span><i class="rail__stn"></i></a></li>
+    <li><a href="#ia"><span class="rail__tip">Information architecture</span><i class="rail__stn"></i></a></li>
+    <li><a href="#sherpa"><span class="rail__tip">HTA &amp; SHERPA</span><i class="rail__stn"></i></a></li>
+    <li><a href="#heuristics"><span class="rail__tip">Heuristic evaluation</span><i class="rail__stn"></i></a></li>
+    <li><a href="#testing"><span class="rail__tip">User testing</span><i class="rail__stn"></i></a></li>
+    <li><a href="#eyes"><span class="rail__tip">Eye tracking</span><i class="rail__stn"></i></a></li>
+    <li><a href="#problems"><span class="rail__tip">Problems &amp; opportunities</span><i class="rail__stn"></i></a></li>
+    <li><a href="#structure"><span class="rail__tip">New structure</span><i class="rail__stn"></i></a></li>
+    <li><a href="#screens"><span class="rail__tip">Design changes</span><i class="rail__stn"></i></a></li>
+    <li><a href="#pay"><span class="rail__tip">Safer payment</span><i class="rail__stn"></i></a></li>
+    <li><a href="#flows"><span class="rail__tip">Flows side by side</span><i class="rail__stn"></i></a></li>
+    <li><a href="#evaluation"><span class="rail__tip">Evaluation</span><i class="rail__stn"></i></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================= COVER ================= -->
+<header class="cover">
+  <div class="cover__glow" aria-hidden="true"></div>
+  <div class="wrap cover__grid">
+    <div class="cover__text">
+      <p class="cover__kicker"><span class="dot"></span> Indian Railways · Unreserved Ticketing System</p>
+      <h1 class="cover__title">UTS <span>App</span></h1>
+      <p class="cover__sub">An ergonomic study of the app millions use to board local trains, and a redesign that makes it <em>easier to learn and harder to get wrong</em>.</p>
+      <dl class="cover__meta">
+        <div><dt>Timeline</dt><dd>3 weeks</dd></div>
+        <div><dt>Team</dt><dd>Yuva Gharat, Shashwata Malakar, Subir Mondal</dd></div>
+        <div><dt>Guide</dt><dd>Prof. Wricha Mishra</dd></div>
+      </dl>
+    </div>
+    <div class="cover__phones" aria-hidden="true">
+      <div class="phone phone--tilt-a"><img src="assets/new_pay.jpg" alt="" width="701" height="1520"></div>
+      <div class="phone phone--tilt-b"><img src="assets/new_home.jpg" alt="" width="701" height="1520"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= OUTCOME ================= -->
+<section class="outcome" id="outcome" aria-label="Outcome">
+  <div class="wrap">
+    <p class="eyebrow">The short version</p>
+    <h2 class="h2">Same app, same tasks. <em>Fewer mistakes.</em></h2>
+    <p class="lead narrow">We measured how people actually used UTS, traced every slip to a cause, and redesigned the screens that caused them. Then we ran the same tests on the redesign.</p>
+    <div class="stubs">
+      <article class="stub" data-stub>
+        <p class="stub__k">Effectiveness</p>
+        <p class="stub__desc">Tasks completed correctly</p>
+        <div class="stub__nums"><span class="stub__old">39%</span><span class="stub__arrow">→</span><span class="stub__new"><b data-count="96">96</b>%</span></div>
+        <div class="stub__bar"><i style="--w:39%"></i><i class="is-new" style="--w:96%"></i></div>
+      </article>
+      <article class="stub" data-stub>
+        <p class="stub__k">Efficiency</p>
+        <p class="stub__desc">Goals reached per second</p>
+        <div class="stub__nums"><span class="stub__old">0.074</span><span class="stub__arrow">→</span><span class="stub__new"><b data-count="0.112" data-dec="3">0.112</b></span></div>
+        <div class="stub__bar"><i style="--w:66%"></i><i class="is-new" style="--w:100%"></i></div>
+      </article>
+      <article class="stub" data-stub>
+        <p class="stub__k">Usability (SUS)</p>
+        <p class="stub__desc">System Usability Scale, out of 100</p>
+        <div class="stub__nums"><span class="stub__old">32</span><span class="stub__arrow">→</span><span class="stub__new"><b data-count="70">70</b></span></div>
+        <div class="stub__bar"><i style="--w:32%"></i><i class="is-new" style="--w:70%"></i></div>
+      </article>
+    </div>
+    <p class="legend-inline"><span class="sw sw--old"></span> Existing app <span class="sw sw--new"></span> Redesign</p>
+  </div>
+</section>
+
+<!-- ================= CONTEXT ================= -->
+<section class="sec sec--warm" id="context">
+  <div class="wrap">
+    <p class="eyebrow">Context</p>
+    <h2 class="h2">A ticket counter <em>in your pocket</em></h2>
+    <div class="cols">
+      <div>
+        <p class="lead">UTS is Indian Railways' app for <b>unreserved</b> tickets: the everyday local and short-distance journeys where you buy a ticket and board the next train. In Mumbai, it competes with a queue at the counter, so every extra second counts.</p>
+        <div class="aim card mt-s">
+          <p class="k">Our aim</p>
+          <p>Evaluate the app's <b>visual ergonomics</b> to find where usability and information transfer break down. Then redesign it to improve <b>mental model accuracy</b>, reduce <b>cognitive load</b> and raise overall effectiveness.</p>
+        </div>
+      </div>
+      <div class="purpose">
+        <div class="purpose__card">
+          <p class="purpose__who">For passengers</p>
+          <ul class="chips">
+            <li>Book from anywhere</li><li>Book for someone else</li><li>Can't lose a digital ticket</li><li>No-contact ticketing</li><li>Skip the queue</li><li>Repeat past bookings</li><li>Season passes</li>
+          </ul>
+        </div>
+        <div class="purpose__card">
+          <p class="purpose__who">For Railways</p>
+          <ul class="chips">
+            <li>Less crowding at counters</li><li>Easier digital payments</li><li>Cheaper infrastructure to maintain</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2 class="h2">Three weeks, <em>six stops</em></h2>
+    <p class="lead narrow">Phases overlapped: we started sketching while the last tests were still running. Pick a phase to see what happened in it.</p>
+    <div class="gantt" data-gantt>
+      <div class="gantt__weeks" aria-hidden="true"><span>Week 1</span><span>Week 2</span><span>Week 3</span></div>
+      <div class="gantt__rows" role="tablist" aria-label="Project phases"></div>
+      <div class="gantt__detail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 UNDERSTANDING ================= -->
+<div class="phase" id="understand">
+  <div class="wrap"><div class="ticket-head"><span class="ticket-head__no">01</span><span class="ticket-head__name">Understanding</span><span class="ticket-head__sub">Where does the app get in the way?</span></div></div>
+</div>
+
+<section class="sec sec--tight" id="users">
+  <div class="wrap">
+    <p class="eyebrow">Participants</p>
+    <h2 class="h2">Commuters who <em>know</em> UTS, and who <em>don't</em></h2>
+    <div class="cols cols--even">
+      <div class="people">
+        <div class="people__group">
+          <p class="k">Quantitative study · 18 users</p>
+          <div class="dots" data-dots="9,9"></div>
+        </div>
+        <div class="people__group">
+          <p class="k">Qualitative study · 10 users</p>
+          <div class="dots" data-dots="5,5"></div>
+        </div>
+        <p class="legend-inline"><span class="sw sw--nov"></span> Novice <span class="sw sw--exp"></span> Expert</p>
+      </div>
+      <ul class="why">
+        <li><b>Age 20–35.</b> Most likely to move to online ticketing to save time.</li>
+        <li><b>Mumbai.</b> Its local train network makes the city a UTS hotspot.</li>
+        <li><b>Novices and experts.</b> Novices show how learnable the app is. Experts show what still slows down regular users.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="ia">
+  <div class="wrap">
+    <p class="eyebrow">Information architecture</p>
+    <h2 class="h2">Mapping every path, <em>visible or hidden</em></h2>
+    <div class="cols">
+      <div>
+        <p class="lead">We laid out every function in the app and the routes to reach it. The map came out short and very wide.</p>
+        <ul class="finds mt-s">
+          <li><span class="finds__n">1</span><p>Most major functions sit on the home page, so the hierarchy is <b>wider than it is deep</b>.</p></li>
+          <li><span class="finds__n">2</span><p>Functions are <b>not grouped by concept</b>, so people can't predict where to find them.</p></li>
+        </ul>
+      </div>
+      <button class="zoomable" type="button" data-zoom="assets/ia_old.jpg" aria-label="Enlarge the information architecture of the existing app">
+        <img src="assets/ia_old.jpg" alt="Information architecture of the existing UTS app: a very wide tree with most functions branching straight off the home page" width="2568" height="1495" loading="lazy">
+        <span class="zoomable__hint">Click to enlarge</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sherpa">
+  <div class="wrap">
+    <p class="eyebrow">HTA &amp; SHERPA</p>
+    <h2 class="h2">Breaking 5 tasks into steps, <em>then predicting slips</em></h2>
+    <p class="lead narrow"><b>Hierarchical Task Analysis</b> broke each task into sub-steps. <b>SHERPA</b> (Systematic Human Error Reduction and Prediction Approach) then flagged where each step can go wrong.</p>
+    <ol class="tasklist">
+      <li><i>01</i>Book a journey ticket, Kanjur Marg to Bhandup, second class, using UPI</li>
+      <li><i>02</i>Book a monthly pass</li>
+      <li><i>03</i>Show ticket</li>
+      <li><i>04</i>Quick booking</li>
+      <li><i>05</i>Change default form auto-fill</li>
+    </ol>
+    <div class="sherpa" data-sherpa>
+      <div class="sherpa__chart">
+        <p class="k">Predicted errors by type · <span data-total></span> total</p>
+        <div class="hbars" role="tablist" aria-label="Error types"></div>
+        <p class="note">Information breakdowns led to many action errors: people couldn't anticipate where actions live.</p>
+      </div>
+      <div class="sherpa__cards">
+        <p class="k">Recurring errors <span class="sherpa__filter"></span></p>
+        <div class="errcards" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--warm" id="heuristics">
+  <div class="wrap">
+    <p class="eyebrow">Heuristic evaluation</p>
+    <h2 class="h2"><em>24 violations</em> across 9 heuristics</h2>
+    <p class="lead narrow">We checked each screen against established usability guidelines. Bars show how many distinct issues each heuristic caught.</p>
+    <div class="heur" data-heur></div>
+  </div>
+</section>
+
+<section class="sec" id="testing">
+  <div class="wrap">
+    <p class="eyebrow">User testing</p>
+    <h2 class="h2">How many tasks finished, <em>and how fast?</em></h2>
+    <p class="lead narrow">Ten users, five novice and five expert, attempted each task. Each dot is one person. A hollow dot means they did not finish.</p>
+    <div class="ee card" data-ee>
+      <div class="seg" role="tablist" aria-label="Task">
+        <button role="tab" type="button">Book a monthly pass</button>
+        <button role="tab" type="button">Change auto-fill defaults</button>
+        <i class="seg__thumb"></i>
+      </div>
+      <div class="ee__plot"></div>
+      <div class="ee__foot">
+        <p class="legend-inline"><span class="sw sw--nov"></span> Novice <span class="sw sw--exp"></span> Expert <span class="sw sw--ring"></span> Did not finish</p>
+        <p class="ee__insight" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="cols cols--even mt-l">
+      <div>
+        <h3 class="h3">System Usability Scale</h3>
+        <p class="muted">Ten questions after the tasks. Higher is better. 68 is the usual benchmark for average usability.</p>
+        <div class="sus card" data-sus="before"></div>
+        <ul class="obs">
+          <li><b>Novices</b> scored it low: the app is not friendly to new users.</li>
+          <li><b>Experts</b> scored higher, yet the best score was only 55, despite years of familiarity.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h3">NASA Task Load Index</h3>
+        <p class="muted">Perceived workload right after the tasks. Lower is better.</p>
+        <div class="tlx card" data-tlx></div>
+        <ul class="obs">
+          <li><b>High mental demand and frustration.</b> Memory, thinking and scanning; unsure if it worked.</li>
+          <li><b>Effort above performance.</b> Users worked harder than they expected to.</li>
+          <li><b>Moderate time pressure.</b> Manageable, but outcomes still felt unsatisfying.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="eyes">
+  <div class="wrap">
+    <p class="eyebrow">Eye tracking</p>
+    <h2 class="h2">Where eyes <em>stopped, skipped and guessed</em></h2>
+    <p class="lead narrow">Two search-and-check tasks. Red marks long fixations, green brief glances. Tap a pin to read what we saw.</p>
+    <div class="eyes" data-eyes>
+      <figure class="eye">
+        <figcaption><span class="k">Task</span> Find the “Log out” button</figcaption>
+        <div class="eye__stage">
+          <img src="assets/heat_old_home.jpg" alt="Eye-tracking heat map on the old UTS home screen" width="416" height="900" loading="lazy">
+          <button class="pin" type="button" style="--x:86%;--y:6%" data-note="The user guessed the right spot: the ⋮ menu in the top bar.">1</button>
+          <button class="pin" type="button" style="--x:90%;--y:25%" data-note="“Season” ticket is confusing jargon, but skipped because it wasn't relevant.">2</button>
+          <button class="pin pin--bad" type="button" style="--x:88%;--y:93%" data-note="The floating “Help” button grabs far too much attention.">3</button>
+        </div>
+      </figure>
+      <figure class="eye">
+        <figcaption><span class="k">Task</span> Check every booking detail is correct</figcaption>
+        <div class="eye__stage">
+          <img src="assets/heat_old_pay.jpg" alt="Eye-tracking heat map on the old UTS booking form" width="416" height="900" loading="lazy">
+          <button class="pin pin--bad" type="button" style="--x:22%;--y:24%" data-note="Ticket type “Journey” isn't self-explanatory. Users guessed, fixating again and again.">1</button>
+          <button class="pin pin--bad" type="button" style="--x:58%;--y:52%" data-note="The ticket summary barely registered, even though it's the thing to verify.">2</button>
+        </div>
+      </figure>
+      <div class="eyes__note card" aria-live="polite"><p class="k">Observation</p><p data-eye-note>Tap a numbered pin on either heat map.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 CONSOLIDATION ================= -->
+<div class="phase" id="consolidate">
+  <div class="wrap"><div class="ticket-head"><span class="ticket-head__no">02</span><span class="ticket-head__name">Consolidation</span><span class="ticket-head__sub">What do the findings add up to?</span></div></div>
+</div>
+
+<section class="sec sec--tight" id="problems">
+  <div class="wrap">
+    <p class="eyebrow">Key problems → design opportunities</p>
+    <h2 class="h2">Four problems, <em>eight ways in</em></h2>
+    <p class="lead narrow">Hover or tap a problem to see which opportunities answer it.</p>
+    <div class="map" data-map>
+      <ol class="map__probs"></ol>
+      <svg class="map__wires" aria-hidden="true"></svg>
+      <ul class="map__opps"></ul>
+    </div>
+    <div class="constraints">
+      <p class="k">Constraints we designed within</p>
+      <ul>
+        <li>Little room to change core functionality</li>
+        <li>Don't alienate experts while helping novices</li>
+        <li>Little room to change official terminology</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 REDESIGN ================= -->
+<div class="phase" id="redesign">
+  <div class="wrap"><div class="ticket-head"><span class="ticket-head__no">03</span><span class="ticket-head__name">Redesign</span><span class="ticket-head__sub">Ideate, prototype, re-iterate</span></div></div>
+</div>
+
+<section class="sec sec--tight" id="structure">
+  <div class="wrap">
+    <p class="eyebrow">Redesigned structure</p>
+    <h2 class="h2">From a flat wall of buttons <em>to four clear homes</em></h2>
+    <div class="cols cols--even">
+      <ul class="ticks">
+        <li>Actions placed where people expect them</li>
+        <li>Shorter paths to frequent actions</li>
+        <li>Related items under the same tab</li>
+        <li>Plain words instead of official jargon where possible</li>
+      </ul>
+      <div class="seg seg--wide" role="tablist" aria-label="Structure" data-ia-toggle>
+        <button role="tab" type="button">Existing app</button>
+        <button role="tab" type="button">Redesign</button>
+        <i class="seg__thumb"></i>
+      </div>
+    </div>
+    <div class="iatree" data-iatree aria-live="polite"></div>
+    <p class="note">Simplified to the top levels. <button class="linkbtn" type="button" data-zoom="assets/ia_new.jpg">See the full redesigned IA</button></p>
+  </div>
+</section>
+
+<section class="sec sec--warm" id="screens">
+  <div class="wrap">
+    <p class="eyebrow">Design changes</p>
+    <h2 class="h2">Screen by screen, <em>old next to new</em></h2>
+    <div class="dc" data-dc>
+      <div class="pills" role="tablist" aria-label="Screens"></div>
+      <div class="dc__body">
+        <div class="dc__phones"></div>
+        <ol class="dc__notes" aria-live="polite"></ol>
+      </div>
+    </div>
+
+    <div class="minis">
+      <article class="mini card">
+        <p class="k">QR booking, without a QR tab</p>
+        <p>The only way to get a paperless ticket at a station is a QR code. So instead of its own tab, the QR option <b>appears by itself</b> once GPS puts you inside the station.</p>
+        <div class="seg seg--sm" role="tablist" aria-label="Where are you" data-qr>
+          <button role="tab" type="button">Outside the station</button>
+          <button role="tab" type="button">Inside the station</button>
+          <i class="seg__thumb"></i>
+        </div>
+        <div class="qr" data-qr-card></div>
+      </article>
+      <article class="mini card">
+        <p class="k">Quick booking: 4 steps → 1</p>
+        <p>Old quick booking took four screens. Now frequent routes sit right on the home page with the <b>fare shown</b> and a single <b>Book now</b>.</p>
+        <div class="race" data-race>
+          <div class="race__lane"><span class="race__lbl">Old</span><div class="race__steps"><i></i><i></i><i></i><i></i></div><button type="button" class="btn btn--ghost">Next step</button></div>
+          <div class="race__lane"><span class="race__lbl">New</span><div class="race__steps"><i></i></div><button type="button" class="btn">Book now</button></div>
+          <p class="race__msg" aria-live="polite">Book the same saved route in both.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pay">
+  <div class="wrap">
+    <p class="eyebrow">Payment</p>
+    <h2 class="h2">Make paying <em>a conscious act</em></h2>
+    <p class="lead narrow">R-Wallet was selected by default, and one tap on “Book ticket” took the money with no check. We made the payment method visible and turned the tap into a swipe.</p>
+    <div class="paydemo">
+      <div class="paydemo__col">
+        <p class="k">Existing: one tap</p>
+        <div class="oldbtn">
+          <p class="oldbtn__mode">Payment type <b>RWALLET</b></p>
+          <button type="button" class="oldbtn__btn" data-oldpay>BOOK TICKET</button>
+        </div>
+        <p class="paydemo__out" data-oldout aria-live="polite">Try it.</p>
+      </div>
+      <div class="paydemo__col">
+        <p class="k">Redesign: swipe to pay</p>
+        <div class="paybox">
+          <div class="paybox__mode"><span>Pay using</span><b>R-wallet</b><span class="paybox__bal">Balance: ₹30</span><button type="button" class="paybox__chg">change</button></div>
+          <div class="swipe" data-swipe>
+            <span class="swipe__label">Pay ₹10</span>
+            <span class="swipe__fill"></span>
+            <button type="button" class="swipe__knob" aria-label="Slide to pay ₹10">»</button>
+          </div>
+        </div>
+        <p class="paydemo__out" data-newout aria-live="polite">Drag the handle all the way.</p>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div>
+        <h3 class="h3">A ticket that looks like a ticket</h3>
+        <p class="muted">The old summary repeated details in orange boxes. The new one borrows the shape of a paper ticket, so it reads as “your ticket” at a glance.</p>
+        <ul class="ticks mt-xs">
+          <li>Redundant information and orange highlights removed</li>
+          <li>Route, passengers and fare come first</li>
+          <li>“Journey” becomes <b>Single Journey</b> or <b>Return Journey</b></li>
+        </ul>
+      </div>
+      <div class="summary__vis">
+        <div class="summary__old" role="img" aria-label="Old ticket summary block from the existing booking screen"><span>Old</span></div>
+        <div class="summary__new"><img src="assets/ticket_new.png" alt="New ticket summary shaped like a paper ticket: KJRD to BND, 1 adult, second class, ordinary train, single journey, ₹10" width="1000" height="415" loading="lazy"><span>New</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="flows">
+  <div class="wrap">
+    <p class="eyebrow">Flows side by side</p>
+    <h2 class="h2">Watch the <em>same task</em> in both apps</h2>
+    <div class="seg" role="tablist" aria-label="Flow" data-flow>
+      <button role="tab" type="button">Booking a ticket</button>
+      <button role="tab" type="button">Viewing a ticket</button>
+      <i class="seg__thumb"></i>
+    </div>
+    <div class="flows" data-flows>
+      <figure class="flow"><figcaption>Existing</figcaption><button class="flow__play" type="button" aria-label="Play the existing app recording"><img alt="" width="440" height="992" loading="lazy"><span class="flow__btn">▶ Play</span></button></figure>
+      <figure class="flow"><figcaption>Redesign</figcaption><button class="flow__play" type="button" aria-label="Play the redesign recording"><img alt="" width="450" height="1016" loading="lazy"><span class="flow__btn">▶ Play</span></button></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 EVALUATION ================= -->
+<div class="phase" id="evaluation">
+  <div class="wrap"><div class="ticket-head"><span class="ticket-head__no">04</span><span class="ticket-head__name">Evaluation</span><span class="ticket-head__sub">Did the redesign actually help?</span></div></div>
+</div>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <p class="eyebrow">Protocol</p>
+    <h2 class="h2">Three experiments, <em>old vs new</em></h2>
+    <div class="proto">
+      <article class="proto__c">
+        <p class="proto__n">A</p>
+        <dl><dt>Why</dt><dd>Fewer distractions, correct reading order, lower cognitive load</dd>
+        <dt>How</dt><dd>Variable: UI design. Measured scan path and heat map. Controlled for age group.</dd>
+        <dt>Task</dt><dd>A pre-filled return ticket, Kanjurmarg to Bhandup. One field is wrong: find it.</dd></dl>
+      </article>
+      <article class="proto__c">
+        <p class="proto__n">B</p>
+        <dl><dt>Why</dt><dd>Mental model accuracy and learnability</dd>
+        <dt>How</dt><dd>Variable: design of the IA. Measured scan path. Controlled for age group.</dd>
+        <dt>Task</dt><dd>Find the Log out option.</dd></dl>
+      </article>
+      <article class="proto__c">
+        <p class="proto__n">C</p>
+        <dl><dt>Why</dt><dd>Overall usability</dd>
+        <dt>How</dt><dd>SUS questionnaire</dd>
+        <dt>Task</dt><dd>Book a return ticket, second class, Kanjurmarg to Bhandup, using UPI.</dd></dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tint">
+  <div class="wrap">
+    <div class="result">
+      <div class="result__text">
+        <p class="eyebrow">Improved effectiveness</p>
+        <h2 class="h2">Eyes land on <em>what matters</em></h2>
+        <p class="lead">Simpler flows and clearer feedback let people finish the check accurately. Attention that was spread across the whole screen now clusters on three regions: the ticket, the form and the payment.</p>
+        <div class="duo"><div class="duo__c duo__c--old"><b data-count="39">39</b>%<span>Existing app</span></div><div class="duo__c duo__c--new"><b data-count="96">96</b>%<span>Redesign</span></div></div>
+      </div>
+      <div class="heatpair" data-heatpair>
+        <figure><figcaption>Existing</figcaption><img src="assets/heat_old_pay.jpg" alt="Heat map on the old booking form: attention scattered over most of the screen" width="416" height="900" loading="lazy"><p>Attention scattered; every field searched</p></figure>
+        <figure><figcaption>Redesign</figcaption><img src="assets/heat_new_pay.jpg" alt="Heat map on the redesigned booking screen: attention concentrated on the ticket, the form and the pay control" width="416" height="900" loading="lazy"><p>Focus on 3 key regions; solution found fastest</p></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="result result--flip">
+      <div class="result__text">
+        <p class="eyebrow">Increased efficiency</p>
+        <h2 class="h2">One pass <em>instead of three</em></h2>
+        <p class="lead">Each circle is a fixation, in order. On the old screen people read every field, searched the rest, then read the fields again. On the new one the eye follows the intended hierarchy and finds the error in a single pass.</p>
+        <div class="duo"><div class="duo__c duo__c--old"><b>0.074</b><span>goals / sec, existing</span></div><div class="duo__c duo__c--new"><b>0.112</b><span>goals / sec, redesign</span></div></div>
+        <button class="btn mt-s" type="button" data-replay>↻ Replay scan paths</button>
+      </div>
+      <div class="scan" data-scan>
+        <figure><figcaption>Existing · <span data-fx="old">0</span> fixations</figcaption><div class="scan__stage"><img src="assets/old_pay.jpg" alt="Old booking form with the user's scan path drawn over it" width="720" height="1600" loading="lazy"><svg viewBox="0 0 100 216" preserveAspectRatio="none" data-path="old"></svg></div></figure>
+        <figure><figcaption>Redesign · <span data-fx="new">0</span> fixations</figcaption><div class="scan__stage"><img src="assets/new_pay.jpg" alt="New booking screen with the user's scan path drawn over it" width="701" height="1520" loading="lazy"><svg viewBox="0 0 100 216" preserveAspectRatio="none" data-path="new"></svg></div></figure>
+      </div>
+    </div>
+    <p class="note">Scan paths re-plotted from our eye-tracking recordings.</p>
+  </div>
+</section>
+
+<section class="sec sec--warm">
+  <div class="wrap">
+    <div class="cols cols--even">
+      <div>
+        <p class="eyebrow">Improved learnability</p>
+        <h2 class="h2">Novices now score <em>close to experts</em></h2>
+        <p class="lead">With the redesign, novice SUS scores were not much lower than experts'. The app is easier to learn, and 70 sits above the average-usability line.</p>
+        <div class="seg mt-s" role="tablist" aria-label="Which app" data-sus-toggle>
+          <button role="tab" type="button">Existing app</button>
+          <button role="tab" type="button">Redesign</button>
+          <i class="seg__thumb"></i>
+        </div>
+      </div>
+      <div class="sus card" data-sus="toggle"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <img src="assets/hero.jpg" alt="Redesigned UTS screens on several phones: home, tickets, settings, booking and a ticket" width="2400" height="1600" loading="lazy">
+  <div class="wrap end__inner">
+    <p class="end__thanks">Thanks for riding along. Mind the gap.</p>
+    <p class="end__team">Yuva Gharat · Shashwata Malakar · Subir Mondal<br><span>Guided by Prof. Wricha Mishra</span></p>
+  </div>
+</footer>
+</main>
+
+<dialog class="lightbox" aria-label="Enlarged image">
+  <button class="lightbox__close" type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+<div class="tip" role="tooltip"></div>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js?v=1" defer></script>
+</body>
+</html>
