@@ -430,9 +430,10 @@ b { font-weight: 800; }
 
 /* ---------- end ---------- */
 .end { background: #fff; position: relative; }
-.end > img { width: 100%; max-height: 720px; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 65%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 65%, transparent 100%); }
-.end__inner { text-align: center; padding-block: clamp(32px, 5vw, 64px) clamp(48px, 6vw, 80px); position: relative; margin-top: clamp(-60px, -4vw, -24px); }
-.end__thanks { font-size: clamp(24px, 3vw, 36px); font-weight: 900; letter-spacing: -.02em; }
+.end__hero { position: relative; container-type: inline-size; background: #8f8f8f; }
+.end__hero img { display: block; width: 100%; height: auto; }
+.end__inner { text-align: center; padding-block: clamp(8px, 2vw, 24px) clamp(48px, 6vw, 80px); position: relative; }
+.end__thanks { position: absolute; left: 74.5%; top: 34%; margin: 0; white-space: nowrap; font-size: 3.3cqw; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; color: #fff; }
 .end__team { margin-top: 12px; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
 .end__team span { color: var(--ink-3); }
 
