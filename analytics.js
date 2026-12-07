@@ -46,7 +46,8 @@
     "smart-seva": "Smart Seva: Grievance Management",
     "config-manager": "Config Manager: Microsoft Internship",
     "dive": "Dive: UX Study on AI in Education",
-    "milan": "Milan: Family Calendar Gadget"
+    "milan": "Milan: Family Calendar Gadget",
+    "uts": "UTS App: Ergonomic Redesign"
   };
 
   // Guard against the file being included twice on one page.

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- Analytics: GA4 + Microsoft Clarity + portfolio events. Configure IDs in /analytics.js -->
-<script async src="../analytics.js?v=9"></script>
+<script async src="../analytics.js?v=10"></script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300..900&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=32">
 </head>
 <body>
 
@@ -39,7 +39,6 @@
     <li><a href="#problems"><span class="rail__tip">Problems &amp; opportunities</span><i class="rail__stn"></i></a></li>
     <li><a href="#structure"><span class="rail__tip">New structure</span><i class="rail__stn"></i></a></li>
     <li><a href="#screens"><span class="rail__tip">Design changes</span><i class="rail__stn"></i></a></li>
-    <li><a href="#pay"><span class="rail__tip">Safer payment</span><i class="rail__stn"></i></a></li>
     <li><a href="#flows"><span class="rail__tip">Flows side by side</span><i class="rail__stn"></i></a></li>
     <li><a href="#evaluation"><span class="rail__tip">Evaluation</span><i class="rail__stn"></i></a></li>
   </ol>
@@ -62,8 +61,7 @@
       </dl>
     </div>
     <div class="cover__phones" aria-hidden="true">
-      <div class="phone phone--tilt-a"><img src="assets/new_pay.jpg" alt="" width="701" height="1520"></div>
-      <div class="phone phone--tilt-b"><img src="assets/new_home.jpg" alt="" width="701" height="1520"></div>
+      <img class="cover__mock" src="assets/hero_mockup.png?v=2" alt="" width="1180" height="1600">
     </div>
   </div>
 </header>
@@ -71,7 +69,7 @@
 <!-- ================= OUTCOME ================= -->
 <section class="outcome" id="outcome" aria-label="Outcome">
   <div class="wrap">
-    <p class="eyebrow">The short version</p>
+    <p class="eyebrow">At a Glance</p>
     <h2 class="h2">Same app, same tasks. <em>Fewer mistakes.</em></h2>
     <p class="lead narrow">We measured how people actually used UTS, traced every slip to a cause, and redesigned the screens that caused them. Then we ran the same tests on the redesign.</p>
     <div class="stubs">
@@ -173,22 +171,20 @@
   </div>
 </section>
 
-<section class="sec sec--tint" id="ia">
+<section class="sec" id="ia">
   <div class="wrap">
-    <p class="eyebrow">Information architecture</p>
-    <h2 class="h2">Mapping every path, <em>visible or hidden</em></h2>
-    <div class="cols">
+    <div class="cols cols--center">
       <div>
+        <p class="eyebrow">Information architecture</p>
+        <h2 class="h2">Mapping every path, <em>visible or hidden</em></h2>
         <p class="lead">We laid out every function in the app and the routes to reach it. The map came out short and very wide.</p>
         <ul class="finds mt-s">
           <li><span class="finds__n">1</span><p>Most major functions sit on the home page, so the hierarchy is <b>wider than it is deep</b>.</p></li>
           <li><span class="finds__n">2</span><p>Functions are <b>not grouped by concept</b>, so people can't predict where to find them.</p></li>
         </ul>
       </div>
-      <button class="zoomable" type="button" data-zoom="assets/ia_old.jpg" aria-label="Enlarge the information architecture of the existing app">
-        <img src="assets/ia_old.jpg" alt="Information architecture of the existing UTS app: a very wide tree with most functions branching straight off the home page" width="2568" height="1495" loading="lazy">
-        <span class="zoomable__hint">Click to enlarge</span>
-      </button>
+      <button class="zoomable zoomable--bare" type="button" data-zoom="assets/ia_old.jpg" aria-label="Enlarge the information architecture of the existing app">
+        <img src="assets/ia_old.jpg" alt="Information architecture of the existing UTS app: a very wide tree with most functions branching straight off the home page" width="2568" height="1495" loading="lazy">      </button>
     </div>
   </div>
 </section>
@@ -198,13 +194,18 @@
     <p class="eyebrow">HTA &amp; SHERPA</p>
     <h2 class="h2">Breaking 5 tasks into steps, <em>then predicting slips</em></h2>
     <p class="lead narrow"><b>Hierarchical Task Analysis</b> broke each task into sub-steps. <b>SHERPA</b> (Systematic Human Error Reduction and Prediction Approach) then flagged where each step can go wrong.</p>
-    <ol class="tasklist">
-      <li><i>01</i>Book a journey ticket, Kanjur Marg to Bhandup, second class, using UPI</li>
-      <li><i>02</i>Book a monthly pass</li>
-      <li><i>03</i>Show ticket</li>
-      <li><i>04</i>Quick booking</li>
-      <li><i>05</i>Change default form auto-fill</li>
-    </ol>
+    <div class="hta">
+      <figure class="hta__main">
+        <figcaption class="hta__task"><span class="dcx__no">01</span><span><b>Primary task</b>Book a journey ticket<small>Kanjur Marg to Bhandup, second class, using UPI</small></span></figcaption>
+        <button type="button" class="hta__img" data-zoom="assets/hta_1.png" aria-label="Enlarge the HTA for booking a journey ticket"><img src="assets/hta_1.png" alt="Hierarchical task analysis for booking a journey ticket: from the landing page through ticket type, stations and journey details to review, login and payment, with plans at each branch and lightning icons marking error-prone steps" width="2447" height="3006" loading="lazy"></button>
+      </figure>
+      <div class="hta__more">
+        <figure class="hta__c"><figcaption class="hta__task"><span class="dcx__no">02</span><b>Book a monthly pass</b></figcaption><button type="button" class="hta__img" data-zoom="assets/hta_2.png" aria-label="Enlarge the HTA for booking a monthly pass"><img src="assets/hta_2.png" alt="HTA for booking a monthly pass" width="1475" height="2372" loading="lazy"></button></figure>
+        <figure class="hta__c"><figcaption class="hta__task"><span class="dcx__no">03</span><b>Show ticket</b></figcaption><button type="button" class="hta__img" data-zoom="assets/hta_3.png" aria-label="Enlarge the HTA for showing a ticket"><img src="assets/hta_3.png" alt="HTA for showing a ticket" width="1628" height="1795" loading="lazy"></button></figure>
+        <figure class="hta__c"><figcaption class="hta__task"><span class="dcx__no">04</span><b>Quick booking</b></figcaption><button type="button" class="hta__img" data-zoom="assets/hta_4.png" aria-label="Enlarge the HTA for quick booking"><img src="assets/hta_4.png" alt="HTA for quick booking" width="2044" height="2180" loading="lazy"></button></figure>
+        <figure class="hta__c"><figcaption class="hta__task"><span class="dcx__no">05</span><b>Change default form auto-fill</b></figcaption><button type="button" class="hta__img" data-zoom="assets/hta_5.png" aria-label="Enlarge the HTA for changing default form auto-fill" ><img src="assets/hta_5.png" alt="HTA for changing default form auto-fill" width="1254" height="1842" loading="lazy"></button></figure>
+      </div>
+    </div>
     <div class="sherpa" data-sherpa>
       <div class="sherpa__chart">
         <p class="k">Predicted errors by type · <span data-total></span> total</p>
@@ -274,26 +275,27 @@
   <div class="wrap">
     <p class="eyebrow">Eye tracking</p>
     <h2 class="h2">Where eyes <em>stopped, skipped and guessed</em></h2>
-    <p class="lead narrow">Two search-and-check tasks. Red marks long fixations, green brief glances. Tap a pin to read what we saw.</p>
-    <div class="eyes" data-eyes>
-      <figure class="eye">
-        <figcaption><span class="k">Task</span> Find the “Log out” button</figcaption>
-        <div class="eye__stage">
-          <img src="assets/heat_old_home.jpg" alt="Eye-tracking heat map on the old UTS home screen" width="416" height="900" loading="lazy">
-          <button class="pin" type="button" style="--x:86%;--y:6%" data-note="The user guessed the right spot: the ⋮ menu in the top bar.">1</button>
-          <button class="pin" type="button" style="--x:90%;--y:25%" data-note="“Season” ticket is confusing jargon, but skipped because it wasn't relevant.">2</button>
-          <button class="pin pin--bad" type="button" style="--x:88%;--y:93%" data-note="The floating “Help” button grabs far too much attention.">3</button>
-        </div>
-      </figure>
-      <figure class="eye">
-        <figcaption><span class="k">Task</span> Check every booking detail is correct</figcaption>
-        <div class="eye__stage">
-          <img src="assets/heat_old_pay.jpg" alt="Eye-tracking heat map on the old UTS booking form" width="416" height="900" loading="lazy">
-          <button class="pin pin--bad" type="button" style="--x:22%;--y:24%" data-note="Ticket type “Journey” isn't self-explanatory. Users guessed, fixating again and again.">1</button>
-          <button class="pin pin--bad" type="button" style="--x:58%;--y:52%" data-note="The ticket summary barely registered, even though it's the thing to verify.">2</button>
-        </div>
-      </figure>
-      <div class="eyes__note card" aria-live="polite"><p class="k">Observation</p><p data-eye-note>Tap a numbered pin on either heat map.</p></div>
+    <p class="lead narrow">Two search-and-check tasks. Red marks long fixations, green brief glances.</p>
+    <div class="ann ann--eyes" style="--ar: 1640 / 880">
+      <p class="ann__task" style="--l: 1.34%; --t: .7%; --w: 30%"><span class="k">Task</span>Find the “Log out” button</p>
+      <p class="ann__task" style="--l: 51.1%; --t: .7%; --w: 30%"><span class="k">Task</span>Check every booking detail is correct<br><small>(we gave them the details to check)</small></p>
+      <img class="ann__img ann__img--phone" src="assets/heat_old_home.jpg" alt="Eye-tracking heat map on the old UTS home screen while looking for Log out" width="416" height="900" loading="lazy" style="--l: 1.34%; --t: 9.55%; --w: 21.83%">
+      <img class="ann__img ann__img--phone" src="assets/heat_old_pay.jpg" alt="Eye-tracking heat map on the old UTS booking form while checking the details" width="416" height="900" loading="lazy" style="--l: 51.1%; --t: 9.55%; --w: 21.89%">
+      <i class="ann__ln ann__ln--new" style="--l: 21.71%; --t: 15.23%; --w: 3.11%"></i>
+      <i class="ann__ln ann__ln--new" style="--l: 21.71%; --t: 29.77%; --w: 3.11%"></i>
+      <i class="ann__ln ann__ln--old" style="--l: 21.71%; --t: 88.98%; --w: 3.11%"></i>
+      <i class="ann__ln ann__ln--old" style="--l: 68.84%; --t: 33.18%; --w: 5.67%"></i>
+      <i class="ann__ln ann__ln--old" style="--l: 68.84%; --t: 63.3%; --w: 5.67%"></i>
+      <i class="ann__dot ann__dot--new" style="--l: 21.71%; --t: 15.23%"></i>
+      <i class="ann__dot ann__dot--new" style="--l: 21.71%; --t: 29.77%"></i>
+      <i class="ann__dot ann__dot--old" style="--l: 21.71%; --t: 88.98%"></i>
+      <i class="ann__dot ann__dot--old" style="--l: 68.84%; --t: 33.18%"></i>
+      <i class="ann__dot ann__dot--old" style="--l: 68.84%; --t: 63.3%"></i>
+      <p class="ann__box ann__box--new ann__box--mid" style="--l: 24.82%; --t: 15.23%; --w: 18.6%">The user guessed the right spot: the ⋮ menu.</p>
+      <p class="ann__box ann__box--new ann__box--mid" style="--l: 24.82%; --t: 29.77%; --w: 18.6%">“Season” ticket is confusing, but the user skipped it as irrelevant.</p>
+      <p class="ann__box ann__box--old ann__box--mid" style="--l: 24.82%; --t: 88.98%; --w: 18.6%">“Help” grabs too much attention.</p>
+      <p class="ann__box ann__box--old ann__box--mid" style="--l: 74.51%; --t: 33.18%; --w: 21.71%">Ticket type “Journey”: the meaning isn't apparent, so the user had to guess and fixated again and again.</p>
+      <p class="ann__box ann__box--old ann__box--mid" style="--l: 74.51%; --t: 63.3%; --w: 21.71%">The ticket summary didn't register.</p>
     </div>
   </div>
 </section>
@@ -333,102 +335,193 @@
   <div class="wrap">
     <p class="eyebrow">Redesigned structure</p>
     <h2 class="h2">From a flat wall of buttons <em>to four clear homes</em></h2>
-    <div class="cols cols--even">
-      <ul class="ticks">
-        <li>Actions placed where people expect them</li>
-        <li>Shorter paths to frequent actions</li>
-        <li>Related items under the same tab</li>
-        <li>Plain words instead of official jargon where possible</li>
-      </ul>
-      <div class="seg seg--wide" role="tablist" aria-label="Structure" data-ia-toggle>
-        <button role="tab" type="button">Existing app</button>
-        <button role="tab" type="button">Redesign</button>
-        <i class="seg__thumb"></i>
+    <ul class="ticks">
+      <li>Actions placed where people expect them</li>
+      <li>Shorter paths to frequent actions</li>
+      <li>Related items under the same tab</li>
+      <li>Plain words instead of official jargon where possible</li>
+    </ul>
+    <div class="pz mt-s" data-pz>
+      <div class="pz__view" tabindex="0" aria-label="Redesigned information architecture. Drag to pan; use the plus and minus buttons, pinch, or Ctrl + scroll to zoom.">
+        <img class="pz__img" src="assets/ia_new.jpg" alt="Redesigned information architecture: four tabs, Home, Tickets, Settings and Help, each grouping related actions" width="2544" height="1423" draggable="false">
       </div>
+      <div class="pz__ctrl" role="group" aria-label="Zoom">
+        <button type="button" class="pz__btn" data-pz-in aria-label="Zoom in">+</button>
+        <button type="button" class="pz__btn" data-pz-out aria-label="Zoom out">&minus;</button>
+        <button type="button" class="pz__btn pz__btn--reset" data-pz-reset aria-label="Reset view">Fit</button>
+      </div>
+      <p class="pz__hint">Drag to pan &middot; pinch or Ctrl + scroll to zoom</p>
+      <ul class="pz__legend" aria-label="Legend">
+        <li><i class="lg lg--primary"></i>Primary flow</li>
+        <li><i class="lg lg--read"></i>Read only content</li>
+        <li><i class="lg lg--action"></i>Actions</li>
+      </ul>
     </div>
-    <div class="iatree" data-iatree aria-live="polite"></div>
-    <p class="note">Simplified to the top levels. <button class="linkbtn" type="button" data-zoom="assets/ia_new.jpg">See the full redesigned IA</button></p>
   </div>
 </section>
 
-<section class="sec sec--warm" id="screens">
+<section class="sec" id="screens">
   <div class="wrap">
     <p class="eyebrow">Design changes</p>
     <h2 class="h2">Screen by screen, <em>old next to new</em></h2>
-    <div class="dc" data-dc>
-      <div class="pills" role="tablist" aria-label="Screens"></div>
-      <div class="dc__body">
-        <div class="dc__phones"></div>
-        <ol class="dc__notes" aria-live="polite"></ol>
-      </div>
-    </div>
 
-    <div class="minis">
-      <article class="mini card">
-        <p class="k">QR booking, without a QR tab</p>
-        <p>The only way to get a paperless ticket at a station is a QR code. So instead of its own tab, the QR option <b>appears by itself</b> once GPS puts you inside the station.</p>
-        <div class="seg seg--sm" role="tablist" aria-label="Where are you" data-qr>
-          <button role="tab" type="button">Outside the station</button>
-          <button role="tab" type="button">Inside the station</button>
-          <i class="seg__thumb"></i>
-        </div>
-        <div class="qr" data-qr-card></div>
-      </article>
-      <article class="mini card">
-        <p class="k">Quick booking: 4 steps → 1</p>
-        <p>Old quick booking took four screens. Now frequent routes sit right on the home page with the <b>fare shown</b> and a single <b>Book now</b>.</p>
-        <div class="race" data-race>
-          <div class="race__lane"><span class="race__lbl">Old</span><div class="race__steps"><i></i><i></i><i></i><i></i></div><button type="button" class="btn btn--ghost">Next step</button></div>
-          <div class="race__lane"><span class="race__lbl">New</span><div class="race__steps"><i></i></div><button type="button" class="btn">Book now</button></div>
-          <p class="race__msg" aria-live="polite">Book the same saved route in both.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="pay">
-  <div class="wrap">
-    <p class="eyebrow">Payment</p>
-    <h2 class="h2">Make paying <em>a conscious act</em></h2>
-    <p class="lead narrow">R-Wallet was selected by default, and one tap on “Book ticket” took the money with no check. We made the payment method visible and turned the tap into a swipe.</p>
-    <div class="paydemo">
-      <div class="paydemo__col">
-        <p class="k">Existing: one tap</p>
-        <div class="oldbtn">
-          <p class="oldbtn__mode">Payment type <b>RWALLET</b></p>
-          <button type="button" class="oldbtn__btn" data-oldpay>BOOK TICKET</button>
-        </div>
-        <p class="paydemo__out" data-oldout aria-live="polite">Try it.</p>
+    <article class="dcx">
+      <div class="dcx__intro">
+      <header class="dcx__head"><span class="dcx__no">01</span><h3 class="dcx__t">Homescreen</h3><p class="dcx__lead">Redesigned to make the primary goal, booking a ticket, faster by cutting distractions and fixing the reading order.</p></header>
+      <div class="dcx__phones">
+        <figure class="pf pf--old"><button type="button" class="phone" data-zoom="assets/old_home.jpg" aria-label="Existing home screen"><img src="assets/old_home.jpg" alt="" width="720" height="1600" loading="lazy"></button><figcaption>Old</figcaption></figure>
+        <figure class="pf pf--new"><button type="button" class="phone" data-zoom="assets/new_home.jpg" aria-label="Redesigned home screen"><img src="assets/new_home.jpg" alt="" width="701" height="1520" loading="lazy"></button><figcaption>New</figcaption></figure>
       </div>
-      <div class="paydemo__col">
-        <p class="k">Redesign: swipe to pay</p>
-        <div class="paybox">
-          <div class="paybox__mode"><span>Pay using</span><b>R-wallet</b><span class="paybox__bal">Balance: ₹30</span><button type="button" class="paybox__chg">change</button></div>
-          <div class="swipe" data-swipe>
-            <span class="swipe__label">Pay ₹10</span>
-            <span class="swipe__fill"></span>
-            <button type="button" class="swipe__knob" aria-label="Slide to pay ₹10">»</button>
-          </div>
-        </div>
-        <p class="paydemo__out" data-newout aria-live="polite">Drag the handle all the way.</p>
       </div>
-    </div>
 
-    <div class="summary">
-      <div>
-        <h3 class="h3">A ticket that looks like a ticket</h3>
-        <p class="muted">The old summary repeated details in orange boxes. The new one borrows the shape of a paper ticket, so it reads as “your ticket” at a glance.</p>
-        <ul class="ticks mt-xs">
-          <li>Redundant information and orange highlights removed</li>
-          <li>Route, passengers and fare come first</li>
-          <li>“Journey” becomes <b>Single Journey</b> or <b>Return Journey</b></li>
+      <div class="chg">
+        <div class="chg__txt">
+          <h4 class="chg__t">Top app bar</h4>
+          <ul class="notes">
+            <li class="is-issue">A bright, non-clickable banner grabbed attention for nothing.</li>
+            <li class="is-issue">The floating Help button looked like a call to action and pulled people off task.</li>
+            <li class="is-fix">The nearest station now shows on the home page for new or infrequent users. The app already has GPS access.</li>
+            <li class="is-fix">Language and Log out moved to Settings.</li>
+            <li class="is-fix">The Notifications icon is easier to see.</li>
+          </ul>
+        </div>
+        <div class="chg__vis">
+          <figure class="cmp cmp--old"><figcaption>Old</figcaption><img src="assets/dc_topbar_old.png" alt="Old top bar: orange gradient with UTS logo, language toggle, notification bell and overflow menu" width="1000" height="180" loading="lazy"><img src="assets/dc_help_old.png" alt="Old floating orange Help button above the version and CRIS footer" width="830" height="294" loading="lazy" class="cmp__half"></figure>
+          <figure class="cmp cmp--new"><figcaption>New</figcaption><img src="assets/dc_topbar_new.png" alt="New white top bar showing the nearest station and a notification icon" width="1000" height="178" loading="lazy"></figure>
+        </div>
+      </div>
+
+      <div class="chg">
+        <div class="chg__txt">
+          <h4 class="chg__t">Tabs</h4>
+          <ul class="notes">
+            <li class="is-issue">QR booking and Quick booking had their own tabs, though both are just ways to book a Journey ticket.</li>
+            <li class="is-fix">Both now live inside the Journey tab. Icons removed to cut clutter.</li>
+          </ul>
+        </div>
+        <div class="chg__vis">
+          <figure class="cmp cmp--old"><figcaption>Old</figcaption><img src="assets/dc_tabs_old.png" alt="Old icon tabs: Journey Ticket, QR Booking, Quick Booking, Platform Ticket, Season Ticket" width="1000" height="240" loading="lazy"></figure>
+          <figure class="cmp cmp--new"><figcaption>New</figcaption><img src="assets/dc_tabs_new.png" alt="New text tabs: Journey, Platform, Season" width="1000" height="156" loading="lazy"></figure>
+        </div>
+      </div>
+
+      <div class="chg">
+        <div class="chg__txt">
+          <h4 class="chg__t">QR booking</h4>
+          <ul class="notes">
+            <li class="is-issue">A QR code is the only way to get a paperless ticket at the station, yet it needed a tab of its own.</li>
+            <li class="is-fix">The QR option now appears by itself under Paperless once you are at the station.</li>
+          </ul>
+        </div>
+        <div class="chg__vis chg__vis--row">
+          <figure class="cmp cmp--new"><figcaption>Away from station</figcaption><img src="assets/dc_qr_out.png" alt="Paperless card with source and destination fields and a Get Ticket button" width="1000" height="648" loading="lazy"></figure>
+          <figure class="cmp cmp--new"><figcaption>At the station</figcaption><img src="assets/dc_qr_in.png" alt="Paperless card saying you are inside the station, with a Scan QR button" width="1000" height="648" loading="lazy"></figure>
+        </div>
+      </div>
+
+      <div class="chg chg--wide">
+        <div class="chg__txt">
+          <h4 class="chg__t">Quick booking</h4>
+          <ul class="notes">
+            <li class="is-issue">“Quick” booking took four steps.</li>
+            <li class="is-fix">Now it takes one: frequently travelled routes sit right on the home page.</li>
+          </ul>
+        </div>
+        <div class="chg__vis">
+          <button type="button" class="cmp cmp--plain" data-zoom="assets/dc_quick.png" aria-label="Old four-step quick booking next to the new one-step home page"><img src="assets/dc_quick.png" alt="Old quick booking across four screens, Step 1 to Step 4, next to the new home page where frequent routes can be booked in one tap" width="1800" height="696" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="chg">
+        <div class="chg__txt">
+          <h4 class="chg__t">Journey label</h4>
+          <ul class="notes">
+            <li class="is-issue">“Journey” meant a one-way trip, but nothing said so.</li>
+            <li class="is-fix">Labelled <b>Single Journey</b> or <b>Return Journey</b> instead.</li>
+            <li class="is-fix">The fare is shown on the card.</li>
+          </ul>
+        </div>
+        <div class="chg__vis chg__vis--row">
+          <figure class="cmp cmp--old"><figcaption>Old</figcaption><img src="assets/dc_journey_old.png" alt="Old Journey card: Kanjur Marg to Bhandup, 1 adult, second class, ordinary, Book Ticket link" width="1000" height="376" loading="lazy"></figure>
+          <figure class="cmp cmp--new"><figcaption>New</figcaption><img src="assets/dc_journey_new.png" alt="New Frequent Routes cards: KJRD to BND, Single Journey, ₹10, Book Now; MRU to CCG, Return Journey" width="1000" height="711" loading="lazy"></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="dcx">
+      <div class="dcx__intro">
+      <header class="dcx__head"><span class="dcx__no">02</span><h3 class="dcx__t">Payment screen</h3><p class="dcx__lead">Redesigned to minimise errors while paying.</p></header>
+      <div class="dcx__phones">
+        <figure class="pf pf--old"><button type="button" class="phone" data-zoom="assets/old_pay.jpg" aria-label="Existing payment screen"><img src="assets/old_pay.jpg" alt="" width="720" height="1600" loading="lazy"></button><figcaption>Old</figcaption></figure>
+        <figure class="pf pf--new"><button type="button" class="phone" data-zoom="assets/new_pay.jpg" aria-label="Redesigned payment screen"><img src="assets/new_pay.jpg" alt="" width="701" height="1520" loading="lazy"></button><figcaption>New</figcaption></figure>
+      </div>
+      </div>
+
+      <div class="chg">
+        <div class="chg__txt">
+          <h4 class="chg__t">Ticket summary</h4>
+          <ul class="notes">
+            <li class="is-issue">Orange highlights and repeated details cluttered the summary.</li>
+            <li class="is-fix">Redundant information and highlights removed.</li>
+            <li class="is-fix">Skeuomorphism: the shape of a paper ticket says “these are your ticket details”.</li>
+            <li class="is-fix">The most important details come first.</li>
+          </ul>
+        </div>
+        <div class="chg__vis">
+          <figure class="cmp cmp--old cmp--narrow"><figcaption>Old</figcaption><img src="assets/dc_summary_old.png" alt="Old ticket summary with orange boxes for total fare and wallet balance" width="1000" height="640" loading="lazy"></figure>
+          <figure class="cmp cmp--new"><figcaption>New</figcaption><img src="assets/ticket_new.png" alt="New ticket summary shaped like a paper ticket: KJRD to BND, 1 adult, second class, ordinary train, single journey, ₹10" width="1000" height="415" loading="lazy"></figure>
+        </div>
+      </div>
+
+      <div class="chg">
+        <div class="chg__txt">
+          <h4 class="chg__t">Payment type</h4>
+          <ul class="notes">
+            <li class="is-issue">R-wallet is the default payment mode, and “Book ticket” takes money from the wallet without any check.</li>
+            <li class="is-fix">The payment mode gets clear emphasis.</li>
+            <li class="is-fix">A swipe replaces the tap, so paying is a deliberate act.</li>
+          </ul>
+        </div>
+        <div class="chg__vis chg__vis--row chg__vis--tall">
+          <figure class="cmp cmp--old"><figcaption>Old</figcaption><img src="assets/dc_paytype_old.jpg" alt="Old payment screen, greyed out except the Payment Type dropdown set to RWALLET" width="539" height="1100" loading="lazy"></figure>
+          <figure class="cmp cmp--new"><figcaption>New</figcaption><img src="assets/dc_paytype_new.jpg" alt="New payment screen, greyed out except the Pay using R-wallet panel and the swipe-to-pay ₹10 slider" width="523" height="1100" loading="lazy"></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="dcx">
+      <header class="dcx__head"><span class="dcx__no">03</span><h3 class="dcx__t">Settings</h3><p class="dcx__lead">A new home for options that don't help anyone book a ticket.</p></header>
+      <div class="set">
+        <ul class="notes set__notes">
+          <li class="is-fix">Less used options that don't help the primary goal moved to a new Settings page.</li>
+          <li class="is-fix">Version information isn't important enough for the home page.</li>
         </ul>
+        <figure class="set__old">
+          <div class="set__pair">
+            <img src="assets/dc_settings_old_home.jpg" alt="Old home screen, greyed except the R-Wallet, Profile and Transactions buttons and the version footer" width="512" height="1100" loading="lazy">
+            <img src="assets/dc_settings_old_profile.jpg" alt="Old Profile screen with a grid of options such as change password, sync ticket and change handset" width="512" height="1100" loading="lazy">
+          </div>
+          <figcaption>Old</figcaption>
+        </figure>
+        <figure class="pf pf--new set__new"><button type="button" class="phone" data-zoom="assets/new_settings.jpg" aria-label="Redesigned Settings screen"><img src="assets/new_settings.jpg" alt="New Settings screen: frequent routes, default journey, R-Wallet, transaction history, personal details, password, language, handset, theme, log out and version" width="701" height="1520" loading="lazy"></button><figcaption>New</figcaption></figure>
       </div>
-      <div class="summary__vis">
-        <div class="summary__old" role="img" aria-label="Old ticket summary block from the existing booking screen"><span>Old</span></div>
-        <div class="summary__new"><img src="assets/ticket_new.png" alt="New ticket summary shaped like a paper ticket: KJRD to BND, 1 adult, second class, ordinary train, single journey, ₹10" width="1000" height="415" loading="lazy"><span>New</span></div>
-      </div>
+    </article>
+
+    <div class="dcx-pair">
+      <article class="dcx dcx--card">
+        <header class="dcx__head"><span class="dcx__no">04</span><h3 class="dcx__t">Tickets</h3></header>
+        <div class="dcx-card__body">
+          <figure class="cmp cmp--new"><figcaption>New</figcaption><img src="assets/new_tickets.jpg" alt="New My Tickets tab: an active ticket with a View button, and booking history with Book Again buttons" width="890" height="1920" loading="lazy" class="cmp__shot"></figure>
+          <ul class="notes"><li class="is-fix">“Show ticket” and “Booking history” now share one Tickets tab, so viewing a current ticket or rebooking an old one is quicker.</li></ul>
+        </div>
+      </article>
+      <article class="dcx dcx--card">
+        <header class="dcx__head"><span class="dcx__no">05</span><h3 class="dcx__t">Help</h3></header>
+        <div class="dcx-card__body">
+          <figure class="cmp cmp--new"><figcaption>New</figcaption><img src="assets/new_help.jpg" alt="New Help screen with a search bar above the frequently asked questions" width="890" height="1920" loading="lazy" class="cmp__shot"></figure>
+          <ul class="notes"><li class="is-fix">A search bar at the top of Help lets people search across all topics.</li></ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -481,65 +574,97 @@
   </div>
 </section>
 
-<section class="sec sec--tint">
-  <div class="wrap">
-    <div class="result">
-      <div class="result__text">
-        <p class="eyebrow">Improved effectiveness</p>
-        <h2 class="h2">Eyes land on <em>what matters</em></h2>
-        <p class="lead">Simpler flows and clearer feedback let people finish the check accurately. Attention that was spread across the whole screen now clusters on three regions: the ticket, the form and the payment.</p>
-        <div class="duo"><div class="duo__c duo__c--old"><b data-count="39">39</b>%<span>Existing app</span></div><div class="duo__c duo__c--new"><b data-count="96">96</b>%<span>Redesign</span></div></div>
-      </div>
-      <div class="heatpair" data-heatpair>
-        <figure><figcaption>Existing</figcaption><img src="assets/heat_old_pay.jpg" alt="Heat map on the old booking form: attention scattered over most of the screen" width="416" height="900" loading="lazy"><p>Attention scattered; every field searched</p></figure>
-        <figure><figcaption>Redesign</figcaption><img src="assets/heat_new_pay.jpg" alt="Heat map on the redesigned booking screen: attention concentrated on the ticket, the form and the pay control" width="416" height="900" loading="lazy"><p>Focus on 3 key regions; solution found fastest</p></figure>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec">
   <div class="wrap">
-    <div class="result result--flip">
-      <div class="result__text">
-        <p class="eyebrow">Increased efficiency</p>
-        <h2 class="h2">One pass <em>instead of three</em></h2>
-        <p class="lead">Each circle is a fixation, in order. On the old screen people read every field, searched the rest, then read the fields again. On the new one the eye follows the intended hierarchy and finds the error in a single pass.</p>
-        <div class="duo"><div class="duo__c duo__c--old"><b>0.074</b><span>goals / sec, existing</span></div><div class="duo__c duo__c--new"><b>0.112</b><span>goals / sec, redesign</span></div></div>
-        <button class="btn mt-s" type="button" data-replay>↻ Replay scan paths</button>
+    <article class="evx">
+      <p class="eyebrow">Improved</p>
+      <h2 class="h2">Effectiveness</h2>
+      <p class="lead narrow">Simplified task flows and better feedback let people complete tasks more accurately.</p>
+      <div class="ann ann--heat" style="--ar: 1742 / 1010">
+        <span class="ann__lbl" style="--l: 26.75%">Old</span>
+        <span class="ann__lbl ann__lbl--new" style="--l: 52.47%">New</span>
+        <img class="ann__img" src="assets/ev_heat.jpg" alt="Eye-tracking heat maps of the old and new booking screens. Old: attention spread over most fields, with two red regions marking time lost searching. New: three blue regions on the ticket, the form and the payment panel" width="1284" height="1300" loading="lazy" style="--l: 25.49%; --t: 6.44%; --w: 48.11%">
+        <i class="ann__ln ann__ln--old" style="--l: 20.09%; --t: 28.05%; --w: 6.66%"></i>
+        <i class="ann__ln ann__ln--new" style="--l: 68.48%; --t: 46.44%; --w: 7.46%"></i>
+        <i class="ann__ln ann__ln--new" style="--l: 73.08%; --t: 77.13%; --w: 2.87%"></i>
+        <p class="ann__box ann__box--old" style="--l: 0%; --t: 25.18%; --w: 20.15%">Time wasted searching through every text field for the answer.</p>
+        <p class="ann__box ann__box--new" style="--l: 75.95%; --t: 43.5%; --w: 24.05%">The user's eyes stop at the answer for the longest time (red) and spend little time (green) searching elsewhere.</p>
+        <p class="ann__box ann__box--new" style="--l: 75.95%; --t: 74.19%; --w: 24.05%">Focus is on the important elements of the screen.</p>
+        <p class="ann__cap" style="--l: 26.75%; --t: 93.07%; --w: 19%">Attention is scattered over most of the screen.</p>
+        <p class="ann__cap" style="--l: 52.07%; --t: 93.07%; --w: 20.5%">Eye activity concentrates in 3 distinct, important regions.</p>
       </div>
-      <div class="scan" data-scan>
-        <figure><figcaption>Existing · <span data-fx="old">0</span> fixations</figcaption><div class="scan__stage"><img src="assets/old_pay.jpg" alt="Old booking form with the user's scan path drawn over it" width="720" height="1600" loading="lazy"><svg viewBox="0 0 100 216" preserveAspectRatio="none" data-path="old"></svg></div></figure>
-        <figure><figcaption>Redesign · <span data-fx="new">0</span> fixations</figcaption><div class="scan__stage"><img src="assets/new_pay.jpg" alt="New booking screen with the user's scan path drawn over it" width="701" height="1520" loading="lazy"><svg viewBox="0 0 100 216" preserveAspectRatio="none" data-path="new"></svg></div></figure>
+      <div class="rings">
+        <div class="ring ring--old"><b>39<small>%</small></b><span>Effectiveness of the existing app</span></div>
+        <div class="ring ring--new"><b>96<small>%</small></b><span>Effectiveness of the redesign</span></div>
       </div>
-    </div>
-    <p class="note">Scan paths re-plotted from our eye-tracking recordings.</p>
-  </div>
-</section>
+    </article>
 
-<section class="sec sec--warm">
-  <div class="wrap">
-    <div class="cols cols--even">
-      <div>
-        <p class="eyebrow">Improved learnability</p>
-        <h2 class="h2">Novices now score <em>close to experts</em></h2>
-        <p class="lead">With the redesign, novice SUS scores were not much lower than experts'. The app is easier to learn, and 70 sits above the average-usability line.</p>
-        <div class="seg mt-s" role="tablist" aria-label="Which app" data-sus-toggle>
-          <button role="tab" type="button">Existing app</button>
-          <button role="tab" type="button">Redesign</button>
-          <i class="seg__thumb"></i>
-        </div>
+    <article class="evx">
+      <p class="eyebrow">Increased</p>
+      <h2 class="h2">Efficiency</h2>
+      <p class="lead narrow">Fewer steps to complete tasks make interactions faster and less cumbersome.</p>
+      <div class="ann ann--scan" style="--ar: 1707 / 907">
+        <span class="ann__lbl" style="--l: 27.71%">Old</span>
+        <span class="ann__lbl ann__lbl--new" style="--l: 54.36%">New</span>
+        <img class="ann__img" src="assets/ev_scan.jpg" alt="Numbered eye-tracking scan paths on the old and new booking screens. Old: 20 fixations jumping between every field, the Home button and the summary. New: 11 fixations following the ticket, then the form, then the pay button" width="1287" height="1300" loading="lazy" style="--l: 26.89%; --t: 6.5%; --w: 49.21%">
+        <i class="ann__ln ann__ln--old" style="--l: 20.56%; --t: 13.82%; --w: 24.25%"></i>
+        <i class="ann__ln ann__ln--old" style="--l: 20.56%; --t: 31.75%; --w: 7.56%"></i>
+        <i class="ann__ln ann__ln--old" style="--l: 20.56%; --t: 69.06%; --w: 10.66%"></i>
+        <i class="ann__ln ann__ln--new" style="--l: 74.93%; --t: 28.22%; --w: 4.57%"></i>
+        <i class="ann__ln ann__ln--new" style="--l: 64.09%; --t: 54.8%; --w: 15.41%"></i>
+        <i class="ann__ln ann__ln--new" style="--l: 62.27%; --t: 71.11%; --w: 17.22%"></i>
+        <p class="ann__box ann__box--old" style="--l: 0%; --t: 7.65%; --w: 20.56%">The “Home” button distracts the user's eyes.</p>
+        <p class="ann__box ann__box--old" style="--l: 0%; --t: 21.98%; --w: 20.56%">The user reads every text field, searches the rest of the page, then re-reads the fields to find the answer.</p>
+        <p class="ann__box ann__box--old" style="--l: 0%; --t: 62.99%; --w: 20.56%">Glances through without registering information.</p>
+        <p class="ann__box ann__box--new" style="--l: 79.44%; --t: 22.09%; --w: 20.56%">The eye follows the intended information hierarchy.</p>
+        <p class="ann__box ann__box--new" style="--l: 79.44%; --t: 48.77%; --w: 20.56%">The user finds the answer in one pass.</p>
+        <p class="ann__box ann__box--new" style="--l: 79.44%; --t: 65.2%; --w: 20.56%">Long, direct saccades between regions show there are no distracting elements.</p>
       </div>
-      <div class="sus card" data-sus="toggle"></div>
-    </div>
+      <div class="rings">
+        <div class="ring ring--old"><b>0.074<small class="frac"><u>goals</u>sec</small></b><span>Efficiency of the existing app</span></div>
+        <div class="ring ring--new"><b>0.112<small class="frac"><u>goals</u>sec</small></b><span>Efficiency of the redesign</span></div>
+      </div>
+    </article>
+
+    <article class="evx">
+      <p class="eyebrow">Improved</p>
+      <h2 class="h2">Learnability</h2>
+      <p class="lead narrow">A more intuitive interface means new users can learn and use the app easily.</p>
+      <div class="susb" role="img" aria-label="SUS scores for the redesign. Novice users: 65.5, 59, 70. Expert users: 74, 78.5, 73. 70 is the average-usability line.">
+        <div class="susb__band susb__band--nov">
+          <span class="susb__grp">Novice users</span>
+          <div class="susb__row"><span>User 1</span><i style="--v: 65.5%"><b>65.5</b></i></div>
+          <div class="susb__row"><span>User 2</span><i style="--v: 59%"><b>59</b></i></div>
+          <div class="susb__row"><span>User 3</span><i style="--v: 70%"><b>70</b></i></div>
+          <p class="susb__obs"><b>Observation</b>Novice scores are not much lower than experts', so the app is easy to learn. A score of 70 is considered above average.</p>
+        </div>
+        <div class="susb__band susb__band--exp">
+          <span class="susb__grp">Expert users</span>
+          <div class="susb__row"><span>User 4</span><i style="--v: 74%"><b>74</b></i></div>
+          <div class="susb__row"><span>User 5</span><i style="--v: 78.5%"><b>78.5</b></i></div>
+          <div class="susb__row"><span>User 6</span><i style="--v: 73%"><b>73</b></i></div>
+        </div>
+        <div class="susb__axis" aria-hidden="true"><i class="susb__ref susb__ref--avg" style="--v: 70%"><span>70<br>Average</span></i><i class="susb__ref" style="--v: 100%"><span>100</span></i></div>
+      </div>
+      <div class="rings">
+        <div class="ring ring--old"><b>32</b><span>Avg SUS score of the existing app</span></div>
+        <div class="ring ring--new"><b>70</b><span>Avg SUS score of the redesign</span></div>
+      </div>
+    </article>
   </div>
 </section>
 
 <footer class="end">
   <img src="assets/hero.jpg" alt="Redesigned UTS screens on several phones: home, tickets, settings, booking and a ticket" width="2400" height="1600" loading="lazy">
   <div class="wrap end__inner">
-    <p class="end__thanks">Thanks for riding along. Mind the gap.</p>
-    <p class="end__team">Yuva Gharat · Shashwata Malakar · Subir Mondal<br><span>Guided by Prof. Wricha Mishra</span></p>
+    <p class="end__thanks">Thanks for riding along.</p>
+    <div class="end__contact">
+    <ul class="contact">
+      <li><a class="contact__a" href="https://www.behance.net/yuvagharat" target="_blank" rel="noopener"><img class="contact__i" src="assets/ic_behance.svg?v=2" alt="" width="45" height="45"><span class="contact__t">behance.net/yuvagharat</span></a></li>
+      <li><a class="contact__a" href="https://www.linkedin.com/in/yuvagharat" target="_blank" rel="noopener"><img class="contact__i" src="assets/ic_linkedin.svg?v=2" alt="" width="45" height="45"><span class="contact__t">linkedin.com/in/yuvagharat</span></a></li>
+      <li><a class="contact__a" href="mailto:yuva.gharat306@gmail.com"><img class="contact__i" src="assets/ic_mail.svg?v=2" alt="" width="45" height="45"><span class="contact__t">yuva.gharat306@gmail.com</span></a></li>
+    </ul>
+    </div>
   </div>
 </footer>
 </main>
@@ -551,6 +676,6 @@
 <div class="tip" role="tooltip"></div>
 <div class="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=1" defer></script>
+<script src="script.js?v=8" defer></script>
 </body>
 </html>
