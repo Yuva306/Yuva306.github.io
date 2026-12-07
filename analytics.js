@@ -37,7 +37,7 @@
     PRODUCTION_HOSTS: ["yuvagharat.in", "www.yuvagharat.in"],
 
     // Your own outbound destinations, used to label links.
-    CV_URL_MATCH: /drive\.google\.com\/file\/d\/1yyik7YpJyNECtKwAPcnhSWaw-avEVqOX/i,
+    CV_URL_MATCH: /drive\.google\.com\/file\/d\/1cwl5_JcDnDGfJGELkkkpcwC8qMlWoIUJ/i,
     SITE_HOSTS: ["yuvagharat.in", "www.yuvagharat.in"]
   };
 
