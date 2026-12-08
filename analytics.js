@@ -47,7 +47,8 @@
     "config-manager": "Config Manager: Microsoft Internship",
     "dive": "Dive: UX Study on AI in Education",
     "milan": "Milan: Family Calendar Gadget",
-    "uts": "UTS App: Ergonomic Redesign"
+    "uts": "UTS App: Ergonomic Redesign",
+    "sarathi": "Sarathi: Sanskrit Practice Tool"
   };
 
   // Guard against the file being included twice on one page.

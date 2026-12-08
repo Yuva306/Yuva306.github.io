@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Analytics: GA4 + Microsoft Clarity + portfolio events. Configure IDs in /analytics.js -->
+<script async src="../analytics.js?v=11"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarathi: Sanskrit Sentence-Building Practice Tool – Yuva Gharat</title>
+<meta name="description" content="Sarathi (सारथी) is a mobile practice companion for post-beginner Sanskrit learners: find the right word form, verify sentences with grammar-aware feedback, ask doubts privately and practise with friends.">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/icon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@200..700&family=Anek+Devanagari:wght@200..700&display=swap">
+<link rel="stylesheet" href="style.css?v=56">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <svg class="bg__s bg__s--1" viewBox="0 0 200 200"><path d="M87 28C118 31 148 54 163 86C178 118 178 159 152 181C126 203 74 206 44 185C14 164 6 119 18 83C30 47 56 25 87 28Z"/></svg>
+  <svg class="bg__s bg__s--2" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80"/></svg>
+  <svg class="bg__s bg__s--3" viewBox="0 0 200 200"><path d="M30 120C30 70 70 30 120 30C150 30 175 55 170 90C165 130 120 170 80 170C50 170 30 150 30 120Z"/></svg>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-soft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3d6"/><stop offset="1" stop-color="#fdd3dd"/></linearGradient>
+    <linearGradient id="g-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb59a"/><stop offset="1" stop-color="#f27c96"/></linearGradient>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 1C12.7 7.6 16.4 11.3 23 12C16.4 12.7 12.7 16.4 12 23C11.3 16.4 7.6 12.7 1 12C7.6 11.3 11.3 7.6 12 1Z"/></symbol>
+  </defs>
+</svg>
+
+<nav class="topnav" aria-label="Site">
+  <a class="topnav__back" href="../#work" aria-label="Back to work"><img src="../framerusercontent.com/images/z09glKcOPKoNA1T3P0NiVghJYmk.png" width="32" height="32" alt=""></a>
+  <div class="topnav__left"><a class="topnav__name" href="../index.html">Yuva Gharat</a></div>
+  <div class="topnav__right"><p class="topnav__title">Sarathi<span class="topnav__sub">  |  Sanskrit Practice Tool</span></p></div>
+</nav>
+
+<nav class="rail" aria-label="Sections">
+  <ol>
+    <li><a href="#problem"><span class="rail__tip">The problem</span><i></i></a></li>
+    <li><a href="#theory"><span class="rail__tip">Krashen's SLA theory</span><i></i></a></li>
+    <li><a href="#landscape"><span class="rail__tip">Existing tools</span><i></i></a></li>
+    <li><a href="#field"><span class="rail__tip">Field research</span><i></i></a></li>
+    <li><a href="#why"><span class="rail__tip">Why Sanskrit</span><i></i></a></li>
+    <li><a href="#insights"><span class="rail__tip">Insights</span><i></i></a></li>
+    <li><a href="#audience"><span class="rail__tip">Target audience</span><i></i></a></li>
+    <li><a href="#personas"><span class="rail__tip">Personas</span><i></i></a></li>
+    <li><a href="#brief"><span class="rail__tip">Design brief</span><i></i></a></li>
+    <li><a href="#content"><span class="rail__tip">Content analysis</span><i></i></a></li>
+    <li><a href="#ideation"><span class="rail__tip">Ideation</span><i></i></a></li>
+    <li><a href="#sarathi"><span class="rail__tip">Introducing Sarathi</span><i></i></a></li>
+    <li><a href="#flows"><span class="rail__tip">Key flows</span><i></i></a></li>
+    <li><a href="#evaluation"><span class="rail__tip">Evaluation &amp; reiteration</span><i></i></a></li>
+      </ol>
+</nav>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <p class="hero__tag">Helping Sanskrit learners build sentences on their own</p>
+  <h1 class="hero__title"><img src="assets/logo.svg" alt="सारथी (Sarathi)" width="158" height="52"></h1>
+  <div class="hero__stage">
+    <img class="hero__phone" src="assets/cover.webp" alt="Sarathi home screen: search a word, verify a sentence, and friends' challenges for the day" width="543" height="1115">
+    <div class="float float--1" aria-hidden="true"><p class="float__k">शब्द खोजें</p><p class="float__big" lang="sa">क्रापयति</p><p class="float__s"><span lang="sa">क्री + णिच्</span> · to cause to buy</p></div>
+    <div class="float float--2" aria-hidden="true"><p class="float__k">Verify a sentence</p><p class="float__sa" lang="sa">चञ्चलाः <u>विद्यार्थी</u> पठन्ति</p><p class="float__s"><b>→ विद्यार्थिनः</b> · plural agrees with चञ्चलाः</p></div>
+    <div class="float float--3" aria-hidden="true"><p class="float__k">पृच्छा · My doubts</p><p class="float__s"><i class="dot"></i>2 new answers to your doubt</p></div>
+    <div class="float float--4" aria-hidden="true"><p class="float__k">Daily challenge</p><p class="float__s">4 घंटे शेष · from Ananya</p></div>
+  </div>
+</header>
+
+<!-- ================= INFO CARD ================= -->
+<section class="wrap info-wrap">
+  <div class="info glass">
+    <dl class="info__meta">
+      <div><dt>Solo project</dt><dd>B.Des Design Project, IDC IIT Bombay</dd></div>
+      <div><dt>Timeline</dt><dd>Aug – Nov 2025</dd></div>
+      <div><dt>Guide</dt><dd>Prof. Anirudha Joshi</dd></div>
+    </dl>
+    <div class="info__body">
+      <p><b>Sarathi</b> (<span lang="sa">सारथी</span>, the charioteer) is a mobile practice companion for post-beginner Sanskrit learners. It helps them find the right word form, check the sentences they write, and ask doubts without feeling watched, so practice continues after class ends.</p>
+      <ul class="chips"><li class="is-on">Language learning</li><li>User research</li><li>Content analysis</li><li>Personas</li><li>UI design</li><li>Usability testing</li></ul>
+    </div>
+  </div>
+</section>
+
+<div class="ask"><svg class="ask__i" aria-hidden="true"><use href="#star"/></svg><p>So why do learners stop practising beyond class?</p></div>
+
+<!-- ================= PROBLEM ================= -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2"><b>When Rules</b> Don't Become Sentences</h2>
+      <p class="body">Learners who finish a course know their tables, but stall the moment they write on their own. To write <i>“Did you buy the movie ticket?”</i>, they hop between five tools, and most still <mark>hesitate, unsure if their Sanskrit is correct</mark>.</p>
+    </div>
+    <ol class="tabs5">
+      <li class="glass"><b>Dictionary</b><span>Gives the root, not the form you need</span></li>
+      <li class="glass"><b>Grammar tables</b><span>All the forms, no help choosing</span></li>
+      <li class="glass"><b>Textbook</b><span>Examples rarely match your sentence</span></li>
+      <li class="glass"><b>WhatsApp group</b><span>Slow, and asking feels exposing</span></li>
+      <li class="glass"><b>AI translator</b><span>Fluent, but often wrong</span></li>
+    </ol>
+  </div>
+</section>
+
+
+<div class="ask"><svg class="ask__i" aria-hidden="true"><use href="#star"/></svg><p>How do people actually learn a language?</p></div>
+
+<!-- ================= DISCOVER ================= -->
+<section class="sec" id="theory">
+  <div class="wrap">
+    <span class="deco deco--r" aria-hidden="true" lang="sa">अ</span>
+    <div class="head">
+      <h2 class="h2"><b>Krashen's</b> Second Language Acquisition</h2>
+      <p class="body"><mark>Krashen's Second Language Acquisition</mark> theory has five hypotheses. Each one gave a design takeaway.</p>
+    </div>
+    <div class="hyps">
+      <article class="glass hyp"><div class="hyp__v" aria-hidden="true"><svg viewBox="0 0 160 90"><g stroke="#f27c96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="22" width="44" height="46" rx="6"/><path d="M10 37h44M10 52h44M32 22v46"/><path d="M66 45h22m-6-6 6 6-6 6"/></g><path d="M98 24h48a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-30l-10 9v-9h-8a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8Z" fill="url(#g-soft)"/><g stroke="#f27c96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M98 24h48a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8h-30l-10 9v-9h-8a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8Z"/><path d="M104 37h36M104 47h24"/></g></svg></div><p class="hyp__n">01</p><b>Acquisition vs learning</b><p class="hyp__d">We acquire a language by using it, not by memorising rules.</p><p class="hyp__p"><span>Design takeaway</span>Words are found and practised inside your own sentences.</p></article>
+      <article class="glass hyp"><div class="hyp__v" aria-hidden="true"><svg viewBox="0 0 160 90"><rect x="14" y="20" width="132" height="50" rx="10" fill="url(#g-soft)"/><g stroke="#f27c96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="132" height="50" rx="10"/><path d="M28 40h22M58 40h34M100 40h18"/><path d="M58 50q4-4 8.5 0t8.5 0 8.5 0 8.5 0"/></g><circle cx="128" cy="20" r="11" fill="#fff" stroke="#f27c96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="m123 20 3.5 3.5 6.5-7" stroke="#f27c96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="hyp__n">02</p><b>Monitor</b><p class="hyp__d">Learnt rules act as an editor, when there's a way to check.</p><p class="hyp__p"><span>Design takeaway</span>Quick verification that marks issues without stopping you.</p></article>
+      <article class="glass hyp"><div class="hyp__v" aria-hidden="true"><svg viewBox="0 0 160 90"><rect x="22" y="56" width="30" height="18" rx="5" fill="url(#g-soft)"/><rect x="62" y="40" width="30" height="34" rx="5" fill="url(#g-soft)" opacity=".75"/><rect x="102" y="20" width="30" height="54" rx="5" fill="url(#g-soft)" opacity=".5"/><g stroke="#f27c96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="56" width="30" height="18" rx="5"/><rect x="62" y="40" width="30" height="34" rx="5" stroke-dasharray="3 4"/><rect x="102" y="20" width="30" height="54" rx="5" stroke-dasharray="3 4"/><path d="M37 46c10-14 30-24 50-26"/><path d="m82 15 5 5-6 4"/></g></svg></div><p class="hyp__n">03</p><b>Natural order</b><p class="hyp__d">Simple structures are acquired first.</p><p class="hyp__p"><span>Design takeaway</span>Scope to active voice, <span lang="sa">परस्मैपदी</span> verbs, four lakāras.</p></article>
+      <article class="glass hyp"><div class="hyp__v" aria-hidden="true"><svg viewBox="0 0 160 90"><circle cx="72" cy="48" r="22" fill="url(#g-soft)"/><g stroke="#f27c96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="72" cy="48" r="22"/><circle cx="80" cy="44" r="34" stroke-dasharray="3 5"/></g><text x="72" y="54" text-anchor="middle" font-size="17" fill="#d9485a" font-family="Anek Latin">i</text><text x="118" y="22" font-size="14" fill="#f27c96" font-family="Anek Latin">+1</text></svg></div><p class="hyp__n">04</p><b>Input (i + 1)</b><p class="hyp__d">We grow through input just above our level.</p><p class="hyp__p"><span>Design takeaway</span>Contextual examples on every word.</p></article>
+      <article class="glass hyp"><div class="hyp__v" aria-hidden="true"><svg viewBox="0 0 160 90"><path d="M44 18h72l-26 30v20l-20 8V48Z" fill="url(#g-soft)"/><g stroke="#f27c96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M44 18h72l-26 30v20l-20 8V48Z"/></g><g fill="#f27c96"><circle cx="58" cy="10" r="2.5"/><circle cx="80" cy="7" r="2.5"/><circle cx="100" cy="11" r="2.5"/><circle cx="80" cy="84" r="2.5"/></g><g stroke="#f27c96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><path d="M128 30l10-6M130 44h12M128 58l10 6"/></g></svg></div><p class="hyp__n">05</p><b>Affective filter</b><p class="hyp__d">Anxiety blocks acquisition.</p><p class="hyp__p"><span>Design takeaway</span>Anonymous doubts and attempts; gentle suggestions.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="landscape">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2"><b>Existing</b> Tools</h2>
+      <p class="body">Tools that know Sanskrit grammar don't help you use it; tools that help you use a language don't know Sanskrit. <mark>AI fills the gap with confident mistakes.</mark></p>
+    </div>
+    <div class="glass matrix">
+      <table>
+        <thead><tr><th></th><th>Sanskrit</th><th>Explains grammar</th><th>Beginner friendly</th><th>Sentence building</th><th>Reliable feedback</th></tr></thead>
+        <tbody>
+          <tr><th>Duolingo</th><td><i class="m0"></i></td><td><i class="m0"></i></td><td><i class="m2"></i></td><td><i class="m1"></i></td><td><i class="m1"></i></td></tr>
+          <tr><th>Rosetta Stone</th><td><i class="m0"></i></td><td><i class="m0"></i></td><td><i class="m2"></i></td><td><i class="m1"></i></td><td><i class="m1"></i></td></tr>
+          <tr><th>LingQ, LingoPie</th><td><i class="m0"></i></td><td><i class="m0"></i></td><td><i class="m0"></i></td><td><i class="m0"></i></td><td><i class="m0"></i></td></tr>
+          <tr><th>Little Guru</th><td><i class="m2"></i></td><td><i class="m1"></i></td><td><i class="m2"></i></td><td><i class="m0"></i></td><td><i class="m0"></i></td></tr>
+          <tr><th>Ashtadhyayi.com, SanskritAbhyas</th><td><i class="m2"></i></td><td><i class="m2"></i></td><td><i class="m0"></i></td><td><i class="m0"></i></td><td><i class="m0"></i></td></tr>
+          <tr><th>Teach Yourself Samskrit</th><td><i class="m2"></i></td><td><i class="m2"></i></td><td><i class="m1"></i></td><td><i class="m1"></i></td><td><i class="m0"></i></td></tr>
+          <tr><th>Google Translate / AI</th><td><i class="m1"></i></td><td><i class="m0"></i></td><td><i class="m2"></i></td><td><i class="m2"></i></td><td><i class="m0"></i></td></tr>
+        </tbody>
+      </table>
+      <p class="legend"><i class="m2"></i>Yes <i class="m1"></i>Partly <i class="m0"></i>No</p>
+    </div>
+  </div>
+</section>
+
+<div class="ask"><svg class="ask__i" aria-hidden="true"><use href="#star"/></svg><p>And what happens in real classrooms?</p></div>
+
+<section class="sec" id="field">
+  <div class="wrap split">
+    <div class="head">
+      <h2 class="h2"><b>Field</b> Research</h2>
+      <p class="body">I joined beginner classes, <mark>volunteered at a Sanskrit exam</mark>, shadowed self-learners and interviewed 12 people about how they practise.</p>
+      <div class="people" role="img" aria-label="12 interviews: 8 beginners, 2 advanced learners, 2 teachers">
+        <div class="people__row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i class="a"></i><i class="t"></i><i class="t"></i></div>
+        <p class="people__key"><span><i></i>8 beginners</span><span><i class="a"></i>2 advanced</span><span><i class="t"></i>2 teachers</span></p>
+      </div>
+    </div>
+    <div class="qs">
+      <span class="glass">How do you practise after class?</span>
+      <span class="glass">Where do you look up a word?</span>
+      <span class="glass">How do you know a sentence is right?</span>
+      <span class="glass">Who do you ask when stuck?</span>
+      <span class="glass">Why are you learning Sanskrit?</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <blockquote class="quote">Teachers saw <mark>verification</mark> as the biggest gap. Students memorise tables, but have no way to confidently check if their practice is correct.</blockquote>
+  </div>
+</section>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2">Why Learn Sanskrit?</h2>
+      <p class="body">Outside exams, people come to Sanskrit for four reasons, and <mark>every one of them is personal</mark>.</p>
+    </div>
+    <div class="why">
+      <figure class="why__m why__m--l"><img src="assets/why_text.webp" alt="" width="273" height="418" loading="lazy"><figcaption>To understand written texts</figcaption></figure>
+      <div class="why__ring" aria-hidden="true"></div>
+      <figure class="why__m why__m--r"><img src="assets/why_lang.webp" alt="" width="399" height="431" loading="lazy"><figcaption>Interest in learning new languages</figcaption></figure>
+      <figure class="why__m why__m--l"><img src="assets/why_peer.webp" alt="" width="402" height="384" loading="lazy"><figcaption>Peer influence</figcaption></figure>
+      <figure class="why__m why__m--r"><img src="assets/why_culture.webp" alt="" width="257" height="378" loading="lazy"><figcaption>Feel closer to their culture</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="insights">
+  <div class="wrap">
+    <span class="deco deco--r" aria-hidden="true">?</span>
+    <div class="head">
+      <h2 class="h2"><b>Insights</b></h2>
+      <p class="body">Eight patterns came up across learners and teachers. <mark>Each asked something of the design.</mark></p>
+    </div>
+    <div class="ins">
+      <div class="glass"><i class="ins__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></i><b>Examples teach faster</b><p>Forms made sense once seen in use.</p></div>
+      <div class="glass"><i class="ins__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></i><b>Mistakes feel public</b><p>Many stayed quiet rather than risk being wrong.</p></div>
+      <div class="glass"><i class="ins__i" aria-hidden="true"><span lang="hi">हि</span></i><b>Hindi, not Sanskrit-only</b><p>Beginners learn through Hindi.</p></div>
+      <div class="glass"><i class="ins__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><path d="M10 11.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9"/><path d="M12 16h.01"/></svg></i><b>Words and genders slip</b><p>Forgotten words, wrong genders.</p></div>
+      <div class="glass"><i class="ins__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></i><b>No check, no practice</b><p>Without feedback, writing stopped.</p></div>
+      <div class="glass"><i class="ins__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.6"/></svg></i><b>Play holds attention</b><p>Short tasks kept energy up.</p></div>
+      <div class="glass"><i class="ins__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5" transform="rotate(12 17.5 6.5)"/><rect x="4" y="14" width="6" height="7" rx="1.5" transform="rotate(-10 7 17.5)"/><rect x="14" y="14" width="7" height="6" rx="1.5"/></svg></i><b>Tools are scattered</b><p>Dictionaries, tables, PDFs, chats.</p></div>
+      <div class="glass"><i class="ins__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i><b>Comfort varies</b><p>Students to retirees.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="ask"><svg class="ask__i" aria-hidden="true"><use href="#star"/></svg><p>So who is this really for?</p></div>
+
+<!-- ================= DEFINE ================= -->
+<section class="sec" id="audience">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2"><b>Target</b> Audience</h2>
+      <p class="body">Interest-driven learners keep going after the course, and <mark>they're the ones left without support</mark>: post-beginners who know basic grammar and often learn through Hindi.</p>
+    </div>
+    <div class="glass compare">
+      <table>
+        <colgroup><col class="c-k"><col><col></colgroup>
+        <thead><tr><th></th><th>Mandate learners</th><th class="is-us">Interest-driven learners</th></tr></thead>
+        <tbody>
+          <tr><th>Motivation</th><td><b>Extrinsic</b>Grades, curriculum deadlines, exams</td><td class="is-us"><b>Intrinsic</b>Curiosity, culture, spirituality, original texts</td></tr>
+          <tr><th>Medium</th><td>Classroom, textbook focused</td><td class="is-us">Self-paced, community groups, online platforms</td></tr>
+          <tr><th>Method</th><td>Learning focused</td><td class="is-us">Acquisition focused</td></tr>
+          <tr><th>Retention</th><td><b>Often low</b>Forgotten after exams</td><td class="is-us"><b>Potentially high</b>Reinforced through use and passion</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="personas">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2"><b>Personas</b></h2>
+      <p class="body">Three learners, <mark>three different blocks</mark>.</p>
+    </div>
+    <div class="personas">
+      <article class="glass persona">
+        <div class="persona__id">
+          <img src="assets/p_surekha.webp" alt="Sketch of Surekha" width="535" height="709" loading="lazy">
+          <b>Surekha Bhoir</b><span>42 · Homemaker · Pune</span><em>Needs private doubts</em>
+        </div>
+        <div class="persona__body">
+          <q>I want to ask my doubts freely, without feeling like everyone is watching.</q>
+          <dl><dt>Background</dt><dd>Learnt Sanskrit in school and remembers a few concepts. She often revisits simple verses from spiritual texts, but feels her foundation has grown weak.</dd><dt>Goal</dt><dd>Rebuild her basics and practise comfortably, without feeling embarrassed about doubts she thinks are “too simple”.</dd><dt>Learning habit</dt><dd>Attends the odd workshop, reads examples from books and WhatsApp groups, and works through verses from the Bhagavad Gita. Prefers guidance that feels personal, private and non-judgmental.</dd></dl>
+        </div>
+      </article>
+      <article class="glass persona">
+        <div class="persona__id">
+          <img src="assets/p_lalit.webp" alt="Sketch of Lalit" width="494" height="699" loading="lazy">
+          <b>Lalit Deshpande</b><span>31 · HR manager · Bangalore</span><em>Needs quick practice, new words</em>
+        </div>
+        <div class="persona__body">
+          <q>If I can practise for even two minutes between meetings, that's a win.</q>
+          <dl><dt>Background</dt><dd>Learnt shlokas as a child and is now revisiting Sanskrit with two friends from work. Enjoys it as an intellectual challenge he can fit into a busy schedule.</dd><dt>Goal</dt><dd>Practise consistently in short bursts and build fluency gradually, without long study sessions.</dd><dt>Learning habit</dt><dd>Practises between meetings or before bed. Enjoys challenges, word games, puzzles and friendly competition, and wants learning that feels light, quick and engaging.</dd></dl>
+        </div>
+      </article>
+      <article class="glass persona">
+        <div class="persona__id">
+          <img src="assets/p_aarya.webp" alt="Sketch of Aarya" width="552" height="865" loading="lazy">
+          <b>Aarya Chandak</b><span>22 · Humanities student · Delhi</span><em>Needs a way to check</em>
+        </div>
+        <div class="persona__body">
+          <q>I know the grammar, but the exact forms slip my mind when I try to write.</q>
+          <dl><dt>Background</dt><dd>Started learning during the lockdown through YouTube creators and online resources. Understands grammar concepts well, but struggles to recall exact forms while writing.</dd><dt>Goal</dt><dd>Recall forms confidently and check her own sentences as she writes.</dd><dt>Learning habit</dt><dd>Uses YouTube lessons, grammar tables and short self-study sessions. Prefers structured explanations and tools that reinforce forms through gradual repetition.</dd></dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="brief">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2"><b>Design</b> Brief</h2>
+      <p class="body">Bridge the gap between <mark>knowing rules and using them</mark>, without a teacher in the room.</p>
+    </div>
+    <div class="cards3">
+      <div class="glass"><p class="k">Requirements</p><ul class="list"><li>Guide, without taking away autonomy</li><li>Simple word breakdowns</li><li>Grammar and vocabulary in one place</li><li>Mistakes feel safe</li></ul></div>
+      <div class="glass"><p class="k">Constraints</p><ul class="list"><li>Low-resource language; general AI can't be the engine</li><li>Digital comfort varies</li><li>Complement the classroom</li></ul></div>
+      <div class="glass"><p class="k">Scope</p><ul class="list"><li>Mobile first</li><li>Typing Devanagari assumed</li><li>Learning effectiveness out of scope</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="content">
+  <div class="wrap">
+    <span class="deco deco--r" aria-hidden="true" lang="sa">क</span>
+    <div class="head">
+      <h2 class="h2"><b>Content</b> Analysis</h2>
+      <p class="body">Words split by whether they change form, and <mark>meaning lives in endings, not word order</mark>. That decides what the app shows.</p>
+    </div>
+    <div class="tree glass">
+      <p class="tree__t">Words</p>
+      <div class="tree__l1">
+        <div class="tree__g">
+          <p class="tree__t">Inflectables</p>
+          <div class="tree__l2">
+            <div class="tree__n"><p class="tree__k">Declinables</p><ul class="tree__c"><li>Nouns</li><li>Pronouns</li><li>Adjectives</li></ul><p class="tree__r">Application of <span lang="sa">शब्दरूप</span></p></div>
+            <div class="tree__n"><p class="tree__k">Conjugables</p><ul class="tree__c"><li>Verbs</li></ul><p class="tree__r">Application of <span lang="sa">धातुरूप</span></p></div>
+          </div>
+        </div>
+        <div class="tree__g">
+          <p class="tree__t">Non-inflectables</p>
+          <div class="tree__l2 tree__l2--one">
+            <div class="tree__n"><p class="tree__k">Indeclinables</p><ul class="tree__c"><li>Adverbs</li><li>Prepositions</li><li>Conjunctions</li><li>Interjections</li></ul><p class="tree__r">Stay unchanged</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="deps">
+      <span class="glass"><b>Agreement</b><i lang="sa">नूतना कन्या</i></span>
+      <span class="glass"><b>Subject–verb</b><i lang="sa">ते गच्छन्ति</i></span>
+      <span class="glass"><b>Case</b><i lang="sa">रामः वनम् गच्छति</i></span>
+      <span class="glass"><b>Sandhi</b><i lang="sa">सत्यमेषः</i></span>
+      <span class="glass"><b>Negation</b><i lang="sa">मा गच्छ</i></span>
+      <span class="glass"><b>Compounds</b><i lang="sa">राजपुत्रः</i></span>
+    </div>
+  </div>
+</section>
+
+<div class="ask"><svg class="ask__i" aria-hidden="true"><use href="#star"/></svg><p>What could help them write on their own?</p></div>
+
+<!-- ================= DEVELOP ================= -->
+<section class="sec" id="ideation">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2"><b>Ideation</b></h2>
+      <p class="body">Seven ideas, each serving a real need, but none got learners writing their own sentences. <mark>The final concept borrowed from five.</mark></p>
+    </div>
+    <div class="car" data-car aria-roledescription="carousel" aria-label="Ideation sketches">
+      <div class="car__vp"><div class="car__track">
+          <figure class="car__s is-kept" aria-roledescription="slide" aria-label="1 of 7"><button type="button" data-zoom="assets/idea_1.webp" aria-label="Enlarge: Shloka Breakdown"><img src="assets/idea_1.webp" alt="Sketch: Shloka Breakdown" loading="lazy"></button><figcaption><span class="car__i">01 / 07</span><b>Shloka Breakdown</b><span class="car__v">Kept: context for every word</span></figcaption></figure>
+          <figure class="car__s is-kept" aria-roledescription="slide" aria-label="2 of 7"><button type="button" data-zoom="assets/idea_2.webp" aria-label="Enlarge: Interactive Video Shorts"><img src="assets/idea_2.webp" alt="Sketch: Interactive Video Shorts" loading="lazy"></button><figcaption><span class="car__i">02 / 07</span><b>Interactive Video Shorts</b><span class="car__v">Kept: tap a word for details</span></figcaption></figure>
+          <figure class="car__s is-kept" aria-roledescription="slide" aria-label="3 of 7"><button type="button" data-zoom="assets/idea_3.webp" aria-label="Enlarge: Online Social Challenge"><img src="assets/idea_3.webp" alt="Sketch: Online Social Challenge" loading="lazy"></button><figcaption><span class="car__i">03 / 07</span><b>Online Social Challenge</b><span class="car__v">Kept: daily challenges</span></figcaption></figure>
+          <figure class="car__s" aria-roledescription="slide" aria-label="4 of 7"><button type="button" data-zoom="assets/idea_4.webp" aria-label="Enlarge: Interactive Story Series"><img src="assets/idea_4.webp" alt="Sketch: Interactive Story Series" loading="lazy"></button><figcaption><span class="car__i">04 / 07</span><b>Interactive Story Series</b><span class="car__v">Dropped: reading-led</span></figcaption></figure>
+          <figure class="car__s" aria-roledescription="slide" aria-label="5 of 7"><button type="button" data-zoom="assets/idea_5.webp" aria-label="Enlarge: Shloka Karaoke"><img src="assets/idea_5.webp" alt="Sketch: Shloka Karaoke" loading="lazy"></button><figcaption><span class="car__i">05 / 07</span><b>Shloka Karaoke</b><span class="car__v">Dropped: pronunciation only</span></figcaption></figure>
+          <figure class="car__s is-kept" aria-roledescription="slide" aria-label="6 of 7"><button type="button" data-zoom="assets/idea_6.webp" aria-label="Enlarge: Sentence Builder Game"><img src="assets/idea_6.webp" alt="Sketch: Sentence Builder Game" loading="lazy"></button><figcaption><span class="car__i">06 / 07</span><b>Sentence Builder Game</b><span class="car__v">Kept: guided construction</span></figcaption></figure>
+          <figure class="car__s is-kept" aria-roledescription="slide" aria-label="7 of 7"><button type="button" data-zoom="assets/idea_7.webp" aria-label="Enlarge: Grammar Arcade"><img src="assets/idea_7.webp" alt="Sketch: Grammar Arcade" loading="lazy"></button><figcaption><span class="car__i">07 / 07</span><b>Grammar Arcade</b><span class="car__v">Kept: focused practice</span></figcaption></figure>
+      </div></div>
+      <div class="car__bar">
+        <button class="flow__nav car__prev" type="button" aria-label="Previous sketch">←</button>
+        <div class="car__dots"></div>
+        <button class="flow__nav car__next" type="button" aria-label="Next sketch">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sarathi">
+  <div class="wrap intro">
+    <div class="head">
+      <h2 class="intro__logo"><img src="assets/logo.svg" alt="सारथी (Sarathi)" width="158" height="52" loading="lazy"></h2>
+      <p class="body">A charioteer, the one who guides. Sarathi has <mark>two spaces</mark>.</p>
+      <div class="spaces">
+        <div class="glass"><p class="spaces__d" lang="sa">रचना</p><b>Compose</b><p>Find a word, verify a sentence, take a daily challenge.</p></div>
+        <div class="glass"><p class="spaces__d" lang="sa">पृच्छा</p><b>Ask</b><p>Ask doubts privately; peers answer.</p></div>
+      </div>
+    </div>
+    <div class="intro__img"><img src="assets/cover.webp" alt="Sarathi home screen" width="543" height="1115" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec" id="flows">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2"><b>Key</b> Flows</h2>
+      <p class="body">Five moments from the personas' weeks: <mark>before Sarathi, and with it</mark>.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Flow" data-flowtabs>
+      <button role="tab" type="button">Find a word</button>
+      <button role="tab" type="button">Use a new word</button>
+      <button role="tab" type="button">Verify a sentence</button>
+      <button role="tab" type="button">Clarify a doubt</button>
+      <button role="tab" type="button">Practise regularly</button>
+    </div>
+    <div class="flow" data-flow-view>
+      <div class="flow__before">
+        <img class="flow__sketch" alt="" width="1100" height="720">
+        <p class="flow__story"></p>
+      </div>
+      <div class="flow__rail">
+        <button class="flow__nav flow__nav--prev" type="button" aria-label="Scroll screens left">←</button>
+        <div class="flow__strip" tabindex="0" aria-label="Flow screens"></div>
+        <button class="flow__nav flow__nav--next" type="button" aria-label="Scroll screens right">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ask"><svg class="ask__i" aria-hidden="true"><use href="#star"/></svg><p>Does it work for real learners?</p></div>
+
+<!-- ================= EVALUATE ================= -->
+<section class="sec" id="evaluation">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2">Evaluation &amp; Reiteration</h2>
+      <p class="body">Usability tests on the two core tasks, and <mark>heuristics for the social features</mark>, which need real peers over time.</p>
+    </div>
+    <div class="cards2">
+      <div class="glass"><p class="k">Usability test · think-aloud</p><ul class="list"><li><b>Verify a sentence:</b> do learners notice error marks and find the fix?</li><li><b>Build a sentence:</b> do they think to search everyday Hindi words?</li></ul></div>
+      <div class="glass"><p class="k">Heuristic evaluation</p><p>Learning effectiveness, challenge engagement and answer quality need a real deployment, so they were reasoned through instead.</p></div>
+    </div>
+    <div class="sub">
+      <p class="sub__t">What changed</p>
+      <p class="body">Six changes, <mark>each traced to a finding</mark>. Drag each slider to compare before and after.</p>
+    </div>
+    <div class="reit">
+      <article class="reit__row">
+        <div class="ba-w">
+          <p class="ba__tags" aria-hidden="true"><span>Before</span><span>After</span></p>
+          <div class="ba" style="--p:50%">
+          <img src="assets/reit_1_new.webp" alt="After: Hindi as the base language" width="600" height="1294" loading="lazy">
+          <img class="ba__before" src="assets/reit_1_old.webp" alt="Before: Hindi as the base language" width="600" height="1294" loading="lazy">
+          <span class="ba__line" aria-hidden="true"><i></i></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Hindi as the base language">
+          </div>
+        </div>
+        <div class="reit__txt"><p class="reit__n">01</p><b>Hindi as the base language</b><p>English UI clashed with Hindi explanations.</p></div>
+      </article>
+      <article class="reit__row">
+        <div class="ba-w">
+          <p class="ba__tags" aria-hidden="true"><span>Before</span><span>After</span></p>
+          <div class="ba" style="--p:50%">
+          <img src="assets/reit_2_new.webp" alt="After: Progress tab removed" width="600" height="1294" loading="lazy">
+          <img class="ba__before" src="assets/reit_2_old.webp" alt="Before: Progress tab removed" width="600" height="1294" loading="lazy">
+          <span class="ba__line" aria-hidden="true"><i></i></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Progress tab removed">
+          </div>
+        </div>
+        <div class="reit__txt"><p class="reit__n">02</p><b>Progress tab removed</b><p>Streaks felt artificial to self-motivated learners.</p></div>
+      </article>
+      <article class="reit__row">
+        <div class="ba-w">
+          <p class="ba__tags" aria-hidden="true"><span>Before</span><span>After</span></p>
+          <div class="ba" style="--p:50%">
+          <img src="assets/reit_3_new.webp" alt="After: Choose the challenge type" width="600" height="1294" loading="lazy">
+          <img class="ba__before" src="assets/reit_3_old.webp" alt="Before: Choose the challenge type" width="600" height="1294" loading="lazy">
+          <span class="ba__line" aria-hidden="true"><i></i></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Choose the challenge type">
+          </div>
+        </div>
+        <div class="reit__txt"><p class="reit__n">03</p><b>Choose the challenge type</b><p>Fixed tasks felt imposed.</p></div>
+      </article>
+      <article class="reit__row">
+        <div class="ba-w">
+          <p class="ba__tags" aria-hidden="true"><span>Before</span><span>After</span></p>
+          <div class="ba" style="--p:50%">
+          <img src="assets/reit_4_new.webp" alt="After: Gender tabs" width="600" height="1294" loading="lazy">
+          <img class="ba__before" src="assets/reit_4_old.webp" alt="Before: Gender tabs" width="600" height="1294" loading="lazy">
+          <span class="ba__line" aria-hidden="true"><i></i></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Gender tabs">
+          </div>
+        </div>
+        <div class="reit__txt"><p class="reit__n">04</p><b>Gender tabs</b><p>Comparing forms meant long scrolling.</p></div>
+      </article>
+      <article class="reit__row">
+        <div class="ba-w">
+          <p class="ba__tags" aria-hidden="true"><span>Before</span><span>After</span></p>
+          <div class="ba" style="--p:50%">
+          <img src="assets/reit_5_new.webp" alt="After: Anonymous attempts" width="600" height="1294" loading="lazy">
+          <img class="ba__before" src="assets/reit_5_old.webp" alt="Before: Anonymous attempts" width="600" height="1294" loading="lazy">
+          <span class="ba__line" aria-hidden="true"><i></i></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Anonymous attempts">
+          </div>
+        </div>
+        <div class="reit__txt"><p class="reit__n">05</p><b>Anonymous attempts</b><p>Visible names made learners hesitate.</p></div>
+      </article>
+      <article class="reit__row">
+        <div class="ba-w">
+          <p class="ba__tags" aria-hidden="true"><span>Before</span><span>After</span></p>
+          <div class="ba" style="--p:50%">
+          <img src="assets/reit_6_new.webp" alt="After: Examples in Extra info" width="600" height="1294" loading="lazy">
+          <img class="ba__before" src="assets/reit_6_old.webp" alt="Before: Examples in Extra info" width="600" height="1294" loading="lazy">
+          <span class="ba__line" aria-hidden="true"><i></i></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Examples in Extra info">
+          </div>
+        </div>
+        <div class="reit__txt"><p class="reit__n">06</p><b>Examples in Extra info</b><p>The word screen felt crowded.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<footer class="end">
+  <div class="wrap">
+    <p class="end__thanks" lang="sa">धन्यवाद</p>
+    <p class="end__sub">Thanks for reading</p>
+    <ul class="contact">
+      <li><a class="contact__a" href="https://www.behance.net/yuvagharat" target="_blank" rel="noopener"><img class="contact__i" src="assets/ic_behance.svg?v=2" alt="" width="45" height="45"><span class="contact__t">behance.net/yuvagharat</span></a></li>
+      <li><a class="contact__a" href="https://www.linkedin.com/in/yuvagharat" target="_blank" rel="noopener"><img class="contact__i" src="assets/ic_linkedin.svg?v=2" alt="" width="45" height="45"><span class="contact__t">linkedin.com/in/yuvagharat</span></a></li>
+      <li><a class="contact__a" href="mailto:yuva.gharat306@gmail.com"><img class="contact__i" src="assets/ic_mail.svg?v=2" alt="" width="45" height="45"><span class="contact__t">yuva.gharat306@gmail.com</span></a></li>
+    </ul>
+  </div>
+</footer>
+</main>
+
+<dialog class="lightbox" aria-label="Enlarged image">
+  <button class="lightbox__close" type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script src="script.js?v=27" defer></script>
+</body>
+</html>
