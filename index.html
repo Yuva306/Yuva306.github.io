@@ -347,10 +347,11 @@
 /* site max width */
 .framer-72rtr7{max-width:1200px;margin-left:auto;margin-right:auto}
 .framer-bQckr .framer-14dp1iu{max-width:1200px}
+/* main container never clips its content; the page itself still has no sideways scroll */
+.framer-72rtr7{overflow:visible!important}
+body{overflow-x:clip}
 /* testimonials row: up to 1400px, wider than the 1200px page */
 @media (min-width:1200px){
- .framer-72rtr7{overflow:visible}
- body{overflow-x:clip}
  .framer-bQckr .framer-k5z1e5{width:min(1400px,calc(100vw - 64px));justify-content:space-evenly}
  .framer-bQckr .framer-k5z1e5 .framer-sbmtst{width:clamp(300px,calc(min(1400px,100vw - 64px) - 840px),430px)}
 }
