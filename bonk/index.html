@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Analytics: GA4 + Microsoft Clarity + portfolio events. Configure IDs in /analytics.js -->
+<script async src="../analytics.js?v=12"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BO!NK: Multiplayer VR Game – Yuva Gharat</title>
+<meta name="description" content="BO!NK is a two-player VR game where rival minion kings grab, stack and launch minions to claim floating islands. A study in replayability that comes from player interaction, not content.">
+<meta name="theme-color" content="#100c1c">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/icon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="../icons/icon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/icon-180.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Lato:wght@300;400;700&display=swap">
+<link rel="preload" as="image" href="assets/cover_bg.webp">
+<link rel="stylesheet" href="style.css?v=61">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Site">
+  <a class="topnav__back" href="../#work" aria-label="Back to work"><img src="../framerusercontent.com/images/z09glKcOPKoNA1T3P0NiVghJYmk.png" width="32" height="32" alt=""></a>
+  <div class="topnav__left"><a class="topnav__name" href="../index.html">Yuva Gharat</a></div>
+  <div class="topnav__right"><p class="topnav__title">BO!NK<span class="topnav__sub">  |  Multiplayer VR Game</span></p></div>
+</nav>
+
+<nav class="rail" aria-label="Sections">
+  <ol>
+    <li><a href="#intro"><span class="rail__tip">What is BO!NK</span><i></i></a></li>
+    <li><a href="#process"><span class="rail__tip">Design process</span><i></i></a></li>
+    <li><a href="#problem"><span class="rail__tip">Problem statement</span><i></i></a></li>
+    <li><a href="#meet"><span class="rail__tip">Introducing BO!NK</span><i></i></a></li>
+    <li><a href="#narrative"><span class="rail__tip">Theme &amp; narrative</span><i></i></a></li>
+    <li><a href="#loop"><span class="rail__tip">Game loop</span><i></i></a></li>
+    <li><a href="#world"><span class="rail__tip">World building</span><i></i></a></li>
+    <li><a href="#proto"><span class="rail__tip">Prototyping</span><i></i></a></li>
+    <li><a href="#playtest"><span class="rail__tip">Play testing</span><i></i></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================= COVER ================= -->
+<header class="hero" data-hero>
+  <div class="hero__cv">
+    <div class="hero__layers" aria-hidden="true">
+      <img class="hero__bg" src="assets/cover_bg.webp" alt="" width="1565" height="1005" data-depth=".12">
+      <img class="hero__top" src="assets/cover_top.webp" alt="" width="1800" height="325" data-depth=".3">
+      <img class="hero__isl" src="assets/cover_islands.webp" alt="" width="1565" height="1005">
+    </div>
+    <div class="hero__brand" data-depth=".22">
+      <img class="hero__glow" src="assets/logo_glow.svg" alt="" width="977" height="639" aria-hidden="true">
+      <h1 class="hero__logo"><img src="assets/logo_cover.svg" alt="BO!NK" width="515" height="151"></h1>
+      <img class="hero__unity" src="assets/unity.webp" alt="Made with Unity" width="450" height="191">
+    </div>
+    <img class="hero__vig" src="assets/cover_vignette.svg" alt="" width="1802" height="1348" aria-hidden="true">
+  </div>
+</header>
+
+<div class="award">
+  <img src="assets/indiahci.svg" alt="India HCI 2026" width="76" height="74">
+  <p>Finalist at India HCI,<br>Demo Track</p>
+</div>
+
+<!-- ================= INTRO ================= -->
+<section class="sec" id="intro">
+  <img class="intro__glow" src="assets/glow_arc.svg" alt="" width="1606" height="568" aria-hidden="true">
+  <div class="intro">
+    <h2 class="intro__logo"><img src="assets/logo_intro.svg" alt="BO!NK" width="283" height="83"></h2>
+    <div class="intro__txt">
+      <p>BO!NK is a multiplayer VR game where two players compete to claim islands using their quirky minions.</p>
+      <p>With physics-driven interactions, stacking, and strategic decisions, players try to outsmart each other to dominate the world.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec" id="process">
+  <img class="proc__tex" src="assets/rock_texture.svg?v=3" alt="" width="1634" height="1990" aria-hidden="true">
+  <div class="brief">
+    <img class="brief__bg" src="assets/brief_rock.svg" alt="" width="817" height="329" aria-hidden="true">
+    <div class="brief__txt">
+      <h2 class="brief__t">Design Brief</h2>
+      <p>Designing a replayable VR game with simple, engaging mechanics, prioritising strategic gameplay while minimising reliance on extensive visual development, narrative, and world-building.</p>
+    </div>
+  </div>
+
+  <div class="proc">
+    <h2 class="proc__t">design process</h2>
+    <div class="map" data-map>
+      <svg class="map__path" viewBox="0 0 1400 960" aria-hidden="true">
+        <defs><linearGradient id="pg70" x1="0" y1="12.5" x2="159" y2="12.5" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs>
+        <path transform="translate(4 104)" opacity=".46" fill="url(#pg70)" d="M0 24.5C2.7338 24.5079 5.35101 24.4728 8.07783 24.3907C56.8304 23.8184 102.379 2.2048 150.942 1.12244C153.652 1.03194 156.279 0.992057 159 1C159.133 1.00042 159.26 0.948106 159.354 0.854331C159.447 0.76057 159.5 0.633028 159.5 0.500002C159.5 0.366977 159.447 0.239435 159.354 0.145674C159.26 0.0518987 159.133 -0.000414491 159 2.44379e-06C156.267 0.00872564 153.628 0.0654948 150.908 0.17308C102.107 1.5829 56.8119 23.4688 8.07616 24.3407C5.35046 24.4394 2.7338 24.4912 0 24.5Z"/>
+        <g class="map__lines" fill="none" stroke="#fff" stroke-linecap="round" opacity=".46">
+          <path transform="translate(273.3 106.5)" d="M2.68833 0.500136C92.6893 32.5001 -19.3101 130.5 3.68992 180.5"/>
+          <path transform="translate(319.5 300.5)" d="M0.500096 44.5001C83.8382 89.6662 127.485 32.2673 188 0.500102"/>
+          <path transform="translate(670.5 129.8)" d="M0.500018 77.2223C93.1547 3.13157 147.557 -2.07465 256.5 1.22235"/>
+          <path transform="translate(1164.5 227.5)" d="M0.500093 0.500093C67.7898 37.5978 96.8525 160.75 30.5001 227.5"/>
+          <path transform="translate(491 490.45)" d="M408.5 15.046C206.072 7.72524 59.7355 -38.2192 0.500114 83.546"/>
+        </g>
+        <path transform="translate(568 874.5)" opacity=".46" fill="#fff" d="M0.838076 0.131665C0.740454 0.0419158 0.611228 -0.00530738 0.478743 0.000474781C0.346264 0.00625169 0.221377 0.0645606 0.131641 0.162484C0.0419046 0.260407 -0.00530714 0.389896 0.00047484 0.522376C0.00625196 0.654861 0.0645493 0.779483 0.162459 0.868918C4.05911 4.42835 8.05247 7.8506 12.1601 11.1523C86.6807 71.5915 191.451 82.6425 281.881 57.017C286.967 55.6119 291.972 54.116 297 52.5003C291.967 54.1001 286.958 55.5799 281.868 56.9688C191.361 82.311 86.788 70.8621 12.7565 10.4128C8.67481 7.11065 4.7079 3.68911 0.838076 0.131665Z"/>
+        <g class="map__spark" fill="none" stroke-linecap="round">
+          <path data-to="0" transform="translate(4 104)" d="M0 24.5C56.8 23.8 102.4 2.2 159 0.5"/>
+          <path data-to="1" transform="translate(273.3 106.5)" d="M2.68833 0.500136C92.6893 32.5001 -19.3101 130.5 3.68992 180.5"/>
+          <path data-to="2" transform="translate(319.5 300.5)" d="M0.500096 44.5001C83.8382 89.6662 127.485 32.2673 188 0.500102"/>
+          <path data-to="3" transform="translate(670.5 129.8)" d="M0.500018 77.2223C93.1547 3.13157 147.557 -2.07465 256.5 1.22235"/>
+          <path data-to="4" transform="translate(1164.5 227.5)" d="M0.500093 0.500093C67.7898 37.5978 96.8525 160.75 30.5001 227.5"/>
+          <path data-to="5" transform="translate(491 490.45)" d="M408.5 15.046C206.072 7.72524 59.7355 -38.2192 0.500114 83.546"/>
+          <path data-to="6" transform="translate(568 874.5)" d="M0.5 0.5C86.7 71.6 191.4 82.6 297 52.5"/>
+        </g>
+      </svg>
+      <a class="isl" href="#problem" style="--x:8.56%;--y:4.48%;--s:13.857%;--o:.7"><img src="assets/isl_neutral.webp" alt="" width="640" height="640" loading="lazy"><span class="isl__l" style="--lx:9.28%;--ly:-13.92%"><small>Understanding</small>Problem Area</span></a>
+      <a class="isl" href="#narrative" style="--x:9.06%;--y:25.83%;--s:17.857%;--o:.7"><img src="assets/isl_red.webp" alt="" width="640" height="640" loading="lazy"><span class="isl__l" style="--lx:48.78%;--ly:17.2%"><small>Defining</small>Narrative</span></a>
+      <a class="isl" href="#loop" style="--x:31.32%;--y:13.6%;--s:21.2%;--o:.7;--iw:93.67%;--r:-4.01deg"><img src="assets/isl_purple.webp" alt="" width="640" height="640" loading="lazy"><span class="isl__l" style="--lx:16.63%;--ly:8.89%"><small>Designing</small>Gameplay</span></a>
+      <a class="isl" href="#proto" style="--x:64.99%;--y:3.54%;--s:22.14%;--o:.75"><img src="assets/isl_blue.webp" alt="" width="640" height="640" loading="lazy"><span class="isl__l" style="--lx:56.12%;--ly:.65%"><small>Crafting the</small>Prototype</span></a>
+      <a class="isl" href="#playtest" style="--x:62.07%;--y:33.13%;--s:25.857%;--o:.9;--f:-1"><img src="assets/isl_green.webp" alt="" width="640" height="640" loading="lazy"><span class="isl__l" style="--lx:55.12%;--ly:12.04%"><small>Feedback from</small>Playtest</span></a>
+      <a class="isl" href="#playtest" style="--x:17.93%;--y:51.98%;--s:34.91%;--o:.9;--iw:86.34%;--r:9.99deg"><img src="assets/isl_yellow.webp" alt="" width="640" height="640" loading="lazy"><span class="isl__l" style="--lx:21.48%;--ly:12.68%"><small>Creating</small>Iterations</span></a>
+      <img class="map__logo" src="assets/logo_white.svg" alt="" width="401" height="118" aria-hidden="true">
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick">Understanding</p>
+      <h2 class="h2">Problem Area</h2>
+    </div>
+    <div class="gap">
+      <p class="gap__q"><svg viewBox="0 0 80 40" aria-hidden="true"><path d="M4 30 30 10M14 36 46 6M40 30l30-22"/></svg>Play it once, shelve it.</p>
+      <div class="gap__txt">
+        <p class="gap__k">The gap</p>
+        <p>Many small-scale academic VR experiments chase immersion, not <mark class="hot">replayability</mark>. They're built as one-time narrative walks or single-solution puzzles.</p>
+        <p>Once you know the ending, or the solve, there's nothing left to discover.</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <p class="sub__t">What makes a game worth replaying?</p>
+      <p class="body">We mapped the ingredients games commonly use for replayability. Our brief ruled out the content-heavy ones, so we went looking for <mark>replayability that comes from the players themselves</mark>.</p>
+    </div>
+    <div class="mm" data-mm>
+      <div class="mm__in">
+        <svg class="mm__links" viewBox="0 0 3480 1720" aria-hidden="true">
+          <defs>
+            <path id="mmhub" d="M303.277 279.744C303.235 279.594 303.233 279.447 303.31 279.312C305.102 276.171 331.354 239.588 334.338 235.753C334.522 235.516 334.687 235.297 334.843 235.041L355.389 201.211L403.389 195.78L427.416 174.931C427.581 174.823 427.761 174.753 427.946 174.723C428.103 174.697 428.264 174.69 428.419 174.656L492.889 160.78L510.389 174.931L537.389 170.345L636.716 201.211L751.888 156.28L806.388 178.78L846.602 185.772C846.698 185.789 846.795 185.796 846.892 185.809C847.379 185.878 847.808 186.221 848.05 186.727C848.149 186.935 848.164 187.17 848.148 187.4L846.746 207.78L869.696 263.037C869.774 263.314 869.797 263.608 869.763 263.894C869.736 264.122 869.627 264.33 869.493 264.517L843.888 300.28L858.388 337.28L836.415 381.142C836.359 381.254 836.316 381.371 836.271 381.488C836.063 382.028 835.649 382.42 835.155 382.531L771.274 394.43L765.105 402.771L751.996 394.43L687.609 402.771L668.498 419.806C668.341 419.947 668.15 420.057 667.94 420.051L397.674 386.553L338.818 396.308C337.309 396.558 335.853 395.632 335.439 394.16L303.277 279.744Z"/>
+            <filter id="rbsh-sm" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="3" dy="3" stdDeviation="0" flood-color="#6524bf" flood-opacity=".35"/></filter>
+            <filter id="rbsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="13.8" dy="13.8" stdDeviation="0" flood-color="#6524bf" flood-opacity=".2"/></filter>
+            <path id="rb1" data-r="0.522" data-s="76.1" transform="translate(-266.3 -160.9)" d="M228.635 156.936C228.201 156.141 228.355 155.153 229.012 154.529L251.793 132.857C252.32 132.357 253.076 132.181 253.769 132.398L302.434 147.638C303.89 148.094 304.32 149.947 303.213 150.997L283.146 170.04C283.021 170.159 282.88 170.262 282.728 170.345L248.441 189.055C247.471 189.584 246.256 189.227 245.727 188.258L228.635 156.936Z"/>
+            <path id="rb2" data-r="0.518" data-s="43.5" transform="translate(-936.8 -421.4)" d="M923.533 420.051C923.468 419.535 923.606 419.008 923.895 418.678L940.073 400.128C940.494 399.645 941.108 399.714 941.47 400.285L949.826 413.474C950.082 413.877 950.156 414.45 950.018 414.956L942.595 442.168C942.433 442.762 942.015 443.135 941.567 443.085L927.005 441.472C926.543 441.421 926.164 440.935 926.083 440.289L923.533 420.051Z"/>
+            <path id="rb3" data-r="0.532" data-s="38.9" transform="translate(-972.7 -546.4)" d="M954.573 544.205C954.139 543.41 954.293 542.422 954.95 541.798L969.8 527.671C970.341 527.156 971.126 526.986 971.832 527.23L987.67 532.711C988.39 532.96 988.905 533.597 989 534.352L991.145 551.465C991.247 552.28 990.84 553.075 990.119 553.469L968.38 565.332C967.41 565.861 966.195 565.504 965.666 564.534L954.573 544.205Z"/>
+            <path id="rb4" data-r="0.553" data-s="99.2" transform="translate(-832.7 -452.9)" d="M794.421 442.76C794.829 442.044 795.383 441.542 796 441.33L851.292 422.279C851.832 422.093 852.397 422.136 852.921 422.404L877.09 434.782C878.148 435.324 878.906 436.708 879.046 438.352L882.053 473.854C882.266 476.368 880.988 478.618 879.278 478.74L811.102 483.616C810.643 483.649 810.184 483.521 809.764 483.244L785.401 467.181C783.612 466.002 783.088 462.614 784.351 460.401L794.421 442.76Z"/>
+            <path id="rb5" data-r="0.540" data-s="63.6" transform="translate(-920.0 -496.2)" d="M943.931 507.642C944.461 507.141 944.677 506.393 944.494 505.687L934.251 466.069C933.984 465.038 932.957 464.396 931.914 464.61L907.818 469.543C907.081 469.694 906.491 470.246 906.291 470.972L895.547 510.007C895.312 510.86 895.665 511.765 896.414 512.233L920.755 527.472C921.527 527.955 922.528 527.856 923.19 527.23L943.931 507.642Z"/>
+            <path id="rb6" data-r="0.571" data-s="60.3" transform="translate(-968.0 -148.8)" d="M969.277 122.758C969.992 122.618 970.727 122.878 971.194 123.437L997.456 154.819C998.139 155.636 998.063 156.845 997.282 157.569L979.252 174.295C978.7 174.807 977.908 174.966 977.202 174.706L939.202 160.733C938.372 160.428 937.842 159.615 937.896 158.733L939.665 130.07C939.721 129.161 940.384 128.405 941.277 128.23L969.277 122.758Z"/>
+            <path id="rb7" data-r="0.520" data-s="66.2" transform="translate(-970.5 -32.8)" d="M984.295 9.19443C984.558 9.53586 984.703 9.95306 984.71 10.3838L985.294 49.0004C985.299 49.3775 985.198 49.7485 985.002 50.0706L975.955 64.9327C975.559 65.5834 974.827 65.9525 974.069 65.8848L957.684 64.4234C956.524 64.3199 955.698 63.251 955.889 62.1021L963.533 16.302C963.584 15.9932 963.708 15.7009 963.893 15.4484L974.624 0.81717C975.411 -0.256927 977.009 -0.275262 977.822 0.780467L984.295 9.19443Z"/>
+            <path id="rb8" data-r="0.512" data-s="64.2" transform="translate(-914.5 -78.9)" d="M891.474 72.5828C891.105 73.2113 891.107 73.9906 891.48 74.6169L912.392 109.791C912.937 110.706 914.103 111.035 915.045 110.538L936.799 99.0637C937.465 98.7126 937.877 98.0176 937.866 97.2651L937.267 56.7822C937.253 55.8986 936.662 55.1283 935.812 54.8875L908.181 47.0633C907.304 46.8152 906.371 47.1901 905.911 47.9755L891.474 72.5828Z"/>
+            <path id="rb9" data-r="0.587" data-s="41.8" transform="translate(-751.3 -442.3)" d="M745.311 428.107C745.677 427.737 746.177 427.521 746.615 427.544L771.196 428.826C771.835 428.86 772.16 429.386 771.934 430.023L766.713 444.737C766.554 445.187 766.149 445.599 765.666 445.802L739.673 456.755C739.105 456.994 738.554 456.896 738.316 456.512L730.598 444.059C730.354 443.664 730.503 443.065 730.961 442.603L745.311 428.107Z"/>
+            <path id="rb10" data-r="0.545" data-s="81.4" transform="translate(-905.2 -198.7)" d="M937.133 181.777C937.843 182.365 938.135 183.314 937.896 184.254L924.478 237.039C924.128 238.413 922.761 239.37 921.368 239.217L889.19 235.671C888.206 235.562 887.415 234.914 887.144 233.994L872.565 184.471C872.247 183.39 872.711 182.17 873.708 181.47L906.088 158.733C907.114 158.012 908.45 158.022 909.337 158.757L937.133 181.777Z"/>
+            <path id="rb11" data-r="0.538" data-s="67.5" transform="translate(-154.4 -336.7)" d="M128.436 329.395C128.147 330.041 128.267 330.858 128.75 331.527L155.89 369.099C156.596 370.077 157.862 370.461 158.769 369.972L179.727 358.685C180.368 358.34 180.693 357.625 180.567 356.836L173.816 314.389C173.668 313.462 172.935 312.635 172.011 312.354L142.002 303.216C141.051 302.927 140.134 303.288 139.773 304.096L128.436 329.395Z"/>
+            <path id="rb12" data-r="0.521" data-s="71.0" transform="translate(-35.1 -300.3)" d="M7.91755 301.024C8.2175 301.41 8.61957 301.71 9.06382 301.88L48.892 317.091C49.2809 317.239 49.6853 317.281 50.0582 317.212L67.266 314.001C68.0193 313.86 68.5494 313.285 68.6332 312.518L70.4424 295.946C70.5705 294.773 69.6323 293.559 68.4051 293.311L19.4783 283.42C19.1484 283.354 18.821 283.363 18.5223 283.449L1.21204 288.393C-0.0587261 288.756 -0.401579 290.311 0.525876 291.505L7.91755 301.024Z"/>
+            <path id="rb13" data-r="0.566" data-s="69.4" transform="translate(-95.3 -268.7)" d="M105.457 244.895C106.153 245.166 106.764 245.855 107.051 246.694L123.215 293.825C123.636 295.052 123.255 296.24 122.349 296.527L101.418 303.161C100.777 303.364 100.005 303.069 99.4206 302.396L67.9568 266.227C67.27 265.438 66.9891 264.303 67.266 263.436L76.2617 235.253C76.5469 234.36 77.3526 233.972 78.2218 234.31L105.457 244.895Z"/>
+            <path id="rb14" data-r="0.591" data-s="85.0" transform="translate(-227.6 -338.1)" d="M197.218 351.017C197.436 352.055 198.158 352.991 199.104 353.462L252.218 379.88C253.6 380.567 255.053 380.074 255.522 378.759L266.36 348.377C266.692 347.447 266.456 346.297 265.749 345.399L227.75 297.119C226.92 296.065 225.626 295.588 224.565 295.946L190.102 307.571C189.009 307.939 188.436 309.101 188.708 310.398L197.218 351.017Z"/>
+            <path id="rb15" data-r="0.611" data-s="47.5" transform="translate(-271.2 -269.4)" d="M254.062 292.414C253.509 292.396 253.128 292.03 253.069 291.457L249.766 259.288C249.68 258.451 250.296 257.422 251.167 256.948L271.281 245.995C271.897 245.66 272.512 245.676 272.873 246.037L292.311 265.447C292.735 265.871 292.719 266.676 292.27 267.426L277.696 291.828C277.234 292.602 276.429 293.127 275.737 293.104L254.062 292.414Z"/>
+          </defs>
+          <g class="mm__links-g" fill="#3B0859" filter="url(#rbsh)"></g>
+        </svg>
+        <img class="mm__rock" src="assets/replay_hub.svg" alt="" width="1012" height="579" style="--x:31.08%;--y:33.50%;--w:29.07%" aria-hidden="true">
+        <p class="mm__hub" style="--x:48.07%;--y:50.17%">Replayability</p>
+        <ul class="mm__words">
+          <li style="--x:75.69%;--y:40.87%;--d:0.38">Extensive storyline</li>
+          <li style="--x:90.40%;--y:40.87%;--d:0.58">Multiple endings</li>
+          <li class="y" style="--x:90.01%;--y:50.17%;--d:0.56">Alternate routes</li>
+          <li style="--x:71.24%;--y:91.10%;--d:0.53">Alternate turning points</li>
+          <li style="--x:84.58%;--y:76.86%;--d:0.56">Procedural levels</li>
+          <li class="y" style="--x:40.27%;--y:76.69%;--d:0.30">Multiplayer</li>
+          <li class="y" style="--x:18.43%;--y:69.36%;--d:0.45">PvP conflict</li>
+          <li style="--x:25.70%;--y:84.01%;--d:0.47">Co-op</li>
+          <li style="--x:20.79%;--y:91.34%;--d:0.57">Racing</li>
+          <li style="--x:16.08%;--y:84.01%;--d:0.56">Player vs AI</li>
+          <li class="y" style="--x:28.29%;--y:76.69%;--d:0.39">Deception</li>
+          <li style="--x:35.34%;--y:91.34%;--d:0.47">Challenge from player interactions</li>
+          <li style="--x:16.31%;--y:76.69%;--d:0.51">Negotiation</li>
+          <li class="y" style="--x:44.50%;--y:22.50%;--d:0.30">Deduction</li>
+          <li style="--x:46.22%;--y:14.36%;--d:0.38">Unpredictability</li>
+          <li style="--x:54.93%;--y:22.50%;--d:0.31">Time pressure</li>
+          <li style="--x:81.74%;--y:14.07%;--d:0.59">Optimisation</li>
+          <li style="--x:68.02%;--y:22.50%;--d:0.40">Steep learning curve</li>
+          <li style="--x:68.53%;--y:14.07%;--d:0.47">Increasing difficulty</li>
+          <li style="--x:60.66%;--y:6.22%;--d:0.49">High skill ceiling</li>
+          <li style="--x:72.00%;--y:6.22%;--d:0.56">Skill mastery</li>
+          <li style="--x:79.84%;--y:22.56%;--d:0.52">Precision</li>
+          <li style="--x:35.56%;--y:14.07%;--d:0.42">Hidden roles</li>
+          <li style="--x:56.85%;--y:14.36%;--d:0.40">Racing</li>
+          <li style="--x:23.78%;--y:14.07%;--d:0.50">Hidden objectives</li>
+          <li class="y" style="--x:18.12%;--y:22.56%;--d:0.50">Limited visibility</li>
+          <li class="y" style="--x:32.33%;--y:22.50%;--d:0.36">Information asymmetry</li>
+          <li style="--x:36.24%;--y:6.22%;--d:0.49">Player-driven randomness</li>
+          <li class="y" style="--x:24.15%;--y:58.60%;--d:0.33">Strategic depth</li>
+          <li style="--x:12.17%;--y:58.60%;--d:0.49">Opportunity cost</li>
+          <li class="y" style="--x:7.40%;--y:50.17%;--d:0.54">Decision-making</li>
+          <li class="y" style="--x:24.30%;--y:42.03%;--d:0.33">Spatial strategy</li>
+          <li style="--x:15.65%;--y:33.02%;--d:0.47">Information deduction</li>
+          <li style="--x:10.32%;--y:42.03%;--d:0.51">Resource management</li>
+          <li style="--x:35.82%;--y:84.01%;--d:0.39">Asymmetric goals</li>
+          <li style="--x:56.94%;--y:91.10%;--d:0.45">Random modifiers</li>
+          <li class="y" style="--x:58.09%;--y:76.92%;--d:0.31">Unpredictability</li>
+          <li class="y" style="--x:71.58%;--y:76.92%;--d:0.42">Emergent outcomes</li>
+          <li style="--x:76.61%;--y:84.01%;--d:0.52">Random starting conditions</li>
+          <li style="--x:57.60%;--y:84.01%;--d:0.38">Player-driven randomness</li>
+          <li style="--x:81.21%;--y:31.57%;--d:0.49">Unlockable content</li>
+          <li style="--x:88.33%;--y:58.60%;--d:0.55">Side quests</li>
+          <li style="--x:79.43%;--y:69.36%;--d:0.47">World building</li>
+          <li style="--x:74.91%;--y:59.19%;--d:0.37">Multiple environments</li>
+          <li class="c" style="--x:75.29%;--y:50.17%;--d:0.36">Narrative &amp; Content</li>
+          <li class="c" style="--x:61.49%;--y:69.36%;--d:0.27">Procedural &amp; Random Variation</li>
+          <li class="c" style="--x:35.34%;--y:69.36%;--d:0.27">Player Interaction &amp; Social Conflict</li>
+          <li class="c" style="--x:21.84%;--y:50.17%;--d:0.35">Strategy &amp; Decision Making</li>
+          <li class="c" style="--x:35.34%;--y:30.93%;--d:0.27">Information &amp; Uncertainty</li>
+          <li class="c" style="--x:61.38%;--y:30.93%;--d:0.27">Challenge &amp; Mastery</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote class="hmw" data-hmw>
+      <p class="hmw__k">How might we</p>
+      <p>translate the principles of <u>abstract strategy games</u>, where a small set of rules generates complex decisions, into a <u>shared virtual space</u>, to create <u>conflict</u>, agency and <u>varied gameplay</u>?</p>
+      <span class="hmw__q" aria-hidden="true">?<i>?</i></span>
+    </blockquote>
+
+    <div class="sub">
+      <p class="sub__t">Design opportunities</p>
+    </div>
+    <ul class="opps">
+      <li><img src="assets/opp1.webp" alt="" width="460" height="239" loading="lazy">Player behaviour driven variation</li>
+      <li><img src="assets/opp2.webp" alt="" width="564" height="227" loading="lazy">Varied information across rounds</li>
+      <li><img src="assets/opp3.webp" alt="" width="511" height="317" loading="lazy">Information asymmetry</li>
+      <li><img src="assets/opp4.webp" alt="" width="585" height="329" loading="lazy">Contested objectives</li>
+      <li><img src="assets/opp5.webp" alt="" width="530" height="323" loading="lazy">Shared spatial interactions</li>
+    </ul>
+
+    <div class="sub">
+      <p class="sub__t">Player-driven replayability</p>
+      <p class="body">Every lever puts the challenge in the other player's hands instead of in hand-made content.</p>
+    </div>
+    <div class="levers">
+      <article class="lever">
+        <div class="lever__img"><img src="assets/rep_territory.webp" alt="Low-poly floating islands" width="413" height="233" loading="lazy"></div>
+        <b>Contested territory</b>
+        <p>Both players fight for the same islands in a shared, limited space. Every move is a call on where to take control and how to contest the opponent's position.</p>
+      </article>
+      <article class="lever">
+        <div class="lever__img"><img src="assets/rep_interfere.webp" alt="Minions clashing on a crystal island" width="391" height="220" loading="lazy"></div>
+        <b>Physical interference</b>
+        <p>Grabbing, stacking and throwing minions lets players mess with each other's plans directly, without conventional combat.</p>
+      </article>
+      <article class="lever">
+        <div class="lever__img"><img src="assets/rep_hidden.webp" alt="A purple minion tower hiding among islands" width="391" height="253" loading="lazy"></div>
+        <b>Hidden information &amp; deduction</b>
+        <p>Some information is hidden early on. Players read the opponent while deciding what to reveal, conceal, or use to mislead.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHAPTER OPENER: INTRODUCING BO!NK ================= -->
+<section class="opener" id="meet" aria-labelledby="meet-t" data-opener>
+  <div class="opener__sky" aria-hidden="true"></div>
+  <div class="opener__float" aria-hidden="true">
+    <img class="opener__isl opener__isl--1" src="assets/isl_blue.webp" alt="" width="640" height="640" loading="lazy" data-par=".18">
+    <img class="opener__isl opener__isl--2" src="assets/isl_green.webp" alt="" width="640" height="640" loading="lazy" data-par=".3">
+    <img class="opener__isl opener__isl--3" src="assets/isl_red.webp" alt="" width="640" height="640" loading="lazy" data-par=".1">
+    <img class="opener__isl opener__isl--4" src="assets/isl_yellow.webp" alt="" width="640" height="640" loading="lazy" data-par=".24">
+    <img class="opener__isl opener__isl--5" src="assets/isl_purple.webp" alt="" width="640" height="640" loading="lazy" data-par=".06">
+    <img class="opener__min opener__min--1" src="assets/min_blue.webp" alt="" width="560" height="560" loading="lazy" data-par=".4">
+    <img class="opener__min opener__min--2" src="assets/min_red.webp" alt="" width="560" height="560" loading="lazy" data-par=".34">
+    <svg class="opener__bit opener__bit--1" viewBox="0 0 60 50" data-par=".5"><path d="M8 18 30 4l24 8-6 26-30 8L2 34Z"/></svg>
+    <svg class="opener__bit opener__bit--2" viewBox="0 0 60 50" data-par=".2"><path d="M10 10 40 2l16 20-14 22-30-2L4 26Z"/></svg>
+    <svg class="opener__bit opener__bit--3" viewBox="0 0 60 50" data-par=".44"><path d="M8 18 30 4l24 8-6 26-30 8L2 34Z"/></svg>
+    <svg class="opener__bit opener__bit--4" viewBox="0 0 60 50" data-par=".14"><path d="M10 10 40 2l16 20-14 22-30-2L4 26Z"/></svg>
+  </div>
+  <div class="opener__in">
+    <p class="opener__k">Introducing</p>
+    <h2 class="opener__logo" id="meet-t">
+      <img class="opener__glow" src="assets/logo_glow.svg" alt="" aria-hidden="true">
+      <img class="opener__mark" src="assets/logo_cover.svg" alt="BO!NK" width="515" height="151">
+    </h2>
+    <p class="opener__lede">Two players. Five floating islands. And a bunch of quirky minions! Grab, stack and launch your minions to claim islands, and take control of three before your opponent does. Outsmart, outstack and outplay your way to victory in a <mark>chaotic VR showdown!</mark></p>
+  </div>
+</section>
+
+<!-- ================= THEME & NARRATIVE ================= -->
+<section class="sec sec--glow" id="narrative">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick">Defining</p>
+      <h2 class="h2">Theme &amp; Narrative</h2>
+      <p class="body">A light story that explains the rules. Players take on the roles of <mark>rival Minion Kings</mark>, each trying to conquer the world by claiming its floating islands, and getting in each other's way.</p>
+    </div>
+    <ol class="beats">
+      <li class="beat"><figure><img src="assets/nar_toss.webp" alt="A minion being thrown towards a stack on a sandy island" width="519" height="400" loading="lazy"></figure><span class="beat__n">1</span><b>Grab, throw and stack minions</b></li>
+      <li class="beat"><figure><img src="assets/nar_deduce.webp" alt="A tower of purple robot minions on a purple island" width="533" height="400" loading="lazy"></figure><span class="beat__n">2</span><b>Deduce their minions</b></li>
+      <li class="beat"><figure><img src="assets/nar_claim.webp" alt="Three green minion towers on green islands" width="502" height="377" loading="lazy"></figure><span class="beat__n">3</span><b>Claim islands to dominate the world</b></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= GAME LOOP ================= -->
+<section class="sec" id="loop">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick">Designing</p>
+      <h2 class="h2">Game Loop</h2>
+      <p class="body">One loop, repeated island by island. Small rules, but every step depends on <mark>what the opponent just did</mark>. Tap a step to see what happens on it.</p>
+    </div>
+
+    <button type="button" class="flow" data-zoom="assets/loop_flow.webp" aria-label="Enlarge: full game loop flowchart">
+      <img src="assets/loop_flow.webp" alt="Game loop flowchart: observe, choose a target island, teleport, perform actions, claim the island, then check for a win" width="2400" height="2498" loading="lazy">
+    </button>
+
+    <div class="loop" data-loop>
+      <div class="loop__ring">
+        <svg class="loop__trail" viewBox="0 0 400 400" aria-hidden="true"><g fill="#3B0859" filter="url(#rbsh-sm)"></g></svg>
+        <div class="loop__nodes" role="tablist" aria-label="Game loop steps"></div>
+      </div>
+      <div class="loop__side">
+        <p class="loop__k" aria-live="polite">Observe</p>
+        <ul class="loop__list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORLD BUILDING ================= -->
+<section class="sec sec--rocks" id="world">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick">Crafting the</p>
+      <h2 class="h2">World Building</h2>
+      <p class="body">The brief kept world building light, so every asset had to carry gameplay information: <mark>colour tells you who owns what</mark>, at a glance, from across the void.</p>
+    </div>
+
+    <figure class="collage" data-collage data-pool="01:1.33 02:1 03:1.01 04:1.28 05:1.72 06:1.29 07:1 08:1 09:0.5 10:0.75 11:0.8 12:0.8 13:0.61 14:0.8 15:0.86 16:1 17:0.51 18:1.2 19:0.56 20:1 21:1">
+      <div class="collage__grid" aria-hidden="true">
+        <div class="collage__t collage__t--1" data-cur="03"><img class="is-on" src="assets/mood/03.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--2" data-cur="13"><img class="is-on" src="assets/mood/13.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--3" data-cur="20"><img class="is-on" src="assets/mood/20.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--4" data-cur="07"><img class="is-on" src="assets/mood/07.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--5" data-cur="17"><img class="is-on" src="assets/mood/17.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--6" data-cur="12"><img class="is-on" src="assets/mood/12.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--7" data-cur="19"><img class="is-on" src="assets/mood/19.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--8" data-cur="16"><img class="is-on" src="assets/mood/16.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--9" data-cur="14"><img class="is-on" src="assets/mood/14.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--10" data-cur="02"><img class="is-on" src="assets/mood/02.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--11" data-cur="08"><img class="is-on" src="assets/mood/08.webp" alt="" loading="lazy"></div>
+        <div class="collage__t collage__t--12" data-cur="10"><img class="is-on" src="assets/mood/10.webp" alt="" loading="lazy"></div>
+      </div>
+      <figcaption>Visual moodboard: chunky, toy-like characters and stylised floating islands</figcaption>
+    </figure>
+
+    <div class="sub">
+      <p class="sub__t">The assets</p>
+      <p class="body">The player is a white bean with a floating head. Around it: low-poly islands with a stone border ring and a tiled top: neutral ones are sandy, claimed ones take their owner's colour. Each Minion King has its own minion family with its own personality, and the opponent's minions are always purple.</p>
+    </div>
+    <div class="assets">
+      <figure class="asset a-isl-n asset--isl"><img src="assets/cut/isl_neutral.webp" alt="Neutral sandy island" width="324" height="279" loading="lazy"><figcaption>Neutral island</figcaption></figure>
+      <figure class="asset a-isl-b asset--isl"><img src="assets/cut/isl_blue.webp" alt="Blue island" width="445" height="460" loading="lazy"><figcaption>Blue island</figcaption></figure>
+      <figure class="asset a-isl-r asset--isl"><img src="assets/cut/isl_red.webp" alt="Red island" width="359" height="350" loading="lazy"><figcaption>Red island</figcaption></figure>
+      <figure class="asset a-isl-g asset--isl"><img src="assets/cut/isl_green.webp" alt="Green island" width="520" height="486" loading="lazy"><figcaption>Green island</figcaption></figure>
+      <figure class="asset a-isl-y asset--isl"><img src="assets/cut/isl_yellow.webp" alt="Yellow island" width="599" height="512" loading="lazy"><figcaption>Yellow island</figcaption></figure>
+      <figure class="asset a-isl-p asset--isl is-opp"><img src="assets/cut/isl_purple.webp" alt="Purple opponent island" width="450" height="405" loading="lazy"><figcaption>Opponent island</figcaption></figure>
+      <figure class="asset a-player asset--min"><img src="assets/cut/min_early.webp" alt="The player: a white bean-shaped figure with a floating head" width="261" height="550" loading="lazy"><figcaption>Players</figcaption></figure>
+      <figure class="asset a-min-b asset--min"><img src="assets/cut/min_blue.webp" alt="Blue minion with visor glasses" width="377" height="338" loading="lazy"><figcaption>Blue minion</figcaption></figure>
+      <figure class="asset a-min-r asset--min"><img src="assets/cut/min_red.webp" alt="Red minion with horns and oversized specs" width="435" height="382" loading="lazy"><figcaption>Red minion</figcaption></figure>
+      <figure class="asset a-min-g asset--min"><img src="assets/cut/min_green.webp" alt="Green minion with one eye and a huge moustache" width="367" height="321" loading="lazy"><figcaption>Green minion</figcaption></figure>
+      <figure class="asset a-min-y asset--min"><img src="assets/cut/min_orange.webp" alt="Yellow minion with bushy brows and a nose ring" width="389" height="354" loading="lazy"><figcaption>Yellow minion</figcaption></figure>
+      <figure class="asset a-min-p asset--min is-opp"><img src="assets/cut/min_purple.webp" alt="Purple opponent minion with a cracked shell" width="442" height="391" loading="lazy"><figcaption>Opponent minion</figcaption></figure>
+    </div>
+
+    <div class="setup">
+      <div class="setup__sk">
+        <p class="setup__k">In-game setup</p>
+        <div class="setup__map">
+          <div class="setup__fit">
+            <svg class="setup__links" viewBox="0 0 819 460" preserveAspectRatio="none" aria-hidden="true"><g><line x1="327" y1="85" x2="556" y2="114"/><line x1="327" y1="85" x2="443" y2="367"/><line x1="556" y1="114" x2="443" y2="367"/><line x1="118" y1="212" x2="721" y2="212"/></g></svg>
+            <img src="assets/sketch_islands_cut.webp" alt="Sketch of five floating islands connected by lines, with a player standing on the far-left and far-right islands" width="819" height="460" loading="lazy">
+            <img class="setup__pl setup__pl--l" src="assets/cut/min_early.webp" alt="" width="261" height="550" loading="lazy">
+            <img class="setup__pl setup__pl--r" src="assets/cut/min_early.webp" alt="" width="261" height="550" loading="lazy">
+          </div>
+        </div>
+        <p class="setup__d">Players spawn on opposite islands and a set number of minions spawn randomly dispersed on each island.</p>
+      </div>
+      <div class="setup__room">
+        <p class="setup__k">Physical setup</p>
+        <div class="rooms" role="img" aria-label="Two separate 2.5 by 2.5 metre play areas, one per player">
+          <div class="room"><span>Player 1</span><i class="room__w">2.5 m</i></div>
+          <div class="room"><span>Player 2</span></div>
+        </div>
+        <p class="setup__d">Each player gets their own 2.5 × 2.5 m play area. Both spawn on separate islands in one shared world, and teleport between islands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROTOTYPING ================= -->
+<section class="sec" id="proto">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick">Crafting the</p>
+      <h2 class="h2">Prototype</h2>
+      <p class="body">We started on paper with five islands and a lot of minions, then moved straight into a networked greybox in Unity to test whether <mark>grabbing and throwing in VR</mark> actually felt like play. Cubes stood in for minions and rocks for islands: just enough to test grabbing, throwing, teleporting and two headsets in one world, before it grew into the game.</p>
+    </div>
+
+    <div class="gf" data-gf style="--n: 5">
+      <div class="gf__pin">
+        <div class="gf__view" aria-hidden="true"><div class="gf__map"><img src="assets/loop_flow.webp" alt="" width="2400" height="2498" loading="lazy"><div class="gf__spot"></div></div></div>
+        <div class="gf__side">
+          <div class="gf__set gf__set--2 is-on" data-spot="43 -1 44 27"><p class="gf__t"><i>1</i>Observe &amp; teleport</p><div class="gf__shots"><figure class="gf__shot"><button type="button" data-zoom="assets/proto_2.webp" aria-label="Enlarge: looking at the islands"><img src="assets/proto_2.webp" alt="Greybox: a VR controller pointing out over open sky towards the islands" width="547" height="249" loading="lazy"></button><figcaption>Looking at the islands</figcaption></figure><figure class="gf__shot"><button type="button" data-zoom="assets/proto_1.webp" aria-label="Enlarge: teleporting"><img src="assets/proto_1.webp" alt="Greybox: arriving on an island next to the other player's yellow avatar" width="548" height="249" loading="lazy"></button><figcaption>Teleporting</figcaption></figure></div></div>
+          <div class="gf__set gf__set--1" data-spot="13.5 27.8 12.1 12.2"><p class="gf__t"><i>2</i>Grab minions</p><div class="gf__shots"><figure class="gf__shot"><button type="button" data-zoom="assets/proto_3.webp" aria-label="Enlarge: grabbing a minion"><img src="assets/proto_3.webp" alt="Greybox: grabbing a cyan cube minion on a rock island" width="614" height="280" loading="lazy"></button><figcaption>Grabbing a minion</figcaption></figure></div></div>
+          <div class="gf__set gf__set--1" data-spot="28.8 27.8 12.6 12.2"><p class="gf__t"><i>3</i>Place minions</p><div class="gf__shots"><figure class="gf__shot"><button type="button" data-zoom="assets/proto_4.webp" aria-label="Enlarge: placing a minion"><img src="assets/proto_4.webp" alt="Greybox: holding a cube minion next to a floating rock island" width="614" height="280" loading="lazy"></button><figcaption>Placing a minion</figcaption></figure></div></div>
+          <div class="gf__set gf__set--3" data-spot="42.5 27.8 14.2 12.2"><p class="gf__t"><i>4</i>Throw minions out</p><div class="gf__shots"><figure class="gf__shot"><button type="button" data-zoom="assets/proto_5.webp" aria-label="Enlarge: throw and hit"><img src="assets/proto_5.webp" alt="Greybox: a thrown cube minion flying towards the opponent" width="479" height="218" loading="lazy"></button><figcaption>Throw and hit</figcaption></figure><figure class="gf__shot"><button type="button" data-zoom="assets/proto_6.webp" aria-label="Enlarge: throw and bounce"><img src="assets/proto_6.webp" alt="Greybox: a thrown cube bouncing off the other player's avatar" width="478" height="218" loading="lazy"></button><figcaption>Throw and bounce</figcaption></figure><figure class="gf__shot"><button type="button" data-zoom="assets/proto_7.webp" aria-label="Enlarge: throw and miss"><img src="assets/proto_7.webp" alt="Greybox: a thrown cube missing and falling past a rock island" width="479" height="218" loading="lazy"></button><figcaption>Throw and miss</figcaption></figure></div></div>
+          <div class="gf__set gf__set--1" data-spot="57.6 27.8 13.6 12.2"><p class="gf__t"><i>5</i>Build a minion tower</p><div class="gf__shots"><figure class="gf__shot"><button type="button" data-zoom="assets/proto_8.webp" aria-label="Enlarge: stacking a tower"><img src="assets/proto_8.webp" alt="Greybox: stacking cube minions into a tower beside a floating rock" width="614" height="280" loading="lazy"></button><figcaption>Stacking a tower</figcaption></figure></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenes">
+      <button type="button" class="scenes__a" data-zoom="assets/scene_1.webp" aria-label="Enlarge in-game scene"><img src="assets/scene_1.webp" alt="In game: grabbing minions on a sandy island next to a blue minion" width="602" height="444" loading="lazy"></button>
+      <button type="button" class="scenes__b" data-zoom="assets/scene_2.webp" aria-label="Enlarge in-game scene"><img src="assets/scene_2.webp" alt="In game: a tall green minion tower" width="363" height="444" loading="lazy"></button>
+      <button type="button" class="scenes__c" data-zoom="assets/scene_wide.webp" aria-label="Enlarge in-game scene"><img src="assets/scene_wide.webp" alt="In game: a row of minions lined up on an island" width="964" height="243" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAYTESTING ================= -->
+<section class="sec sec--glow" id="playtest">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick">Feedback from</p>
+      <h2 class="h2">Play Testing</h2>
+      <p class="play">Play<s>test</s> our game pwease</p>
+      <p class="body">In BO!NK the other player <i>is</i> the challenge, so the only real test is a real match. The game went on to the <mark>India HCI 2026 Demo Track as a finalist</mark>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <div class="wrap">
+    <p class="end__gg">GG!</p>
+    <p class="end__sub">Thanks for playing along</p>
+    <ul class="contact">
+      <li><a class="contact__a" href="https://www.behance.net/yuvagharat" target="_blank" rel="noopener"><img class="contact__i" src="assets/ic_behance.svg?v=2" alt="" width="45" height="45"><span class="contact__t">behance.net/yuvagharat</span></a></li>
+      <li><a class="contact__a" href="https://www.linkedin.com/in/yuvagharat" target="_blank" rel="noopener"><img class="contact__i" src="assets/ic_linkedin.svg?v=2" alt="" width="45" height="45"><span class="contact__t">linkedin.com/in/yuvagharat</span></a></li>
+      <li><a class="contact__a" href="mailto:yuva.gharat306@gmail.com"><img class="contact__i" src="assets/ic_mail.svg?v=2" alt="" width="45" height="45"><span class="contact__t">yuva.gharat306@gmail.com</span></a></li>
+    </ul>
+  </div>
+</footer>
+</main>
+
+<dialog class="lightbox" aria-label="Enlarged image">
+  <button class="lightbox__close" type="button" aria-label="Close">×</button>
+  <img alt="">
+</dialog>
+
+<script src="script.js?v=35" defer></script>
+</body>
+</html>

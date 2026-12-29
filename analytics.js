@@ -48,7 +48,8 @@
     "dive": "Dive: UX Study on AI in Education",
     "milan": "Milan: Family Calendar Gadget",
     "uts": "UTS App: Ergonomic Redesign",
-    "sarathi": "Sarathi: Sanskrit Practice Tool"
+    "sarathi": "Sarathi: Sanskrit Practice Tool",
+    "bonk": "BO!NK: Multiplayer VR Game"
   };
 
   // Guard against the file being included twice on one page.

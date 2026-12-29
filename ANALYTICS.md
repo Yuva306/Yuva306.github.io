@@ -4,15 +4,16 @@ Everything lives in one file, [`analytics.js`](analytics.js), included once in t
 
 | Page | Include |
 |---|---|
-| `index.html` (Home) | `<script async src="./analytics.js?v=11">` |
-| `dive/index.html` | `<script async src="../analytics.js?v=11">` |
-| `smart-seva/index.html` | `<script async src="../analytics.js?v=11">` |
-| `config-manager/index.html` | `<script async src="../analytics.js?v=11">` |
-| `milan/index.html` | `<script async src="../analytics.js?v=11">` |
-| `uts/index.html` | `<script async src="../analytics.js?v=11">` |
-| `sarathi/index.html` | `<script async src="../analytics.js?v=11">` |
+| `index.html` (Home) | `<script async src="./analytics.js?v=12">` |
+| `dive/index.html` | `<script async src="../analytics.js?v=12">` |
+| `smart-seva/index.html` | `<script async src="../analytics.js?v=12">` |
+| `config-manager/index.html` | `<script async src="../analytics.js?v=12">` |
+| `milan/index.html` | `<script async src="../analytics.js?v=12">` |
+| `uts/index.html` | `<script async src="../analytics.js?v=12">` |
+| `sarathi/index.html` | `<script async src="../analytics.js?v=12">` |
+| `bonk/index.html` | `<script async src="../analytics.js?v=12">` |
 
-When you edit `analytics.js`, bump `?v=` on all seven pages so browsers drop the cached copy.
+When you edit `analytics.js`, bump `?v=` on all eight pages so browsers drop the cached copy.
 
 **Adding a new case study:** add its folder to `CASE_STUDIES` in `analytics.js`, include the script in its `<head>`, and give its sections an `id` (or `data-analytics-section="name"`).
 
