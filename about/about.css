@@ -1,0 +1,64 @@
+/* The About section (built and mounted by about.js). Everything is scoped under .yga so it can't touch the
+   Framer page around it. Framer's own About content is hidden; its #about block keeps its padding. */
+#about > [data-framer-name="Frame 507"] { display: none !important; }
+#about { height: auto !important; }
+
+/* overlays: Lenis must not scroll the page behind them */
+html:has(body.reel-open), html:has(body.sb-open), html:has(body.pb-open) { overflow: hidden; }
+
+.yga {
+  --ink: #1f2834; --muted: #6b7380;
+  flex: 1 1 auto; width: 100%; max-width: 1080px; margin: 0 auto;
+  display: grid; gap: 32px;
+  color: var(--ink); font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+}
+.yga * { box-sizing: border-box; }
+.yga p { margin: 0; }
+.yga .intro { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; align-items: center; gap: 72px; }
+.yga .lead { font: 500 24px/36px "Space Grotesk", system-ui, sans-serif; letter-spacing: -0.04em; }
+.yga .body { font-size: 18px; line-height: 27px; letter-spacing: -0.01em; margin: 0; }
+.yga .copy p + p { margin-top: 18px; }
+.yga .copy { max-width: 620px; }
+.yga .portrait img { width: 100%; height: auto; display: block; }
+.yga .nowrap { white-space: nowrap; }
+.yga .squiggle { display: inline-block; vertical-align: top; margin: 10px 0 -104px 4px; overflow: visible; }
+.yga .squiggle path { fill: none; stroke: url(#sq-fade); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.yga .squiggle path.head { stroke: #0984e8; stroke-opacity: .8; }
+
+/* ---- the four objects ---- */
+.yga .things { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1040px; width: 100%; margin: 0 auto; }
+.yga .thing {
+  appearance: none; border: 0; background: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  cursor: pointer; color: inherit; font: inherit;
+}
+.yga .thing:focus-visible { outline: 2px solid #0984e8; outline-offset: 6px; border-radius: 12px; }
+.yga .stage { position: relative; width: 100%; aspect-ratio: 1; }
+.yga .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.yga .stage::after {   /* soft contact shadow */
+  content: ""; position: absolute; left: 27%; right: 27%; bottom: 9%; height: 6%;
+  background: radial-gradient(closest-side, rgba(9,72,160,.16), rgba(9,72,160,0));
+  transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .5s;
+}
+.yga .thing:hover .stage::after, .yga .thing:focus-visible .stage::after { transform: scaleX(.86); opacity: .75; }
+.yga .label {
+  font: 500 16px/1.2 "Space Grotesk", system-ui, sans-serif; letter-spacing: -0.03em;
+  position: relative; display: block; text-align: center; white-space: nowrap; margin-top: -2%;
+}
+.yga .label i { position: absolute; left: 100%; top: 0; padding-left: 6px; font-style: normal; display: inline-block; opacity: 0; transform: translateX(-4px); transition: opacity .3s, transform .3s; color: #0984e8; }
+.yga .thing:hover .label i, .yga .thing:focus-visible .label i { opacity: 1; transform: none; }
+
+@media (max-width: 860px) {
+  .yga { gap: 24px; }
+  .yga .intro { grid-template-columns: 1fr; gap: 32px; }
+  .yga .portrait { width: min(240px, 70%); }
+  .yga .things { gap: 8px; }
+}
+@media (max-width: 560px) {
+  .yga .things { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
+}
+@media (max-width: 480px) {
+  .yga .label { font-size: 14px; }
+  .yga .lead { font-size: 21px; line-height: 31px; }
+  .yga .body { font-size: 16px; line-height: 24px; }
+}
