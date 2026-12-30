@@ -200,7 +200,7 @@ await import('./reel.js?v=1');
 for (const f of ['sketchbook.js', 'pegboard.js', 'groove.js']) {
   await new Promise((ok, fail) => {
     const s = document.createElement('script');
-    s.src = new URL(f + '?v=1', import.meta.url).href; s.onload = ok; s.onerror = fail;
+    s.src = new URL(f + (f === 'sketchbook.js' ? '?v=8' : '?v=1'), import.meta.url).href; s.onload = ok; s.onerror = fail;
     document.head.appendChild(s);
   });
 }

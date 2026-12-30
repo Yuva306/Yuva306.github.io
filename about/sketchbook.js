@@ -5,13 +5,15 @@
   // one entry per page; an array puts several sketches on the same page (stacked)
   // the cover's inside is the first page, so pages pair up as spreads (1, 2), (3, 4), ... and the last
   // page's back is the back cover. Keep an even number of pages; add new sketches as new pairs.
-  // entries: 'kNN' = one sketch; ['kA', 'kB'] = stacked on one page; 'kNN*' = fills the whole page edge to edge;
-  // 'PIN' = half of the line-drawing composition; 'BG:#hex' = a blank page washed in that colour
-  // spreads: (1, 2) line drawings · (3, 4) the two pencil portraits · then one painting per spread
-  const SKETCHES = ['PIN', 'PIN', 'k08*', 'k07*',
+  // entries: 'kNN' = one sketch; 'kNN~' = full page height, its paper blended into the page; ['kA', 'kB'] = stacked on one page; 'kNN*' = fills the whole page edge to edge;
+  // 'PIN' = half of the line-drawing composition; 'SP:kNN' (on both pages of a spread) = one photo laid across the spine; 'BG:#hex' = a blank page washed in that colour
+  // spreads: (1, 2) the two pencil portraits · (3, 4) line drawings · then one painting per spread
+  const SKETCHES = ['k08*', 'k07*', 'PIN', 'PIN',
     // the rest: one painting per spread, the facing page washed in the painting's own background colour
-    'BG:#2a201e', 'k05*', 'BG:#bf8b33', 'k06*', 'BG:#b39b6e', 'k09*', 'BG:#6fb5a6', 'k10*']
-    .map(e => e === 'PIN' || e.startsWith('BG:') ? e : Array.isArray(e) ? e.map(n => `about/sketches/${n}.jpg`)
+    'BG:#2a201e', 'k05*', 'BG:#bf8b33', 'k06*', 'BG:#b39b6e', 'k09*', 'BG:#6fb5a6', 'k10*',
+    'BG:#2f2470', 'k11*', 'SP:k14', 'SP:k14', 'SP:k12', 'SP:k12', 'SP:k15', 'SP:k15', 'BG:#c8202e', 'k13~', 'SP:k16', 'SP:k16']
+    .map(e => e === 'PIN' || e.startsWith('BG:') || e.startsWith('SP:') ? e : Array.isArray(e) ? e.map(n => `about/sketches/${n}.jpg`)
+      : e.endsWith('~') ? { src: `about/sketches/${e.slice(0, -1)}.jpg`, tall: true }   // full page height, drawn straight on the paper
       : e.endsWith('*') ? { src: `about/sketches/${e.slice(0, -1)}.jpg`, bleed: true } : `about/sketches/${e}.jpg`);
   // faces in reading order: cover, page 1, page 2, ..., back cover (no end-papers, no blank pages)
   const faces = [{ kind: 'cover' }, ...SKETCHES.map((src, i) => ({ kind: 'page', src, n: i + 1 })), { kind: 'backcover' }];
@@ -26,7 +28,7 @@
   const MESS = ['', '', '', '', 'smudge', '', '', '', '', '', '', 'smudge', '', ''];   // just the odd graphite smudge
   const faceHTML = (f, side) => {
     const cls = `sb__face sb__face--${side}` + (f.kind === 'cover' || f.kind === 'backcover' ? ' sb__face--cover' : f.kind === 'inside' ? ' sb__face--inside' : '');
-    if (f.kind === 'cover') return `<div class="${cls}"><div class="sb__cover-title">Doodling</div><div class="sb__cover-sub">Sketches inside, mostly faces.</div></div>`;
+    if (f.kind === 'cover') return `<div class="${cls}"><div class="sb__label"><div class="sb__cover-title">Doodling</div><div class="sb__cover-sub">Sketches inside, mostly faces.</div></div></div>`;
     if (f.kind === 'backcover') return `<div class="${cls}"></div>`;
     if (f.kind === 'inside') return `<div class="${cls}"><i class="sb__burn"></i><i class="sb__grain"></i></div>`;
     // the four line drawings as one composition laid across the spine (Figma 1030:476); each page shows its half
@@ -35,11 +37,22 @@
       const hex = f.src.slice(3), v = parseInt(hex.slice(1), 16), lum = (0.3 * (v >> 16) + 0.59 * ((v >> 8) & 255) + 0.11 * (v & 255)) / 255;
       return `<div class="${cls} sb__face--wash${lum < 0.45 ? ' is-dark' : ''}" style="--wash:${hex}"><i class="sb__burn"></i><i class="sb__grain"></i></div>`;
     }
-    const body = f.src === 'PIN'
+    // a two-page picture laid across the spine; each page shows (and clips) its half.
+    // fill: covers both pages edge to edge · ar + w: as wide as w page-widths, centred · wash: pages painted that colour · file: other format
+    const SPREAD = { k14: { fill: 1 }, k12: { fill: 1 }, k15: { ar: 1800 / 628, w: 2, wash: '#3d7fbf' }, k16: { ar: 1693 / 482, w: 1.86, file: 'k16.webp', cut: 1 } };
+    let extra = '', faceStyle = '';
+    if (typeof f.src === 'string' && f.src.startsWith('SP:')) {
+      const n = f.src.slice(3), o = SPREAD[n], w = o.fill ? 2 : o.w, h = o.fill ? 1.42 : w / o.ar;
+      if (o.wash) { extra = ' sb__face--wash'; faceStyle = `--wash:${o.wash};`; }
+      f = { ...f, src: 'SPREAD', html: `<div class="sb__spread sb__spread--${side === 'back' ? 'l' : 'r'}${o.cut ? ' sb__spread--cut' : ''}" style="width:${(w * 100).toFixed(1)}%;height:${(h / 1.42 * 100).toFixed(1)}%">` +
+        `<img class="sb__img" alt="Sketch across two pages" data-src="about/sketches/${o.file || n + '.jpg'}"></div>` };
+    }
+    const body = f.src === 'SPREAD' ? f.html : f.src === 'PIN'
       ? `<div class="sb__pin sb__pin--${side === 'back' ? 'l' : 'r'}">${PIN.map(([n, x, y, w, h]) =>
           `<img class="sb__img" alt="Line drawing" data-src="about/sketches/${n}.jpg" style="left:${x / 9.95}%;top:${y / 8.43}%;width:${w / 9.95}%;height:${h / 8.43}%">`).join('')}</div>`
       : Array.isArray(f.src)
       ? `<div class="sb__multi sb__multi--${side === 'back' ? 'l' : 'r'}">${f.src.map((src, k) => `<img class="sb__img" alt="Sketch ${f.n}${'abcd'[k]}" data-src="${src}">`).join('')}</div>`
+      : f.src && f.src.tall ? `<img class="sb__img sb__img--tall" alt="Sketch ${f.n}" data-src="${f.src.src}">`
       : f.src && f.src.bleed ? `<img class="sb__img sb__img--bleed" alt="Sketch ${f.n}" data-src="${f.src.src}">`
       : f.src ? `<img class="sb__img" alt="Sketch ${f.n}" data-src="${f.src}">` : `<div class="sb__blank">sketch ${String(f.n).padStart(2, '0')} · coming soon</div>`;
     // each page ages a little differently, and a few carry a coffee ring, a graphite smudge or a folded corner
@@ -51,16 +64,30 @@
       const edge = rnd() < 0.7, x = edge ? (rnd() < 0.5 ? rnd() * 12 : 88 + rnd() * 12) : rnd() * 100, y = rnd() * 100, r = 3 + rnd() * 9;
       return `<i class="sb__fox" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${r.toFixed(1)}px;height:${(r * (0.7 + rnd() * 0.6)).toFixed(1)}px;opacity:${(0.25 + rnd() * 0.5).toFixed(2)}"></i>`;
     }).join('');
-    return `<div class="${cls}" style="${tone}">${body}${mess}${fox}<i class="sb__burn"></i><i class="sb__grain"></i></div>`;
+    return `<div class="${cls}${extra}" style="${faceStyle}${tone}">${body}${mess}${fox}<i class="sb__burn"></i><i class="sb__grain"></i></div>`;
   };
   // degrees (tilt), px (vertical slip), px (how far the sheet's edge sticks out past the one above it)
   const wobble = Array.from({ length: 64 }, () => [(rnd() - 0.5) * 2, (rnd() - 0.5) * 8, rnd() * 5]);
   let sheets = '';
-  for (let i = 0; i < N; i++) sheets += `<div class="sb__sheet" data-i="${i}">${faceHTML(faces[2 * i], 'front')}${faceHTML(faces[2 * i + 1], 'back')}</div>`;
-  sb.innerHTML = `<div class="sb__book"><i class="sb__mark"></i><div class="sb__case"></div><div class="sb__edge sb__edge--l"></div><div class="sb__edge sb__edge--r"></div>${sheets}</div><div class="sb__hint">Drag a page to turn it</div>`;
+  // paper pages are cut into K hinged strips, each hanging off the one before it, so a page can curl as it turns;
+  // each strip shows its slice of the page front and (mirrored) back. The covers are stiff boards: one piece.
+  const K = 6;
+  const strips = (front, back) => {
+    let html = '';
+    for (let j = K - 1; j >= 0; j--)
+      html = `<div class="sb__seg"><div class="sb__slice" style="--o:${j}">${front}</div><div class="sb__slice sb__slice--b" style="--o:${K - 1 - j}">${back}</div>${html}</div>`;
+    return html;
+  };
+  for (let i = 0; i < N; i++) {
+    const f = faceHTML(faces[2 * i], 'front'), b = faceHTML(faces[2 * i + 1], 'back');
+    sheets += i === 0 || i === N - 1 ? `<div class="sb__sheet" data-i="${i}">${f}${b}</div>` : `<div class="sb__sheet sb__sheet--paper" data-i="${i}">${strips(f, b)}</div>`;
+  }
+  sb.innerHTML = `<div class="sb__book"><i class="sb__mark"></i><i class="sb__tab sb__tab--t"></i><i class="sb__tab sb__tab--r1"></i><i class="sb__tab sb__tab--r2"></i><div class="sb__case"></div><div class="sb__edge sb__edge--l"></div><div class="sb__edge sb__edge--r"></div>${sheets}</div><div class="sb__hint">Drag a page to turn it</div>`;
   document.body.appendChild(sb);
   const book = sb.querySelector('.sb__book'), hint = sb.querySelector('.sb__hint');
   const els = [...sb.querySelectorAll('.sb__sheet')];
+  const segs = els.map(el => [...el.querySelectorAll('.sb__seg')]);
+  const last = new Array(N).fill(0), lead = new Array(N).fill(-1);   // which way each sheet last moved (-1 = towards the left)
 
   /* ---- state: angle per sheet (0 = lying on the right, -180 = turned to the left) ---- */
   const ang = new Array(N).fill(0);
@@ -75,6 +102,8 @@
     ph = Math.round(pw * 1.42);
     Object.assign(book.style, { width: pw * 2 + 'px', height: ph + 'px' });
     book.style.setProperty('--pw', pw + 'px'); book.style.setProperty('--ph', ph + 'px');
+    book.style.setProperty('--sw', Math.ceil(pw / K) + 'px');   // whole pixels, so the strips meet without seams
+    book.style.setProperty('--sx', (Math.ceil(pw / K) * K - pw) + 'px');   // how far the strips overrun the page (lines up the mirrored back)
     book.style.setProperty('--pad', Math.max(6, Math.round(pw * 0.018)) + 'px');
   }
   function edges() {             // page-block thickness on each side follows how many pages are there
@@ -102,6 +131,18 @@
       const moving = a > -180 && a < 0;
       el.style.zIndex = moving ? 500 : a <= -90 ? 100 + i : 100 + (N - i);
       el.style.setProperty('--shade', (Math.sin(-a * Math.PI / 180) * 0.9).toFixed(3));
+      // the curl: a turning page bows, its free edge running ahead of the spine (up to ~55deg mid-turn),
+      // more so early in the lift; flat again once it lands on either pile
+      const sg = segs[i]; if (!sg.length) continue;
+      if (Math.abs(a - last[i]) > 0.01) lead[i] = a < last[i] ? -1 : 1; last[i] = a;
+      const p = -a / 180, c = moving ? Math.pow(Math.sin(Math.PI * p), 0.8) * (lead[i] < 0 ? 1 - 0.35 * p : 0.65 + 0.35 * p) : 0;
+      let acc = a;
+      for (let j = 0; j < sg.length; j++) {
+        const r = lead[i] * c * 55 * (j / ((K - 1) * K / 2));   // relative bend grows towards the edge
+        acc += r;
+        sg[j].style.transform = j && r ? `rotateY(${r.toFixed(2)}deg)` : '';
+        sg[j].style.setProperty('--shade', (Math.abs(Math.sin(acc * Math.PI / 180)) * 0.9).toFixed(3));
+      }
     }
   }
   function loadNear() {          // fetch sketches for the pages around the current spread
